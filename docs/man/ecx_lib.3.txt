@@ -1,4 +1,4 @@
-ecx(3)                       Library calls                       ecx(3)
+ecx_lib(3)                   Library calls                   ecx_lib(3)
 
 NAME
      ecx - library for electrochemistry
@@ -240,4 +240,4 @@ EXAMPLES
 SEE ALSO
      ecx(1) ecx_lib(3)
 
-0.1.0                       24 November 2026                     ecx(3)
+0.1.0                       29 November 2026                 ecx_lib(3)

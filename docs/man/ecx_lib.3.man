@@ -1,4 +1,4 @@
-.TH ecx 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ecx_lib 3 "@DATE@" "@VERSION@" "Library calls"
 
 .SH NAME
 \"{{{

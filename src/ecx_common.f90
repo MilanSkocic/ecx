@@ -19,7 +19,7 @@ use stdlib_codata, only: PLANCK_CONSTANT_IN_EV_HZ, &
                          SPEED_OF_LIGHT_IN_VACUUM, &
                          BOLTZMANN_CONSTANT_IN_EV_K
 use stdlib_constants, only: PI_dp
-use stdlib_math, only: linspace, logspace
+use stdlib_math, only: linspace, logspace, deg2rad, rad2deg
 implicit none(type,external)
 public
 

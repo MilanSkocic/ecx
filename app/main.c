@@ -12,8 +12,8 @@
 
 #define VERSION_SIZE 256
 
-#define ERR_MSG_SIZE          256
-#define ERR_NAME              -1
+#define ERR_MSG_SIZE                  256
+#define ERR_GLOBAL_FLAGS              -1
 
 typedef struct option_t {char *s; char *l; char *arg; char *help;} option;
 
@@ -89,21 +89,10 @@ static char *long2short(char *option, struct option_t *options){
 //}}}
 //----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: MAIN()
-//----------------------------------------------------------------------
-//{{{
-int main(int argc, char **argv){
-    int i, opt;
+static int gflags(int argc, char **argv, int *ierr, char *errmsg){
+    int opt;
+    int i;
     char *s;
-
-    int ierr;
-    char errmsg[ERR_MSG_SIZE];
-
-    ierr = 0;
-
-    snprintf(errmsg, ERR_MSG_SIZE, "");
-
     
     static struct option_t loptions[]={
     {"-u", "--usage",   NULL,        "Show usage text and exit."},
@@ -132,12 +121,43 @@ int main(int argc, char **argv){
                 break;
             case ':': 
                 fprintf(stderr, "Option needs a value.\n"); 
+                return EXIT_SUCCESS;
                 break; 
             case '?': 
                 fprintf(stderr, "Unknown option: %c\n", opt);
+                return EXIT_SUCCESS;
                 break;
         }
     }
+    if (optind < argc) {
+        *ierr = ERR_GLOBAL_FLAGS;
+        snprintf(errmsg, ERR_MSG_SIZE, "Command cannot be combined with global flags.", argv[optind]);
+    }
+    return EXIT_SUCCESS;
+}
+
+//----------------------------------------------------------------------
+// FUNCTION: MAIN()
+//----------------------------------------------------------------------
+//{{{
+int main(int argc, char **argv){
+
+    int ierr;
+    char errmsg[ERR_MSG_SIZE];
+    
+    ierr = 0;
+    snprintf(errmsg, ERR_MSG_SIZE, "");
+
+    if (argv[1][0] == '-') { 
+        gflags(argc, argv, &ierr, errmsg);
+        if(ierr<0){
+            printf("[Error %d] - %s\n", ierr, errmsg);
+        }
+    }
+
+    // Shift arguments list by 1
+    argc--;
+    argv++;
 
     return EXIT_SUCCESS;
 }

@@ -17,7 +17,9 @@ use stdlib_kinds, only: int64, dp, int32, sp
 use stdlib_optval, only: optval
 use stdlib_codata, only: PLANCK_CONSTANT_IN_EV_HZ, &
                          SPEED_OF_LIGHT_IN_VACUUM, &
-                         BOLTZMANN_CONSTANT_IN_EV_K
+                         BOLTZMANN_CONSTANT_IN_EV_K, &
+                         BOLTZMANN_CONSTANT, &
+                         ELEMENTARY_CHARGE
 use stdlib_constants, only: PI_dp
 use stdlib_math, only: linspace, logspace, deg2rad, rad2deg
 implicit none(type,external)
@@ -25,10 +27,15 @@ public
 
 real(dp), parameter :: PI = PI_dp !< PI
 real(dp), parameter :: T_K=273.15_dp !< 0°C in Kelvin.
+real(dp), parameter :: kB = BOLTZMANN_CONSTANT%value
 real(dp), parameter :: kB_eV = BOLTZMANN_CONSTANT_IN_EV_K%value
 real(dp), parameter :: h_eV = PLANCK_CONSTANT_IN_EV_HZ%value
 real(dp), parameter :: c = SPEED_OF_LIGHT_IN_VACUUM%value
+real(dp), parameter :: qe = ELEMENTARY_CHARGE%value
 
 real(c_double), bind(C, name="ecx_core_PI") :: capi_PI = PI
 real(c_double), bind(C, name="ecx_core_T_K") :: capi_T_K = T_K
+real(c_double), bind(C, name="ecx_core_kB") :: capi_kB = kB
+real(c_double), bind(C, name="ecx_core_kB_eV") :: capi_kB_eV = kB_eV
+real(c_double), bind(C, name="ecx_core_qe") :: capi_qe = qe
 end module ecx__common

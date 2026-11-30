@@ -18,9 +18,13 @@ extern char* ecx_version(void);
 
 ADD_IMPORT extern const double ecx_core_PI; 
 ADD_IMPORT extern const double ecx_core_T_K; 
-extern void ecx_core_nm2eV(double *lambda, double *E, size_t n); 
-extern void ecx_core_kTe(double *T, double *kTE, size_t n); 
+ADD_IMPORT extern const double ecx_core_kB; 
+ADD_IMPORT extern const double ecx_core_kB_eV; 
+ADD_IMPORT extern const double ecx_core_qe; 
 
+extern void ecx_kTe(double *T, double *kTE, size_t n); 
+
+extern void ecx_core_nm2eV(double *lambda, double *E, size_t n); 
 
 extern double ecx_kinetics_nernst(double E0, int z, double *aox, double *vox, size_t nox, double *ared, double *vred, size_t nred, double T);
 

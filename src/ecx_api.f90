@@ -11,19 +11,11 @@ private
 character(len=:), allocatable, target :: errmsg_f
 character(len=:), allocatable, target :: errmsg_c
 
-public :: kTe, z, mm
+public :: kTe_, z, mm
 public :: sbv, bv, nernst
 
 
 contains
-pure elemental function kTe(T)result(r) 
-    !! Compute the thermal voltage.
-    implicit none
-    real(dp), intent(in) :: T        !! Temperature in °C.
-    real(dp) :: r                    !! Thermal voltage in V.
-
-    r = (T+T_K) * kB_eV
-end function
 
 !-----------------------------------------------------------------------
 ! SUBROUTINE: Z()
@@ -167,13 +159,13 @@ real(dp), intent(in) :: vred(:) !! Coefficients for the reductants.
 real(dp), intent(in) :: T !! Temperature in °C.
 real(dp) :: E             !! Nernst potential in V. 
 
-real(dp) :: ox, red, kTe_
+real(dp) :: ox, red, kTe
 
-kTe_ = kTe(T)
+kTe = kTe_(T)
 ox = product(aox**vox)
 red = product(ared**vred)
 
-E = E0 + kTe_/z * log(ox/red)
+E = E0 + kTe/z * log(ox/red)
 end function
 !}}}
 
@@ -192,11 +184,11 @@ real(dp), intent(in) :: A !! Area in cm2.
 real(dp), intent(in) :: T !! Temperature in °C.
 real(dp) :: I             !! Current in A.
 
-real(dp) :: kTe_
+real(dp) :: kTe
 
-kTe_ = kTe(T)
+kTe = kTe_(T)
 
-I = A * j0 * (exp(aa * za * (U - OCV) / kTe_) - exp(-ac * zc * (U - OCV) / kTe_));
+I = A * j0 * (exp(aa * za * (U - OCV) / kTe) - exp(-ac * zc * (U - OCV) / kTe));
 end function
 !}}}
 
@@ -218,12 +210,12 @@ real(dp), intent(in) :: A !! Area in cm2.
 real(dp), intent(in) :: T !! Temperature in °C.
 real(dp) :: I             !! Current in A.
 
-real(dp) :: kTe_, num, denom
+real(dp) :: kTe, num, denom
 
-kTe_ = kTe(T)
+kTe = kTe_(T)
 
 num = sbv(U, OCV, j0, aa, ac, za, zc, 1.0_dp, T)
-denom = 1 + j0 / jdla * exp(aa * za * (U - OCV) / kTe_) + j0 / jdlc * exp(-ac * zc * (U - OCV) / kTe_);
+denom = 1 + j0 / jdla * exp(aa * za * (U - OCV) / kTe) + j0 / jdlc * exp(-ac * zc * (U - OCV) / kTe);
 
 I = A * num / denom;
 end function

@@ -5,9 +5,17 @@ module ecx__core
 use ecx__common
 implicit none(type,external)
 private
-public :: nm2eV, eV2nm
+public :: nm2eV, eV2nm, kTe_
 
 contains
+
+pure elemental function kTe_(T)result(r) 
+    !! Compute the thermal voltage.
+    implicit none
+    real(dp), intent(in) :: T        !! Temperature in °C.
+    real(dp) :: r                    !! Thermal voltage in V.
+    r = (T+T_K) * kB_eV
+end function
 
 pure elemental function nm2eV(lambda)result(E)
     !! Convert wavelength to energy

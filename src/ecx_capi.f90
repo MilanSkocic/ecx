@@ -19,15 +19,6 @@ pure subroutine capi_nm2eV(lambda, E, n)bind(C, name="ecx_core_nm2eV")
     E = nm2eV(lambda)
 end subroutine
 
-pure subroutine capi_kTe(T, kTe_, n)bind(C, name="ecx_core_kTe")
-!{{{
-! C API
-integer(c_size_t), intent(in), value :: n !! Size of T and kTe.
-real(c_double), intent(in) :: T(n)        !! Temperature in °C.
-real(c_double), intent(out) :: kTe_(n)    !! Thermal voltage in V.
-kTe_ = kTe(T)
-end subroutine
-!}}}
 
 
 

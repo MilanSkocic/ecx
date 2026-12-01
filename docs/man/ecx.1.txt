@@ -38,4 +38,4 @@ EXAMPLES
 SEE ALSO
      ecx(1) ecx_lib(3)
 
-0.1.0                       29 November 2026                     ecx(1)
+0.1.0                       01 December 2026                     ecx(1)

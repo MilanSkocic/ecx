@@ -24,10 +24,10 @@ subroutine z(p, w, zout, e, ierr, errmsg)
 !{{{
  !! Compute the complex impedance.
 implicit none
-real(dp), intent(in) :: p(:)            !! Parameters defining the element e
-real(dp), intent(in) :: w(:)            !! Angular frequencies in rad.s-1
+real(dp), intent(in), contiguous :: p(:)            !! Parameters defining the element e
+real(dp), intent(in), contiguous :: w(:)            !! Angular frequencies in rad.s-1
 character(len=1), intent(in) :: e       !! Electrochemical element: R, C, L, Q, O, T, G
-complex(dp), intent(out) :: zout(:)     !! Complex impedance in Ohms.
+complex(dp), intent(out), contiguous :: zout(:)     !! Complex impedance in Ohms.
 integer(int32), intent(out) :: ierr     !! Error status
 character(len=:), intent(out), pointer :: errmsg   !! Error message
 
@@ -115,9 +115,9 @@ end subroutine
 subroutine mm(p, w, zout, n)
 !{{{
 !! Compute the measurement model.
-real(dp), intent(in) :: p(:) !! Parameters.
-real(dp), intent(in) :: w(:) !! Angular frequencies in rad.s-1
-complex(dp), intent(out) :: zout(:) !! Complex impedance in Ohms.
+real(dp), intent(in), contiguous :: p(:) !! Parameters.
+real(dp), intent(in), contiguous :: w(:) !! Angular frequencies in rad.s-1
+complex(dp), intent(out), contiguous :: zout(:) !! Complex impedance in Ohms.
 integer(int32), intent(in) :: n !! Number of voigt elements.
 
 integer(int32) :: i
@@ -152,10 +152,10 @@ pure function nernst(E0, z, aox, vox, ared, vred, T)result(E)
 implicit none
 real(dp), intent(in) :: E0 !! Standard electrochemical potential in V.
 integer(int32), intent(in) :: z !! Number of exchanged electrons.
-real(dp), intent(in) :: aox(:) !! Activities of the oxidants.
-real(dp), intent(in) :: vox(:) !! Coefficients for the oxidants.
-real(dp), intent(in) :: ared(:) !! Activities of the reductants
-real(dp), intent(in) :: vred(:) !! Coefficients for the reductants.
+real(dp), intent(in), contiguous :: aox(:) !! Activities of the oxidants.
+real(dp), intent(in), contiguous :: vox(:) !! Coefficients for the oxidants.
+real(dp), intent(in), contiguous :: ared(:) !! Activities of the reductants
+real(dp), intent(in), contiguous :: vred(:) !! Coefficients for the reductants.
 real(dp), intent(in) :: T !! Temperature in °C.
 real(dp) :: E             !! Nernst potential in V. 
 

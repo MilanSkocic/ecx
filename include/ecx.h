@@ -22,7 +22,7 @@ ADD_IMPORT extern const double ecx_core_kB;
 ADD_IMPORT extern const double ecx_core_kB_eV; 
 ADD_IMPORT extern const double ecx_core_qe; 
 
-extern void ecx_kTe(double *T, double *kTE, size_t n); 
+extern void ecx_kTe(double *T, double *kTe, size_t n); 
 
 extern void ecx_core_nm2eV(double *lambda, double *E, size_t n); 
 

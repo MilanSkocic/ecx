@@ -22,4 +22,6 @@ jobs:
       run: |
         . ./configure
         make
+        make python
+        make archives
 

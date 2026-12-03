@@ -1,0 +1,11 @@
+name: debian_sid
+
+on:
+  push:
+    branches: [ "main", "dev" ]
+  release:
+    types: [published]
+
+jobs:
+  linux:
+    runs-on: debian_sid

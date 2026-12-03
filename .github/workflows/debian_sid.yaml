@@ -18,4 +18,8 @@ jobs:
         fpm --version
     - name: Checkout
       uses: actions/checkout@v4
+    - name: Compile
+      run: |
+        . ./configure
+        make
 

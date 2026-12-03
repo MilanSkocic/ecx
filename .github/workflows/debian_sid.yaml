@@ -9,3 +9,7 @@ on:
 jobs:
   linux:
     runs-on: debian_sid
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+

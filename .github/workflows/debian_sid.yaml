@@ -16,4 +16,6 @@ jobs:
       run : |
         gfortran --version
         fpm --version
+    - name: Checkout
+      uses: actions/checkout@v4
 

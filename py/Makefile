@@ -2,12 +2,14 @@ include make.in
 # ---------------------------------------------------------------------
 # CONFIGURATION
 SETUP=setup.py pyproject.toml
+PY_VERSIONS ?= 3.11 3.12 3.13 3.14 3.15
+PY_LATEST = $(lastword $(PY_VERSIONS))
 # ---------------------------------------------------------------------
 
 
 # ---------------------------------------------------------------------
 # TARGETS
-.PHONY: package clean
+.PHONY: all package wheels sdist auditwheel test example clean
 
 all: package
 # ---------------------------------------------------------------------
@@ -15,63 +17,30 @@ all: package
 
 # ---------------------------------------------------------------------
 # COMPILATION
-package: python3.10 python3.11 python3.12 python3.13 python3.14 sdist
+package: wheels sdist
+
+wheels: $(SETUP)
+	@set -e; for v in $(PY_VERSIONS); do \
+		echo "########### PYTHON $$v ##########"; \
+		$(FPM_PY)$$v -m build --no-isolation --wheel; \
+		echo "#################################"; \
+	done
 
 auditwheel: $(SETUP)
 	$(FPM_AW)
 
 sdist: $(SETUP)
-	$(FPM_PY)3.14 -m build --no-isolation --sdist
+	$(FPM_PY)$(PY_LATEST) -m build --no-isolation --sdist
 
-python3.14: $(SETUP)
-	@echo "########### PYTHON 3.14 ##########"
-	$(FPM_PY)3.14 setup.py build_ext --inplace
-	$(FPM_PY)3.14 -m build --no-isolation --wheel
-	@echo "#################################"
+test: $(SETUP)
+	@set -e; for v in $(PY_VERSIONS); do \
+		$(FPM_PY)$$v setup.py build_ext --inplace; \
+		$(FPM_PY)$$v -m pytest -v; \
+	done
 
-python3.13: $(SETUP)
-	@echo "########### PYTHON 3.13 ##########"
-	$(FPM_PY)3.13 setup.py build_ext --inplace
-	$(FPM_PY)3.13 -m build --no-isolation --wheel
-	@echo "#################################"
-
-python3.12: $(SETUP)
-	@echo "########### PYTHON 3.12 ##########"
-	$(FPM_PY)3.12 setup.py build_ext --inplace
-	$(FPM_PY)3.12 -m build --no-isolation --wheel
-	@echo "#################################"
-
-python3.11: $(SETUP)
-	@echo "########### PYTHON 3.11 ##########"
-	$(FPM_PY)3.11 setup.py build_ext --inplace
-	$(FPM_PY)3.11 -m build --no-isolation --wheel
-	@echo "#################################"
-
-python3.10: $(SETUP)
-	@echo "########### PYTHON 3.10 ##########"
-	$(FPM_PY)3.10 setup.py build_ext --inplace
-	$(FPM_PY)3.10 -m build --no-isolation --wheel
-	@echo "#################################"
-
-test: test3.10 test3.11 test3.12 test3.13 test3.14
-
-test3.14: python3.14
-	$(FPM_PY)3.14 -m pytest -v
-
-test3.13: python3.13
-	$(FPM_PY)3.13 -m pytest -v
-
-test3.12: python3.12
-	$(FPM_PY)3.12 -m pytest -v
-
-test3.11: python3.11
-	$(FPM_PY)3.11 -m pytest -v
-
-test3.10: python3.10
-	$(FPM_PY)3.10 -m pytest -v
-
-example: python3.14
-	$(FPM_PY)3.14 ../example/example.py
+example: $(SETUP)
+	$(FPM_PY)$(PY_LATEST) setup.py build_ext --inplace
+	$(FPM_PY)$(PY_LATEST) ../example/example.py
 # ---------------------------------------------------------------------
 
 

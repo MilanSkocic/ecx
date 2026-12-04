@@ -15,11 +15,11 @@ jobs:
       id: setup-fortran 
       with:
         compiler: gcc
-        version: 10
+        version: 14
     - name: Set fpm
-      uses: fortran-lang/setup-fpm@v10
+      uses: fortran-lang/setup-fpm@v12
       with: 
-        fpm-version: "v0.13.0"
+        fpm-version: "v0.14.0"
     - name: Versions
       run : |
         gfortran --version
@@ -27,28 +27,20 @@ jobs:
     - uses: actions/setup-python@v6
       with:
         python-version: |
-          3.10
           3.11
           3.12
           3.13
           3.14
+          3.15
     - name: Update python packages
       run: |
-       python3.10 -m pip install -U --user pip setuptools wheel build auditwheel
-       python3.11 -m pip install -U --user pip setuptools wheel build auditwheel
-       python3.12 -m pip install -U --user pip setuptools wheel build auditwheel
-       python3.13 -m pip install -U --user pip setuptools wheel build auditwheel
-       python3.14 -m pip install -U --user pip setuptools wheel build "auditwheel<=6.7"
+        for v in 3.11 3.12 3.13 3.14 3.15; do
+          python$v -m pip install -U --user pip setuptools wheel build
+        done
+        pipx install auditwheel
+        pipx install patchelf
     - name: Checkout
       uses: actions/checkout@v4
-    - name: Configure
-      run: |
-        . ./configure
-        echo "FPM_NAME=$FPM_NAME" >> $GITHUB_ENV
-        echo "FPM_PYNAME=$FPM_PYNAME" >> $GITHUB_ENV
-        echo "FPM_VERSION=$FPM_VERSION" >> $GITHUB_ENV
-        echo "FPM_PLATFORM=$FPM_PLATFORM" >> $GITHUB_ENV
-        echo "FPM_ARCH=$FPM_ARCH" >> $GITHUB_ENV
     - name: Compile
       run: |
         . ./configure
@@ -56,16 +48,6 @@ jobs:
         make python
         make -C py auditwheel
         make archives
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: ${{ env.FPM_NAME }}-${{ env.FPM_PLATFORM }}-${{ env.FPM_ARCH }}-${{ env.FPM_VERSION }}
-        path: ./build/install/
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: ${{ env.FPM_PYNAME }}-${{ env.FPM_PLATFORM }}-${{ env.FPM_ARCH }}-${{ env.FPM_VERSION }}
-        path: ./py/dist/*.whl
     - name: Release libs
       if: ${{ github.event_name == 'release' }}
       uses: svenstaro/upload-release-action@v2

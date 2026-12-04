@@ -1,0 +1,36 @@
+name: debian_sid
+
+on:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: debian_sid
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Versions
+      run : |
+        gfortran --version
+        fpm --version
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Compile
+      run: |
+        . ./configure
+        make
+        make python
+        make archives
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ecx
+        path: ./build/*.tar.gz
+        archive: false
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: pyecx
+        path: ./py/dist/*.tar.gz
+        archive: false
+

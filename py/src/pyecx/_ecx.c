@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 #include "ecx.h"
@@ -122,7 +124,7 @@ static PyObject *kTe(PyObject *self, PyObject *args){
     T = (double *) buffer->buf;
     kTe = (double *) new_buffer.buf;
     n = buffer->shape[0];
-    ecx_core_kTe(T, kTe, n);
+    ecx_kTe(T, kTe, n);
     
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;

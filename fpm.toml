@@ -21,10 +21,6 @@ module-naming = false
 
 [dependencies]
 stdlib = "*"
-codata = { git="https://github.com/MilanSkocic/codata.git" }
-ciaaw = { git="https://github.com/MilanSkocic/ciaaw.git" }
-M_CLI2 = {git="https://github.com/urbanjost/M_CLI2.git"}
-
 
 [install]
 library = true

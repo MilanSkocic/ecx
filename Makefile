@@ -124,7 +124,7 @@ uninstall:
 .PHONY: archives 
 archives:
 	cd ./build/install && tar -czvf ../$(ARCHIVE).tar.gz . && cd ../../
-	cd ./py && [ -d wheelhouse ] && cp -rfv ./wheelhouse/*.whl ./dist/ || true && cd ./dist && tar --exclude='$(PYARCHIVE).tar.gz' -czvf $(PYARCHIVE).tar.gz *.* && cd ../../ 
+	cd ./py && [ -d wheelhouse ] && rm -f ./dist/*-linux_*.whl && cp -rfv ./wheelhouse/*.whl ./dist/ || true && cd ./dist && tar --exclude='$(PYARCHIVE).tar.gz' -czvf $(PYARCHIVE).tar.gz *.* && cd ../../ 
 #}}}
 #-----------------------------------------------------------------------
 

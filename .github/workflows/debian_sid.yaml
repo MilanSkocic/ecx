@@ -24,4 +24,14 @@ jobs:
         make
         make python
         make archives
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        archive: false
+        path: ./build/install/*.tar.gz
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        archive: false
+        path: ./py/dist/*.tar.gz
 

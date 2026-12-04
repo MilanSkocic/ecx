@@ -1,10 +1,13 @@
 name: debian_sid
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [ "main", "dev" ]
+  release:
+    types: [published]
 
 jobs:
-  linux:
+  debian_sid:
     runs-on: debian_sid
     steps:
     - name: Checkout
@@ -21,16 +24,3 @@ jobs:
         make
         make python
         make archives
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: ecx
-        path: ./build/*.tar.gz
-        archive: false
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: pyecx
-        path: ./py/dist/*.tar.gz
-        archive: false
-

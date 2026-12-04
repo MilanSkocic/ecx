@@ -11,7 +11,7 @@ export FPM_LIBNAME="lib$FPM_NAME"
 export FPM_APPNAME=$FPM_NAME
 export FPM_PYNAME="py$FPM_NAME"
 export FPM_PY_SRC="./src/$FPM_PYNAME"
-export FPM_AW="auditwheel repair --plat manylinux_2_35_x86_64 ./dist/*.whl"
+export FPM_AW="auditwheel repair ./dist/*.whl"
 
 # environment variables
 export FPM_FC=gfortran

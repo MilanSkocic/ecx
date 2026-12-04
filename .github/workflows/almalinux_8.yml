@@ -27,6 +27,7 @@ jobs:
         . ./configure
         make
         make python
+        make -C auditwheel
         make archives
     - name: Upload artifacts
       uses: actions/upload-artifact@v4

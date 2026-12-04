@@ -28,7 +28,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: ecx
-        path: ./build/install/*.tar.gz
+        path: ./build/*.tar.gz
         archive: false
     - name: Upload artifacts
       uses: actions/upload-artifact@v4

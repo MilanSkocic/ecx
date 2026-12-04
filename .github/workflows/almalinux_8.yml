@@ -9,6 +9,8 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v4
+    - name: gcc-toolset-14
+      run: scl enable gcc-toolset-14 bash 
     - name: Versions
       run : |
         gfortran --version

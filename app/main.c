@@ -329,24 +329,26 @@ int main(int argc, char **argv){
     char errmsg[ERR_MSG_SIZE];
     
     snprintf(errmsg, ERR_MSG_SIZE, "");
-
-    if (argv[1][0] == '-') { 
-        ierr = 0;
-        cmd_main(argc, argv, &ierr, errmsg);
-        if(ierr<0){
-            printf("[Error %d] - %s\n", ierr, errmsg);
+    
+    if(argc >= 2){
+        if (argv[1][0] == '-') { 
+            ierr = 0;
+            cmd_main(argc, argv, &ierr, errmsg);
+            if(ierr<0){
+                printf("[Error %d] - %s\n", ierr, errmsg);
+            }
         }
-    }
 
-    // Shift arguments list by 1
-    argc--;
-    argv++;
+        // Shift arguments list by 1
+        argc--;
+        argv++;
 
-    if (strcmp(argv[0], "kte") == 0) {
-        ierr = 0;
-        cmd_kte(argc, argv, &ierr, errmsg);
-        if(ierr<0){
-            printf("[Error %d] - %s\n", ierr, errmsg);
+        if (strcmp(argv[0], "kte") == 0) {
+            ierr = 0;
+            cmd_kte(argc, argv, &ierr, errmsg);
+            if(ierr<0){
+                printf("[Error %d] - %s\n", ierr, errmsg);
+            }
         }
     }
 

@@ -14,7 +14,7 @@ __version__ = _ecx.__version__
 
 
 def main():
-    binary = Path(__file__).parent / platform.system().lower() / "bin" / "ciaaw"
+    binary = Path(__file__).parent / platform.system().lower() / "bin" / "ecx"
     if platform.system() == "Windows":
         binary = binary.with_suffix(".exe")
 

@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: MIT
 
 """Python wrapper of the (Modern Fortran) ecx library."""
+import platform
+import subprocess
+import sys
+from pathlib import Path
 from typing import Union
 import numpy as np
 import array
@@ -8,6 +12,14 @@ from . import _ecx
 
 __version__ = _ecx.__version__
 
+
+def main():
+    binary = Path(__file__).parent / platform.system().lower() / "bin" / "ciaaw"
+    if platform.system() == "Windows":
+        binary = binary.with_suffix(".exe")
+
+    res = subprocess.run([binary] + sys.argv[1:])
+    sys.exit(res.returncode)
 
 # utilities
 def _cast_ndarray(X):

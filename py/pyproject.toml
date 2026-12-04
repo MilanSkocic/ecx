@@ -25,4 +25,7 @@ include-package-data = false
 where = ["src"]
 
 [tool.setuptools.package-data]
-pyecx = ["libecx.*", "libgfortran*", "libquadmath*", "libgcc_s*", "libwinpthread*"]
+pyecx = ["libecx.*", "ecx*", "linux/**", "darwin/**", "windows/**", "libgfortran*", "libquadmath*", "libgcc_s*", "libwinpthread*"]
+
+[project.scripts]
+pyciaaw = "pyciaaw:main"

@@ -56,7 +56,7 @@ static struct option_t options_main[]={
 static struct option_t options_kte[]={
 {"-m", "--mV",      NULL,        "kT/e in mV (default)."},
 {"-V", "--Volt",    NULL,        "kT/e in V."},
-{"-H", "--Volt",    NULL,        "Display column headers."},
+{"-H", "--headers", NULL,        "Display column headers."},
 {"-u", "--usage",   NULL,        "Show usage text and exit."},
 {"-v", "--version", NULL,        "Show version information and exit."},
 {"-h", "--help ",   NULL,        "Show help text and exit."},

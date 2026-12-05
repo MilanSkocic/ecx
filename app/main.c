@@ -54,13 +54,13 @@ static struct option_t options_main[]={
 {NULL, NULL,        NULL,        NULL} };
     
 static struct option_t options_kte[]={
-{"-m", "--mV",      NULL,        "kT/e in mV (default)."},
-{"-V", "--Volt",    NULL,        "kT/e in V."},
-{"-H", "--headers", NULL,        "Display column headers."},
-{"-u", "--usage",   NULL,        "Show usage text and exit."},
-{"-v", "--version", NULL,        "Show version information and exit."},
-{"-h", "--help ",   NULL,        "Show help text and exit."},
-{NULL, NULL,        NULL,        NULL} };
+{"-m", "--mV",         NULL,        "kT/e in mV (default)."},
+{"-V", "--Volt",       NULL,        "kT/e in V."},
+{"-H", "--no-headers", NULL,        "Do not show headers."},
+{"-u", "--usage",      NULL,        "Show usage text and exit."},
+{"-v", "--version",    NULL,        "Show version information and exit."},
+{"-h", "--help ",      NULL,        "Show help text and exit."},
+{NULL, NULL,           NULL,        NULL} };
 
 static struct command_t commands[] = {
 {"kte",    "compute the thermal voltage kT/e or RT/F in mV."},

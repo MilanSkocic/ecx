@@ -266,14 +266,14 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     }
     
     coef = 1000.0;
-    fheaders = false;
+    fheaders = true;
     while ((iopt = getopt(argc, argv, "+:mVHvuh")) != -1) {
         switch (iopt) {
             case 'V':
                 coef = 1.0;
                 break;
             case 'H':
-                fheaders = true;
+                fheaders = false;
                 break;
             case 'm':
                 coef = 1000.0;
@@ -317,7 +317,7 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     }
 
     // Compute kT/e
-    if(fheaders){ printf("%-16s%-16s%-16s\n", "T-degC", "kT/e-mV", "kT/e.ln(10)"); }
+    if(fheaders){ printf("%-16s%-16s%-24s\n", "T-degC", "kT/e-mV", "kT/e.ln(10)-mV.dec-1"); }
     for(i=optind;i<argc;i++){
         T = atof(argv[i]);
         ecx_kTe(&T, &kte, 1);

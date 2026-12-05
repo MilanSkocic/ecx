@@ -317,11 +317,11 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     }
 
     // Compute kT/e
-    if(fheaders){ printf("%-16s%-16s\n", "T-degC", "kT/e-mV"); }
+    if(fheaders){ printf("%-16s%-16s%-16s\n", "T-degC", "kT/e-mV", "kT/e.ln(10)"); }
     for(i=optind;i<argc;i++){
         T = atof(argv[i]);
         ecx_kTe(&T, &kte, 1);
-        printf("%-+16.2f%-+16.6f\n", T, kte*coef);
+        printf("%-+16.2f%-+16.6f%-+16.6f\n", T, kte*coef, kte*coef*log(10));
     }
     return;
 }//}}}

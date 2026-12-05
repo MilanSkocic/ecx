@@ -1,10 +1,7 @@
 name: debian_sid
 
 on:
-  push:
-    branches: [ "main", "dev" ]
-  release:
-    types: [published]
+  workflow_dispatch:
 
 jobs:
   debian_sid:

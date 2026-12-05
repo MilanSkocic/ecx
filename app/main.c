@@ -56,6 +56,7 @@ static struct option_t options_main[]={
 static struct option_t options_kte[]={
 {"-m", "--mV",      NULL,        "kT/e in mV (default)."},
 {"-V", "--Volt",    NULL,        "kT/e in V."},
+{"-H", "--Volt",    NULL,        "Display column headers."},
 {"-u", "--usage",   NULL,        "Show usage text and exit."},
 {"-v", "--version", NULL,        "Show version information and exit."},
 {"-h", "--help ",   NULL,        "Show help text and exit."},
@@ -103,7 +104,7 @@ static void version_text(){
     strcpy(v, "ecx ");
     strcat(v, ecx_version());
     strcat(v, "\n\n");
-    strcat(v, "Copyright (c) 2022 Milan Skocic\n");
+    strcat(v, "Copyright (c) 2022-2026 Milan Skocic\n");
     strcat(v, "License MIT\n");
     strcat(v, "\n");
     strcat(v, "Written by Milan Skocic\n");
@@ -266,7 +267,7 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     
     coef = 1000.0;
     fheaders = false;
-    while ((iopt = getopt(argc, argv, "+:VHmvuh")) != -1) {
+    while ((iopt = getopt(argc, argv, "+:mVHvuh")) != -1) {
         switch (iopt) {
             case 'V':
                 coef = 1.0;

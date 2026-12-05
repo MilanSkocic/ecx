@@ -15,7 +15,7 @@ use, intrinsic :: iso_c_binding, only: c_size_t, &
                                        c_loc
 use stdlib_kinds, only: int64, dp, int32, sp
 use stdlib_optval, only: optval
-use stdlib_codata, only: PLANCK_CONSTANT_IN_EV_HZ, &
+use stdlib_codata, only: PLANCK_CONSTANT_IN_EV_HZ, &      ! CODATA 2022
                          SPEED_OF_LIGHT_IN_VACUUM, &
                          BOLTZMANN_CONSTANT_IN_EV_K, &
                          BOLTZMANN_CONSTANT, &

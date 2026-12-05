@@ -28,22 +28,11 @@ export FPM_PLATFORM="linux"
 export FPM_ARCH=$(uname -m)
 export FPM_EXT=".so"
 
-# libs
-# export FPM_LIBSLINUX=("libgfortran.so.5" "libquadmath.so.0")
-export FPM_LIBSLINUX=""
-export FPM_LIBSDARWIN=("libgfortran.5" "libquadmath.0" "libgcc_s.1.1")
-export FPM_LIBSWINDOWS=("libgfortran-5" "libquadmath-0" "libgcc_s_seh-1" "libwinpthread-1")
-
-export FPM_ROOT="/usr/lib/x86_64-linux-gnu/"
-export FPM_LIBS="${LIBSLINUX[@]}"
-
 if [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
     export FPM_DEFAULT_INSTALL_DIR="${APPDATA//\\//}/local"
     export FPM_PLATFORM="windows"
     export FPM_ARCH=$MSYSTEM_CARCH
-    export FPM_ROOT=$(dirname $(where gfortran))"\\"
     export FPM_EXT=".dll"
-    export FPM_LIBS=( "${LIBSWINDOWS[@]}" )
     export FPM_PY="py -"
     export FPM_PYGEN="py"
     export FPM_LDFLAGS="-static"
@@ -52,9 +41,7 @@ fi
 
 if [[ "$OSTYPE" == "darwin"* ]];then
     export FPM_PLATFORM="darwin"
-    export FPM_ROOT="/usr/local/opt/gcc/lib/gcc/current/"
     export FPM_EXT=".dylib"
-    export FPM_LIBS=( "${LIBSDARWIN[@]}" )
     export FPM_LDFLAGS="-static-libgfortran -static-libquadmath -static-libgcc"
     export FPM_AW=""
 fi
@@ -98,14 +85,12 @@ EOT
 }
 
 help () {
-#{{{
 cat << EOT
 Usage: configure [OPTION...] 
 configure - configure before compilation.
 
   --sources, -s          Generate the sources.
 EOT
-#}}}
 }
 
 #}}}
@@ -115,9 +100,9 @@ EOT
 #-----------------------------------------------------------------------
 # LONG OPTIONS
 #-----------------------------------------------------------------------
+#{{{
 date=${date:-$(date +'%d %B %Y')}
 fsrc=0
-#{{{
 args=()
 while [[ $# -gt 0 ]]; do
   case "$1" in

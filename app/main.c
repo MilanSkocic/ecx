@@ -113,7 +113,8 @@ static void version_text(){
 //----------------------------------------------------------------------
 
 //----------------------------------------------------------------------
-// FUNCTION: USAGE_TEXT()
+// FUNCTION: USAGE_TEXT_MAIN()
+//           USAGE_TEXT_KTE()
 //----------------------------------------------------------------------
 //{{{
 static void usage_text_main(int info){
@@ -132,7 +133,8 @@ static void usage_text_kte(int info){
 //----------------------------------------------------------------------
 
 //----------------------------------------------------------------------
-// FUNCTION: HELP_TEXT()
+// FUNCTION: HELP_TEXT_MAIN()
+//           HELP_TEXT_KTE()
 //----------------------------------------------------------------------
 //{{{
 static void help_text_main(){
@@ -248,6 +250,7 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     double *Tvec;
     double coef;
     struct option_t *options;
+    bool fheaders;
 
     optind = 1;
 #if defined(__APPLE__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
@@ -262,10 +265,14 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     }
     
     coef = 1000.0;
-    while ((iopt = getopt(argc, argv, "+:Vmvuh")) != -1) {
+    fheaders = false;
+    while ((iopt = getopt(argc, argv, "+:VHmvuh")) != -1) {
         switch (iopt) {
             case 'V':
                 coef = 1.0;
+                break;
+            case 'H':
+                fheaders = true;
                 break;
             case 'm':
                 coef = 1000.0;
@@ -309,7 +316,7 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     }
 
     // Compute kT/e
-    printf("%-16s%-16s\n", "T-degC", "kT/e-mV");
+    if(fheaders){ printf("%-16s%-16s\n", "T-degC", "kT/e-mV"); }
     for(i=optind;i<argc;i++){
         T = atof(argv[i]);
         ecx_kTe(&T, &kte, 1);

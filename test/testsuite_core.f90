@@ -2,7 +2,6 @@ module testsuite__core
     use testdrive, only : new_unittest, unittest_type, error_type, check
     use ecx__common
     use ecx__core
-    use ecx
     implicit none
     
     public :: collect_suite_core

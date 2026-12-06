@@ -12,7 +12,7 @@ public :: alpha, iph
 contains
 
 
-pure elemental function alpha(hv, Eg, n)result(res) 
+elemental function alpha(hv, Eg, n)result(res) 
     !! Compute the not scaled absorbance coefficient.
     implicit none
     real(dp), intent(in) :: hv !! Light energy in eV.
@@ -31,7 +31,7 @@ pure elemental function alpha(hv, Eg, n)result(res)
     endif
 end function
 
-pure elemental function iph(hv, K, Eg, theta, n)result(res) !! Compute the complex photocurrent
+elemental function iph(hv, K, Eg, theta, n)result(res) !! Compute the complex photocurrent
     !! Compute the complex photocurrent.
     implicit none
     real(dp), intent(in) :: hv !! Light energy in eV.

@@ -33,9 +33,10 @@ real(dp), parameter :: h_eV = PLANCK_CONSTANT_IN_EV_HZ%value
 real(dp), parameter :: c = SPEED_OF_LIGHT_IN_VACUUM%value
 real(dp), parameter :: qe = ELEMENTARY_CHARGE%value
 
-real(c_double), bind(C, name="ecx_core_PI") :: capi_PI = PI
-real(c_double), bind(C, name="ecx_core_T_K") :: capi_T_K = T_K
-real(c_double), bind(C, name="ecx_core_kB") :: capi_kB = kB
-real(c_double), bind(C, name="ecx_core_kB_eV") :: capi_kB_eV = kB_eV
-real(c_double), bind(C, name="ecx_core_qe") :: capi_qe = qe
+real(c_double), bind(C, name="ecx_PI") :: capi_PI = PI
+real(c_double), bind(C, name="ecx_T_K") :: capi_T_K = T_K
+real(c_double), bind(C, name="ecx_kB") :: capi_kB = kB
+real(c_double), bind(C, name="ecx_kB_eV") :: capi_kB_eV = kB_eV
+real(c_double), bind(C, name="ecx_qe") :: capi_qe = qe
+
 end module ecx__common

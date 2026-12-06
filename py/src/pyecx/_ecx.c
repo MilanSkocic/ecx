@@ -10,17 +10,17 @@ PyDoc_STRVAR(module_docstring, "C extension wrapping the Fortran ecx library.");
 
 /* CORE DOC *******************************************************************/
 PyDoc_STRVAR(nm2eV_doc, 
-"nm2eV(lambda) --> memview \n\n"
+"nm2eV(lambda:float|array) --> memview \n\n"
 "Convert wavelength in nm to energy in eV.");
 
 PyDoc_STRVAR(kTe_doc, 
-"kTe(T) --> memview \n\n"
+"kTe(T:float|array) --> memview \n\n"
 "Compute the thermal voltage in Volts.");
 
 
 /* EIS DOC ********************************************************************/
 PyDoc_STRVAR(z_doc,
-"z(e, w, p)-->memview\n\n"
+"z(e:str, w:array|float, p:array)-->memview\n\n"
 "Compute the complex impedance of the element e.");
 
 
@@ -94,7 +94,7 @@ static PyObject *nm2eV(PyObject *self, PyObject *args){
     l = (double *) buffer->buf;
     E = (double *) new_buffer.buf;
     n = buffer->shape[0];
-    ecx_core_nm2eV(l, E, n);
+    ecx_nm2eV(l, E, n);
 
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
@@ -170,7 +170,7 @@ static PyObject *z(PyObject *self, PyObject *args){
     z = (ecx_cdouble *) new_buffer.buf;
     k = buffer_p->shape[0];
     n = buffer->shape[0];
-    ecx_eis_z(p, w, z, e, k, n, &errstat, &errmsg);
+    ecx_z(p, w, z, e, k, n, &errstat, &errmsg);
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
 }
@@ -199,7 +199,7 @@ static PyObject *sbv(PyObject *self, PyObject *args){
     buffer = PyMemoryView_GET_BUFFER(mview);
         
     new_buffer = create_new_buffer("d", sizeof(double), buffer->ndim, buffer->shape);
-    ecx_kinetics_sbv((double *)buffer->buf, OCV, j0, aa, ac, za, zc, A, T,
+    ecx_sbv((double *)buffer->buf, OCV, j0, aa, ac, za, zc, A, T,
                                   (double *)new_buffer.buf, buffer->shape[0]);
 
     new_mview = PyMemoryView_FromBuffer(&new_buffer);

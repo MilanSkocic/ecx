@@ -4,6 +4,7 @@
 ! MODULE: ECX
 !=======================================================================
 module ecx
+!{{{1
 !! Main module for ecx.
 use ecx__common
 use ecx__core, only: k_kTe=>kTe, nm2eV
@@ -11,29 +12,38 @@ use ecx__eis, only: zr, zc, zl, zq, zw, zo, zt, zg
 implicit none(type,external)
 private
 
+!-----------------------------------------------------------------------
+! MODULE VARIABLES
+!-----------------------------------------------------------------------
+!{{{2
 character(len=*), parameter :: v = "0.1.0"
 character(len=:), allocatable, target :: vf
 character(len=:), allocatable, target :: vc
 
 character(len=:), allocatable, target :: errmsg_f
 character(len=:), allocatable, target :: errmsg_c
-
+!}}}
+!-----------------------------------------------------------------------
 
 !+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 ! PUBLIC
 !+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+!{{{2
 public :: version, capi_version
 public :: kTe, z, mm
 public :: sbv, bv, nernst
+!}}}
 !+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+!}}}
 
 contains
+!{{{
 !-----------------------------------------------------------------------
-! FUNCTION: VERSION()
+! VERSION()
 !-----------------------------------------------------------------------
 function version()result(fptr)
-!{{{
+!{{{2
 !! Get the version.
 character(len=:), pointer :: fptr !! Pointer to a string (=>version).
 if(allocated(vf))then
@@ -46,7 +56,7 @@ end function version
 !}}}
 !-----------------------------------------------------------------------
 function capi_version()bind(C,name="ecx_version")result(cptr)
-!{{{
+!{{{2
 !! C API - Get the version
 type(c_ptr) :: cptr !! C pointer to a string indicating the version.
 character(len=:), pointer :: fptr
@@ -64,13 +74,13 @@ end function capi_version
 
 
 !-----------------------------------------------------------------------
-! SUBROUTINE: KTE()
+! KTE()
 !-----------------------------------------------------------------------
 pure subroutine kTe(T, k)
 !{{{
 !! Compute the thermal voltage.
 real(dp), intent(in), contiguous :: T(:)        !! Temperature in °C.
-real(dp), intent(out), contiguous :: k(:)     !! Thermal voltage in V.
+real(dp), intent(out), contiguous :: k(:)       !! Thermal voltage in V.
 k = k_kTe(T)
 end subroutine
 !}}}
@@ -87,7 +97,7 @@ end subroutine
 !-----------------------------------------------------------------------
 
 !-----------------------------------------------------------------------
-! SUBROUTINE: NERNST()
+! NERNST()
 !-----------------------------------------------------------------------
 pure function nernst(E0, z, aox, vox, ared, vred, T)result(E)
 !{{{
@@ -132,7 +142,7 @@ end function
 !-----------------------------------------------------------------------
 
 !-----------------------------------------------------------------------
-! SUBROUTINE: Z()
+! Z()
 !-----------------------------------------------------------------------
 subroutine z(p, w, zout, e, ierr, errmsg) 
 !{{{
@@ -223,7 +233,7 @@ end subroutine
 !-----------------------------------------------------------------------
 
 !-----------------------------------------------------------------------
-! SUBROUTINE: MM()
+! MM()
 !-----------------------------------------------------------------------
 subroutine mm(p, w, zout, n)
 !{{{
@@ -260,7 +270,7 @@ end subroutine
 !-----------------------------------------------------------------------
 
 !-----------------------------------------------------------------------
-! SUBROUTINE: SBV()
+! SBV()
 !-----------------------------------------------------------------------
 pure elemental function sbv(U, OCV, j0, aa, ac, za, zc, A, T)result(I)
 !{{{
@@ -304,8 +314,7 @@ end subroutine
 !-----------------------------------------------------------------------
 
 !-----------------------------------------------------------------------
-! SUBROUTINE: BV()
-!-----------------------------------------------------------------------
+! BV()
 !-----------------------------------------------------------------------
 elemental function bv(U, OCV, j0, jdla, jdlc, aa, ac, za, zc, A, T)result(I)
 !{{{
@@ -357,7 +366,7 @@ end subroutine
 !-----------------------------------------------------------------------
 
 !-----------------------------------------------------------------------
-! SUBROUTINE NM2EV() 
+! NM2EV() 
 ! Implemented Fortran driver. Do not use the kernel directly.
 !-----------------------------------------------------------------------
 pure subroutine capi_nm2eV(lambda, E, n)bind(C, name="ecx_nm2eV")
@@ -371,4 +380,5 @@ end subroutine
 !}}}
 !-----------------------------------------------------------------------
 
+!}}}
 end module

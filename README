@@ -1,15 +1,33 @@
-`ecx` is a Fortran library for providing a collection of routines for electrochemistry.
+DESCRIPTION
+  ecx is a Fortran library for providing a collection of routines for electrochemistry.
 
-- **Man pages**: https://github.com/MilanSkocic/ecx/tree/main/doc
-- **Documentation:** https://milanskocic.github.io/ecx/
-- **Examples:** https://github.com/MilanSkocic/ciaaw/tree/main/example
-- **Source code:** https://github.com/MilanSKocic/ecx
-- **Python wrapper:** https://pypi.org/project/pyecx
-- **Binaries:** https://github.com/MilanSkocic/ecx/releases
+FEATURES
+  It provides:
+    - kinetics
+    - electrochemical impedance
+    - photoelectrochemistry
 
-It covers:
+DOCUMENTATION 
+  The API is written as POSIX-style man pages which are distributed with 
+  the binaries. 
+  
+  HTML  https://milanskocic.github.io/ecx/index.html
 
-- kinetics
-- electrochemical impedance
-- photoelectrochemistry
+INSTALLATION 
+  See the INSTALL file.
+
+REFERENCES
+  [1]B. A. Boukamp, “A Nonlinear Least Squares Fit Procedure for Analysis of Immittance Data of Electrochemical Systems,” 
+     Solid State Ionics, pp. 31–44, 1986.
+  [2]A. J. Bard and L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 
+     2 ed. New York: John Wiley & Sons, Inc., 2001.
+  [3]E. Barsoukov and J. R. Macdonald, Impedance Spectroscopy: Theory, Experiment, and Applications, 
+     2 ed. Hoboken, NJ, USA: John Wiley & Sons, Inc., 2005.
+  [4]R. Memming, Semiconductor Electrochemistry. Weinheim: WILEY-VCH Verlag GmbH, 2008.
+  [5]M. E. Orazem and B. Tribollet, Electrochemical Impedance Spectroscopy. Wiley, 2008.
+
+
+LICENSE
+  MIT
+
 

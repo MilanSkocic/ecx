@@ -1,24 +1,41 @@
 module testsuite__kinetics
-    use testdrive, only : new_unittest, unittest_type, error_type, check
-    use ecx__common
-    use ecx
-    implicit none
-    
-    public :: collect_suite_kinetics
+use testdrive, only : new_unittest, unittest_type, error_type, check
+use ecx__common
+use ecx
+implicit none(type,external)
+private 
+public :: collect_suite_kinetics
 
 contains
 
 subroutine collect_suite_kinetics(testsuite)
-    implicit none
-    type(unittest_type), allocatable, intent(out) :: testsuite(:)
-    testsuite = [new_unittest('test sbv', test_sbv), &
-                 new_unittest('test bv', test_bv), &
-                 new_unittest('test nernst', test_nernst) &
-                 ]
+!{{{
+type(unittest_type), allocatable, intent(out) :: testsuite(:)
+testsuite = [new_unittest('test_kTe', test_kTe), &
+             new_unittest('test sbv', test_sbv), &
+             new_unittest('test bv', test_bv), &
+             new_unittest('test nernst', test_nernst) &
+             ]
 end subroutine
+!}}}
+
+subroutine test_kTe(error)
+!{{{
+type(error_type), allocatable, intent(out) :: error 
+real(dp) :: T(1) 
+real(dp) :: value(1), expected(1)
+real(dp) :: coef = 1d3
+
+T(1) = 25.0_dp
+call kTe(T,value)
+expected(1) = 25.69d-3 ! Volts
+
+call check(error, value(1)*coef, expected(1)*coef, thr=1d-2)
+if (allocated(error)) return
+end subroutine
+!}}}
 
 subroutine test_sbv(error)
-    implicit none
     type(error_type), allocatable, intent(out) :: error 
 
     real(dp) :: U = 0.0d0
@@ -41,7 +58,6 @@ subroutine test_sbv(error)
 end subroutine
 
 subroutine test_bv(error)
-    implicit none
     type(error_type), allocatable, intent(out) :: error 
 
     real(dp) :: U = 0.0d0
@@ -66,7 +82,6 @@ subroutine test_bv(error)
 end subroutine
 
 subroutine test_nernst(error)
-    implicit none
     type(error_type), allocatable, intent(out) :: error 
 
     real(dp) :: E0

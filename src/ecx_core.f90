@@ -5,7 +5,7 @@ module ecx__core
 use ecx__common
 implicit none(type,external)
 private
-public :: nm2eV, eV2nm, kTe
+public :: nm2eV, eV2nm, kTe, q2c_stcd, q2c_ntcd
 
 contains
 

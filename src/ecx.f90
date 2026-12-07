@@ -7,7 +7,8 @@ module ecx
 !{{{1
 !! Main module for ecx.
 use ecx__common
-use ecx__core, only: k_kTe=>kTe, nm2eV
+use ecx__core, only: k_kTe=>kTe, nm2eV, &
+                     k_q2c_stcd=>q2c_stcd, k_q2c_ntcd=>q2c_ntcd
 use ecx__eis, only: zr, zc, zl, zq, zw, zo, zt, zg
 implicit none(type,external)
 private
@@ -141,6 +142,8 @@ end function
 !}}}
 !-----------------------------------------------------------------------
 
+
+
 !-----------------------------------------------------------------------
 ! Z()
 !-----------------------------------------------------------------------
@@ -270,6 +273,32 @@ end subroutine
 !-----------------------------------------------------------------------
 
 !-----------------------------------------------------------------------
+! Q2C()
+!-----------------------------------------------------------------------
+subroutine Q2C_s(Q, a, Rf, Re, C)
+!! Compute the effective capacitance: 
+!! Surface Time-Constant Distribution
+real(dp), intent(in) :: Q(:)
+real(dp), intent(in) :: a(:)
+real(dp), intent(in) :: Rf(:)
+real(dp), intent(in) :: Re(:)
+real(dp), intent(out) :: C(:)
+C(:) = k_q2c_stcd(Q,a,Rf,Re)
+end subroutine
+
+subroutine Q2C_n(Q, a, Rf, C)
+!! Compute the effective capacitance: 
+!! Normal Time-Constant Distribution.  
+real(dp), intent(in) :: Q(:)
+real(dp), intent(in) :: a(:)
+real(dp), intent(in) :: Rf(:)
+real(dp), intent(out) :: C(:)
+C(:) = k_q2c_ntcd(Q,a,Rf)
+end subroutine
+!-----------------------------------------------------------------------
+
+
+!-----------------------------------------------------------------------
 ! SBV()
 !-----------------------------------------------------------------------
 pure elemental function sbv(U, OCV, j0, aa, ac, za, zc, A, T)result(I)
@@ -364,6 +393,8 @@ I = bv(U, OCV, j0, jdla, jdlc, aa, ac, za, zc, A, T)
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
+
+
 
 !-----------------------------------------------------------------------
 ! NM2EV() 

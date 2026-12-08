@@ -8,7 +8,7 @@ module ecx
 !! Main module for ecx.
 use ecx__common
 use ecx__core, only: k_kTe=>kTe, nm2eV, &
-                     k_q2c_stcd=>q2c_stcd, k_q2c_ntcd=>q2c_ntcd
+                     k_q2c_stcd=>q2c_stcd, k_q2c_ntcd=>q2c_ntcd, k_q2c_wmax=>q2c_wmax
 use ecx__eis, only: zr, zc, zl, zq, zw, zo, zt, zg
 implicit none(type,external)
 private
@@ -33,6 +33,7 @@ character(len=:), allocatable, target :: errmsg_c
 public :: version, capi_version
 public :: kTe, z, mm
 public :: sbv, bv, nernst
+public :: Q2C
 !}}}
 !+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -275,26 +276,54 @@ end subroutine
 !-----------------------------------------------------------------------
 ! Q2C()
 !-----------------------------------------------------------------------
-subroutine Q2C_s(Q, a, Rf, Re, C)
+subroutine Q2C(Q, a, Rf, Re, wmax, method, C)
+!{{{
 !! Compute the effective capacitance: 
 !! Surface Time-Constant Distribution
-real(dp), intent(in) :: Q(:)
-real(dp), intent(in) :: a(:)
-real(dp), intent(in) :: Rf(:)
-real(dp), intent(in) :: Re(:)
-real(dp), intent(out) :: C(:)
-C(:) = k_q2c_stcd(Q,a,Rf,Re)
-end subroutine
+real(dp), contiguous, intent(in) :: Q(:)
+real(dp), contiguous, intent(in) :: a(:)
+real(dp), contiguous, intent(in) :: Rf(:)
+real(dp), contiguous, intent(in) :: Re(:)
+character(len=*), intent(in) :: method
+real(dp), contiguous, intent(in) :: wmax(:)
+real(dp), contiguous, intent(out) :: C(:)
 
-subroutine Q2C_n(Q, a, Rf, C)
-!! Compute the effective capacitance: 
-!! Normal Time-Constant Distribution.  
-real(dp), intent(in) :: Q(:)
-real(dp), intent(in) :: a(:)
-real(dp), intent(in) :: Rf(:)
-real(dp), intent(out) :: C(:)
-C(:) = k_q2c_ntcd(Q,a,Rf)
+if(method == "normal")then
+    C(:) = k_q2c_ntcd(Q,a,Rf)
+else if(method == "surface")then
+    C(:) = k_q2c_stcd(Q,a,Rf,Re)
+else if(method == "max" )then
+    C(:) = k_q2c_wmax(Q,a,Rf,wmax)
+else
+    C(:) = ieee_value(1.0_dp, ieee_quiet_nan)
+end if
 end subroutine
+!}}}
+!-----------------------------------------------------------------------
+subroutine capi_Q2C(Q, a, Rf, Re, wmax, method, method_len, C, n)bind(C, name="ecx_Q2C")
+!{{{
+!! C API
+integer(c_size_t), intent(in), value :: n
+real(c_double), intent(in) :: Q(n)
+real(c_double), intent(in) :: a(n)
+real(c_double), intent(in) :: Rf(n)
+real(c_double), intent(in) :: Re(n)
+real(c_double), intent(in) :: wmax(n)
+type(c_ptr), intent(in), value :: method
+integer(c_size_t), intent(in), value :: method_len
+real(c_double), intent(out) :: C(n)
+
+character(len=method_len, kind=c_char), pointer :: method_fptr
+
+if (.not. c_associated(method) .or. method_len == 0) then
+    call Q2C(Q, a, Rf, Re, wmax, "", C)
+else
+    call c_f_pointer(method, method_fptr)
+    call Q2C(Q, a, Rf, Re, wmax, method_fptr, C)
+end if
+
+end subroutine
+!}}}
 !-----------------------------------------------------------------------
 
 

@@ -12,7 +12,9 @@ module ecx__common
                                            c_char,   &
                                            c_ptr,    &
                                            c_null_char, &
-                                           c_loc
+                                           c_loc, &
+                                           c_associated, &
+                                           c_f_pointer
     use stdlib_kinds, only: int64, dp, int32, sp
     use stdlib_optval, only: optval
     use stdlib_codata, only: PLANCK_CONSTANT_IN_EV_HZ, &      ! CODATA 2022

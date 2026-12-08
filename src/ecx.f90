@@ -20,9 +20,6 @@ private
 character(len=*), parameter :: v = "0.1.0"
 character(len=:), allocatable, target :: vf
 character(len=:), allocatable, target :: vc
-
-character(len=:), allocatable, target :: errmsg_f
-character(len=:), allocatable, target :: errmsg_c
 !}}}
 !-----------------------------------------------------------------------
 
@@ -157,16 +154,11 @@ real(dp), intent(in), contiguous :: w(:)            !! Angular frequencies in ra
 character(len=1), intent(in) :: e       !! Electrochemical element: R, C, L, Q, O, T, G
 complex(dp), intent(out), contiguous :: zout(:)     !! Complex impedance in Ohms.
 integer(int32), intent(out) :: ierr     !! Error status
-character(len=:), intent(out), pointer :: errmsg   !! Error message
-
-
-if(allocated(errmsg_f))then
-    deallocate(errmsg_f)
-endif
+character(len=*), intent(out) :: errmsg   !! Error message
 
 ierr = 0
 if(size(p)<3)then
-    errmsg_f = "The size of p must be 3."
+    errmsg = "The size of p must be 3."
     ierr = 1
     zout = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
             ieee_value(0.0_dp, ieee_quiet_nan), &
@@ -175,41 +167,40 @@ else
     select case(e)
         case("R")
             zout = zr(w, p(1))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case("C")
             zout = zc(w, p(1))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case("L")
             zout = zl(w, p(1))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case("W")
             zout = zw(w, p(1))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case("Q")
             zout = zq(w, p(1), p(2))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case("O")
             zout = zo(w, p(1), p(2), p(3))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case("T")
             zout = zt(w, p(1), p(2), p(3))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case("G")
             zout = zg(w, p(1), p(2))
-            errmsg_f = "No error"
+            errmsg = "No error"
         case DEFAULT
             ierr = 2
-            errmsg_f = "Unknown element: "//e
+            errmsg = "Unknown element: "//e
             zout = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
                     ieee_value(0.0_dp, ieee_quiet_nan), &
                     dp)
     end select
 endif
-errmsg => errmsg_f
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
-subroutine capi_z(p, w, zout, e, k, n, errstat, errmsg)bind(C, name="ecx_z")
+subroutine capi_z(p, w, zout, e, k, n, errstat, errmsg, errmsg_size)bind(C, name="ecx_z")
 !{{{
 !! Compute the complex impedance for the given element.
 integer(c_size_t), intent(in), value :: n            !! Size of w
@@ -219,19 +210,13 @@ real(c_double), intent(in) :: p(k)                   !! Parameters.
 real(c_double), intent(in) :: w(n)                   !! Angular frequencies in rad.s-1
 complex(c_double_complex), intent(out) :: zout(n)    !! Complex impedance in Ohms.
 integer(c_int), intent(out) :: errstat               !! Error status
-type(c_ptr), intent(out) :: errmsg                   !! errmsg Error message
+type(c_ptr), intent(in), value :: errmsg            !! errmsg Error message
+integer(c_size_t), intent(in), value :: errmsg_size  !! Size of errmsg
 
-character(len=:), pointer :: fptr
+character(len=256) :: errmsg_f
 
-call z(p, w, zout, e, errstat, fptr)
-
-if(allocated(errmsg_c))then
-    deallocate(errmsg_c)
-endif
-allocate(character(len=len(fptr)+1) :: errmsg_c)
-
-errmsg_c = fptr // c_null_char
-errmsg = c_loc(errmsg_c)
+call z(p, w, zout, e, errstat, errmsg_f)
+call fstr_to_cstr(trim(errmsg_f), errmsg, errmsg_size)
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
@@ -249,7 +234,7 @@ integer(int32), intent(in) :: n !! Number of voigt elements.
 
 integer(int32) :: i
 integer(int32) :: errstat
-character(len=:), pointer :: errmsg
+character(len=:), allocatable :: errmsg
 complex(dp) :: zr(size(zout))
 complex(dp) :: zc(size(zout))
 
@@ -276,51 +261,44 @@ end subroutine
 !-----------------------------------------------------------------------
 ! Q2C()
 !-----------------------------------------------------------------------
-subroutine Q2C(Q, a, Rf, Re, wmax, method, C)
+subroutine Q2C(Q, a, p, C, ierr, errmsg)
 !{{{
-!! Compute the effective capacitance: 
-!! Surface Time-Constant Distribution
+!! Compute the effective capacitance:
+!!  - Surface Time-Constant Distribution   [BRUG]
+!!  - Normal Time-Constant Distribution    [HSU-MANSFELD]
+!!  - Peak angular frequency               []
 real(dp), contiguous, intent(in) :: Q(:)
 real(dp), contiguous, intent(in) :: a(:)
-real(dp), contiguous, intent(in) :: Rf(:)
-real(dp), contiguous, intent(in) :: Re(:)
-character(len=*), intent(in) :: method
-real(dp), contiguous, intent(in) :: wmax(:)
+real(dp), intent(in) :: p(3)  !! Rf, Re, wmax
 real(dp), contiguous, intent(out) :: C(:)
+integer(int32), intent(out) :: ierr 
+character(len=:), intent(out), pointer :: errmsg   !! Error message
 
-if(method == "normal")then
-    C(:) = k_q2c_ntcd(Q,a,Rf)
-else if(method == "surface")then
-    C(:) = k_q2c_stcd(Q,a,Rf,Re)
-else if(method == "max" )then
-    C(:) = k_q2c_wmax(Q,a,Rf,wmax)
+if(p(3)>0.0_dp)then
+    C(:) = k_q2c_wmax(Q,a,p(1), p(3))
+else if((p(1)>0.0_dp) .and. (p(2)>0.0_dp))then
+    C(:) = k_q2c_stcd(Q, a, p(1), p(2))
+else if(p(1)>0.0_dp)then
+    C(:) = k_q2c_ntcd(Q, a, p(1))
 else
     C(:) = ieee_value(1.0_dp, ieee_quiet_nan)
 end if
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
-subroutine capi_Q2C(Q, a, Rf, Re, wmax, method, method_len, C, n)bind(C, name="ecx_Q2C")
+subroutine capi_Q2C(Q, a, p, C, n, ierr, errmsg)bind(C, name="ecx_Q2C")
 !{{{
 !! C API
 integer(c_size_t), intent(in), value :: n
 real(c_double), intent(in) :: Q(n)
 real(c_double), intent(in) :: a(n)
-real(c_double), intent(in) :: Rf(n)
-real(c_double), intent(in) :: Re(n)
-real(c_double), intent(in) :: wmax(n)
-type(c_ptr), intent(in), value :: method
-integer(c_size_t), intent(in), value :: method_len
+real(c_double), intent(in) :: p(3)
 real(c_double), intent(out) :: C(n)
+integer(c_int), intent(out) :: ierr
+type(c_ptr), intent(in), value :: errmsg
+character(len=:), pointer :: errmsg_fptr
 
-character(len=method_len, kind=c_char), pointer :: method_fptr
-
-if (.not. c_associated(method) .or. method_len == 0) then
-    call Q2C(Q, a, Rf, Re, wmax, "", C)
-else
-    call c_f_pointer(method, method_fptr)
-    call Q2C(Q, a, Rf, Re, wmax, method_fptr, C)
-end if
+call Q2C(Q, a, p, C, ierr, errmsg_fptr)
 
 end subroutine
 !}}}

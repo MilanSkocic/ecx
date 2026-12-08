@@ -41,4 +41,27 @@ module ecx__common
     real(c_double), bind(C, name="ecx_kB_eV") :: capi_kB_eV = kB_eV
     real(c_double), bind(C, name="ecx_qe") :: capi_qe = qe
 
+contains
+
+subroutine fstr_to_cstr(fstr, c_char_p, c_char_p_size)
+!! Pass a f string to C char buffer.
+character(len=*), intent(in) :: fstr
+type(c_ptr), intent(in), value :: c_char_p
+integer(c_size_t), intent(in), value :: c_char_p_size
+
+integer(c_size_t) :: copy_len, i
+character(kind=c_char, len=1), pointer :: f_char_p(:)
+
+if (c_associated(c_char_p) .and. (c_char_p_size > 0_c_size_t))then
+
+    call c_f_pointer(c_char_p, f_char_p, [c_char_p_size])
+    copy_len = min(int(len(fstr), c_size_t), c_char_p_size - 1_c_size_t)
+
+    do i = 1_c_size_t, copy_len
+        f_char_p(i) = fstr(i:i)
+    end do
+    f_char_p(copy_len + 1_c_size_t) = c_null_char
+end if
+end subroutine
+
 end module ecx__common

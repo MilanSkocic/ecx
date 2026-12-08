@@ -9,13 +9,13 @@ program example_in_f
     character(len=1) :: e 
     integer :: errstat
     complex(real64) :: zout(3)
-    character(len=:), pointer :: errmsg
+    character(len=256) :: errmsg
 
     p(1) = r
     e = "R"
     call z(p, w, zout, e, errstat, errmsg)
     print *, zout
-    print *, errstat, errmsg
+    print *, errstat, trim(errmsg)
     
 
 end program

@@ -7,14 +7,11 @@ use ecx__core
 implicit none(type,external)
 private
 
-character(len=:), allocatable, target :: errmsg_f
-character(len=:), allocatable, target :: errmsg_c
-
 public :: zr, zc, zl, zq, zw, zo, zt, zg
 
 contains
 
-pure elemental function zr(w, R) result(Z)
+elemental function zr(w, R) result(Z)
     !! Compute the complex impedance for a resistor. 
     real(dp), intent(in) :: R !! Resistance in Ohms.
     real(dp), intent(in) :: w !! Angular frequencies in rad.s^-1.
@@ -22,7 +19,7 @@ pure elemental function zr(w, R) result(Z)
     Z = cmplx(R, 0.0_dp, kind=dp)
 end function
 
-pure elemental function zc(w, C) result(Z)
+elemental function zc(w, C) result(Z)
     !! Compute the complex impedance for a capacitor. 
     real(dp), intent(in) :: C !! Capacitance in Farad.
     real(dp), intent(in) :: w !! Angular frequencies in rad.s^-1.
@@ -30,7 +27,7 @@ pure elemental function zc(w, C) result(Z)
     Z = cmplx(0.0_dp, -1.0_dp/(C*w), kind=dp)
 end function
 
-pure elemental function zl(w, L)result(Z)
+elemental function zl(w, L)result(Z)
     !! Compute the complex impedance for an inductor. 
     real(dp), intent(in) :: L !! Inductance in Henry.
     real(dp), intent(in) :: w !! Angular frequencies in rad.s^-1.
@@ -38,7 +35,7 @@ pure elemental function zl(w, L)result(Z)
     Z = cmplx(0.0_dp, L*w, kind=dp)
 end function
 
-pure elemental function zq(w, Q, a)result(Z)
+elemental function zq(w, Q, a)result(Z)
     !! Compute the complex impedance for a CPE. 
     real(dp), intent(in) :: Q !! Resistance in S.s^-a
     real(dp), intent(in) :: w !! Angular frequencies in rad.s^-1.
@@ -49,7 +46,7 @@ pure elemental function zq(w, Q, a)result(Z)
     Z = cmplx(mod * cos(a*PI/2), -mod*sin(a*PI/2), kind=dp)
 end function
 
-pure elemental function zw(w, s)result(Z)
+elemental function zw(w, s)result(Z)
     !! Compute the complex impedance for a semi-infinite Warburg.
     real(dp), intent(in) :: w !! Angular frequencies in rad.s^-1.
     real(dp), intent(in) :: s !! Pseudo-Resistance in Ohms.s^(1/2).
@@ -59,7 +56,7 @@ pure elemental function zw(w, s)result(Z)
     Z = cmplx(s2, -s2, kind=dp)
 end function
 
-pure elemental function zo(w, R, tau, n)result(Z)
+elemental function zo(w, R, tau, n)result(Z)
     !! Compute the complex impedance for a finite length warburg
     real(dp), intent(in) :: w !! Angular frequency in rad.s^-1.
     real(dp), intent(in) :: R !! Resistance in Ohms.
@@ -72,7 +69,7 @@ pure elemental function zo(w, R, tau, n)result(Z)
     Z = R/x * tanh(x)
 end function
 
-pure elemental function zt(w, R, tau, n)result(Z)
+elemental function zt(w, R, tau, n)result(Z)
     !! Compute the complex impedance for a finite space warburg
     real(dp), intent(in) :: w !! Angular frequency in rad.s^-1.
     real(dp), intent(in) :: R !! Resistance in Ohms.
@@ -85,7 +82,7 @@ pure elemental function zt(w, R, tau, n)result(Z)
     Z = R/(x * tanh(x))
 end function
 
-pure elemental function zg(w, G, K)result(Z)
+elemental function zg(w, G, K)result(Z)
     !! Compute the complex impedance of the Gerisher element.
     real(dp), intent(in) :: w !! Angular frequency in rad.s^-1.
     real(dp), intent(in) :: G !! Pseudo-Resistance in Ohms.s^(1/2).

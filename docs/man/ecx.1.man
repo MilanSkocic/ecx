@@ -40,8 +40,10 @@ Display additional information when availabl
 \-v, \-\-version
 Show version information and exit.
 .RE
+\"}}}
 
 .SH EXAMPLES
+\"{{{
 .PP 
 Minimal example
 .nf

@@ -54,12 +54,13 @@ static struct option_t options_main[]={
 {NULL, NULL,        NULL,        NULL} };
     
 static struct option_t options_kte[]={
-{"-m", "--mV",      NULL,        "kT/e in mV (default)."},
-{"-V", "--Volt",    NULL,        "kT/e in V."},
-{"-u", "--usage",   NULL,        "Show usage text and exit."},
-{"-v", "--version", NULL,        "Show version information and exit."},
-{"-h", "--help ",   NULL,        "Show help text and exit."},
-{NULL, NULL,        NULL,        NULL} };
+{"-m", "--mV",         NULL,        "kT/e in mV (default)."},
+{"-V", "--Volt",       NULL,        "kT/e in V."},
+{"-H", "--no-headers", NULL,        "Do not show headers."},
+{"-u", "--usage",      NULL,        "Show usage text and exit."},
+{"-v", "--version",    NULL,        "Show version information and exit."},
+{"-h", "--help ",      NULL,        "Show help text and exit."},
+{NULL, NULL,           NULL,        NULL} };
 
 static struct command_t commands[] = {
 {"kte",    "compute the thermal voltage kT/e or RT/F in mV."},
@@ -103,7 +104,7 @@ static void version_text(){
     strcpy(v, "ecx ");
     strcat(v, ecx_version());
     strcat(v, "\n\n");
-    strcat(v, "Copyright (c) 2022 Milan Skocic\n");
+    strcat(v, "Copyright (c) 2022-2026 Milan Skocic\n");
     strcat(v, "License MIT\n");
     strcat(v, "\n");
     strcat(v, "Written by Milan Skocic\n");
@@ -113,7 +114,8 @@ static void version_text(){
 //----------------------------------------------------------------------
 
 //----------------------------------------------------------------------
-// FUNCTION: USAGE_TEXT()
+// FUNCTION: USAGE_TEXT_MAIN()
+//           USAGE_TEXT_KTE()
 //----------------------------------------------------------------------
 //{{{
 static void usage_text_main(int info){
@@ -132,7 +134,8 @@ static void usage_text_kte(int info){
 //----------------------------------------------------------------------
 
 //----------------------------------------------------------------------
-// FUNCTION: HELP_TEXT()
+// FUNCTION: HELP_TEXT_MAIN()
+//           HELP_TEXT_KTE()
 //----------------------------------------------------------------------
 //{{{
 static void help_text_main(){
@@ -248,6 +251,7 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     double *Tvec;
     double coef;
     struct option_t *options;
+    bool fheaders;
 
     optind = 1;
 #if defined(__APPLE__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
@@ -262,10 +266,14 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     }
     
     coef = 1000.0;
-    while ((iopt = getopt(argc, argv, "+:Vmvuh")) != -1) {
+    fheaders = true;
+    while ((iopt = getopt(argc, argv, "+:mVHvuh")) != -1) {
         switch (iopt) {
             case 'V':
                 coef = 1.0;
+                break;
+            case 'H':
+                fheaders = false;
                 break;
             case 'm':
                 coef = 1000.0;
@@ -309,11 +317,11 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
     }
 
     // Compute kT/e
-    printf("%-16s%-16s\n", "T-degC", "kT/e-mV");
+    if(fheaders){ printf("%-16s%-16s%-24s\n", "T-degC", "kT/e-mV", "kT/e.ln(10)-mV.dec-1"); }
     for(i=optind;i<argc;i++){
         T = atof(argv[i]);
         ecx_kTe(&T, &kte, 1);
-        printf("%-+16.2f%-+16.6f\n", T, kte*coef);
+        printf("%-+16.2f%-+16.6f%-+16.6f\n", T, kte*coef, kte*coef*log(10));
     }
     return;
 }//}}}

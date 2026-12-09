@@ -37,7 +37,7 @@ public :: Q2C
 !}}}
 
 contains
-!{{{
+!{{{1
 !-----------------------------------------------------------------------
 ! VERSION()
 !-----------------------------------------------------------------------
@@ -76,7 +76,7 @@ end function capi_version
 ! KTE()
 !-----------------------------------------------------------------------
 pure subroutine kTe(T, k)
-!{{{
+!{{{2
 !! Compute the thermal voltage.
 real(dp), intent(in), contiguous :: T(:)        !! Temperature in °C.
 real(dp), intent(out), contiguous :: k(:)       !! Thermal voltage in V.
@@ -85,7 +85,7 @@ end subroutine
 !}}}
 !-----------------------------------------------------------------------
 pure subroutine capi_kTe(T, k, n)bind(C, name="ecx_kTe")
-!{{{
+!{{{2
 ! C API
 integer(c_size_t), intent(in), value :: n !! Size of T and kTe.
 real(c_double), intent(in) :: T(n)        !! Temperature in °C.
@@ -99,7 +99,7 @@ end subroutine
 ! NERNST()
 !-----------------------------------------------------------------------
 pure function nernst(E0, z, aox, vox, ared, vred, T)result(E)
-!{{{
+!{{{2
 !! Compute the Nernst electrochemical potential in V.
 implicit none
 real(dp), intent(in) :: E0 !! Standard electrochemical potential in V.
@@ -122,7 +122,7 @@ end function
 !}}}
 !-----------------------------------------------------------------------
 pure function capi_nernst(E0, z, aox, vox, nox, ared, vred, nred, T)result(E)bind(C, name="ecx_nernst")
-!{{{
+!{{{2
 !! Compute the Nernst electrochemical potential in V.
 implicit none
 real(c_double), intent(in), value :: E0       !! Standard electrochemical potential in V.
@@ -145,14 +145,14 @@ end function
 !-----------------------------------------------------------------------
 ! Z()
 !-----------------------------------------------------------------------
-subroutine z(p, w, zout, e, ierr, errmsg) 
-!{{{
+subroutine z(e, w, p, ze, ierr, errmsg) 
+!{{{2
  !! Compute the complex impedance.
 implicit none
 real(dp), intent(in), contiguous :: p(:)            !! Parameters defining the element e
 real(dp), intent(in), contiguous :: w(:)            !! Angular frequencies in rad.s-1
-character(len=1), intent(in) :: e       !! Electrochemical element: R, C, L, Q, O, T, G
-complex(dp), intent(out), contiguous :: zout(:)     !! Complex impedance in Ohms.
+character(len=1), intent(in) :: e                   !! Electrochemical element: R, C, L, Q, O, T, G
+complex(dp), intent(out), contiguous :: ze(:)       !! Complex impedance in Ohms.
 integer(int32), intent(out) :: ierr     !! Error status
 character(len=*), intent(out) :: errmsg   !! Error message
 
@@ -160,39 +160,39 @@ ierr = 0
 if(size(p)<3)then
     errmsg = "The size of p must be 3."
     ierr = 1
-    zout = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
+    ze = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
             ieee_value(0.0_dp, ieee_quiet_nan), &
             dp)
 else
     select case(e)
         case("R")
-            zout = zr(w, p(1))
+            ze = zr(w, p(1))
             errmsg = "No error"
         case("C")
-            zout = zc(w, p(1))
+            ze = zc(w, p(1))
             errmsg = "No error"
         case("L")
-            zout = zl(w, p(1))
+            ze = zl(w, p(1))
             errmsg = "No error"
         case("W")
-            zout = zw(w, p(1))
+            ze = zw(w, p(1))
             errmsg = "No error"
         case("Q")
-            zout = zq(w, p(1), p(2))
+            ze = zq(w, p(1), p(2))
             errmsg = "No error"
         case("O")
-            zout = zo(w, p(1), p(2), p(3))
+            ze = zo(w, p(1), p(2), p(3))
             errmsg = "No error"
         case("T")
-            zout = zt(w, p(1), p(2), p(3))
+            ze = zt(w, p(1), p(2), p(3))
             errmsg = "No error"
         case("G")
-            zout = zg(w, p(1), p(2))
+            ze = zg(w, p(1), p(2))
             errmsg = "No error"
         case DEFAULT
             ierr = 2
             errmsg = "Unknown element: "//e
-            zout = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
+            ze = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
                     ieee_value(0.0_dp, ieee_quiet_nan), &
                     dp)
     end select
@@ -200,22 +200,22 @@ endif
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
-subroutine capi_z(p, w, zout, e, k, n, errstat, errmsg, errmsg_size)bind(C, name="ecx_z")
-!{{{
+subroutine capi_z(p, w, ze, e, k, n, ierr, errmsg, errmsg_size)bind(C, name="ecx_z")
+!{{{2
 !! Compute the complex impedance for the given element.
 integer(c_size_t), intent(in), value :: n            !! Size of w
 integer(c_size_t), intent(in), value :: k            !! Size of p
 character(len=1,kind=c_char), intent(in), value :: e !! Electrochemical element: R, C, L, Q, O, T, G
 real(c_double), intent(in) :: p(k)                   !! Parameters.
 real(c_double), intent(in) :: w(n)                   !! Angular frequencies in rad.s-1
-complex(c_double_complex), intent(out) :: zout(n)    !! Complex impedance in Ohms.
-integer(c_int), intent(out) :: errstat               !! Error status
-type(c_ptr), intent(in), value :: errmsg            !! errmsg Error message
+complex(c_double_complex), intent(out) :: ze(n)      !! Complex impedance in Ohms.
+integer(c_int), intent(out) :: ierr                  !! Error status
+type(c_ptr), intent(in), value :: errmsg             !! errmsg Error message
 integer(c_size_t), intent(in), value :: errmsg_size  !! Size of errmsg
 
 character(len=256) :: errmsg_f
 
-call z(p, w, zout, e, errstat, errmsg_f)
+call z(e, w, p, ze, ierr, errmsg_f)
 call fstr_to_cstr(trim(errmsg_f), errmsg, errmsg_size)
 end subroutine
 !}}}
@@ -225,7 +225,7 @@ end subroutine
 ! MM()
 !-----------------------------------------------------------------------
 subroutine mm(p, w, zout, n)
-!{{{
+!{{{2
 !! Compute the measurement model.
 real(dp), intent(in), contiguous :: p(:) !! Parameters.
 real(dp), intent(in), contiguous :: w(:) !! Angular frequencies in rad.s-1
@@ -243,10 +243,10 @@ if(n<1)then
     zout = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), ieee_value(0.0_dp, ieee_quiet_nan), dp)
 else
     if(size(p) == (1+n*2))then
-        call z(p, w, zout, "R", errstat, errmsg)
+        call z("R", w, p, zout, errstat, errmsg)
         do i = 1, n-2
-            call z(p(i+1:), w, zr, "R", errstat, errmsg)
-            call z(p(i+2:), w, zc, "C", errstat, errmsg)
+            call z("R", w, p(i+1:), zr, errstat, errmsg)
+            call z("C", w, p(i+2:), zc, errstat, errmsg)
             zout = zout + (zr*zc) / (zr+zc)
         enddo
     else
@@ -262,7 +262,7 @@ end subroutine
 ! Q2C()
 !-----------------------------------------------------------------------
 subroutine Q2C(Q, a, p, C, ierr, errmsg)
-!{{{
+!{{{2
 !! Compute the effective capacitance:
 !!  - Surface Time-Constant Distribution   [BRUG]
 !!  - Normal Time-Constant Distribution    [HSU-MANSFELD]
@@ -289,7 +289,7 @@ end subroutine
 !}}}
 !-----------------------------------------------------------------------
 subroutine capi_Q2C(Q, a, p, C, n, ierr, errmsg, errmsg_size)bind(C, name="ecx_Q2C")
-!{{{
+!{{{2
 !! C API
 integer(c_size_t), intent(in), value :: n
 real(c_double), intent(in) :: Q(n)
@@ -313,7 +313,7 @@ end subroutine
 ! SBV()
 !-----------------------------------------------------------------------
 pure elemental function sbv(U, OCV, j0, aa, ac, za, zc, A, T)result(I)
-!{{{
+!{{{2
 !! Compute Butler Volmer equation without mass transport.
 real(dp), intent(in) :: OCV !! Open Circuit Voltage in V.
 real(dp), intent(in) :: U !! Electrochemical potential in V.
@@ -335,7 +335,7 @@ end function
 !}}}
 !-----------------------------------------------------------------------
 pure subroutine capi_sbv(U, OCV, j0, aa, ac, za, zc, A, T, I, n)bind(c, name="ecx_sbv")
-!{{{
+!{{{2
 ! CAPI
 integer(c_size_t), intent(in), value :: n   !! Size of U and I.
 real(c_double), intent(in), value :: OCV    !! Open circuit potential in volts.
@@ -357,7 +357,7 @@ end subroutine
 ! BV()
 !-----------------------------------------------------------------------
 elemental function bv(U, OCV, j0, jdla, jdlc, aa, ac, za, zc, A, T)result(I)
-!{{{
+!{{{2
 !! Compute Butler Volmer equation with mass transport.
 implicit none
 real(dp), intent(in) :: OCV !! Open Circuit Voltage in V.
@@ -385,7 +385,7 @@ end function
 !}}}
 !-----------------------------------------------------------------------
 pure subroutine capi_bv(U, OCV, j0, jdla, jdlc, aa, ac, za, zc, A, T, I, n)bind(c, name="ecx_bv")
-!{{{
+!{{{2
 ! C API
 integer(c_size_t), intent(in), value :: n       !! Size of U and I.
 real(c_double), intent(in), value :: OCV        !! Open circuit potential in volts.
@@ -412,7 +412,7 @@ end subroutine
 ! Implemented Fortran driver. Do not use the kernel directly.
 !-----------------------------------------------------------------------
 pure subroutine capi_nm2eV(lambda, E, n)bind(C, name="ecx_nm2eV")
-!{{{
+!{{{2
     !! C API - Convert wavelength to energy
     integer(c_size_t), intent(in), value :: n !! Size of lambda and E.
     real(c_double), intent(in) :: lambda(n) !! Wavelength in nm.

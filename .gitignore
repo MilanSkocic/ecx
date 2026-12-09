@@ -52,5 +52,5 @@ py/src/pyecx/linux
 py/src/pyecx/darwin
 py/src/pyecx/windows
 
-
+*.api
 main_html/

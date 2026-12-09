@@ -56,6 +56,15 @@ def _cast_ndarray(X):
 def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array])->np.ndarray:   
     """
     Compute the complex impedance of the element e.
+
+    Parameters
+    ----------
+    e: str
+        Electrochemical element: R, C, L, Q, O, T, G.
+    w: int, float or 1d-array 
+        Angular frequencies in rad.s-1.
+    p: 1d-array, shape=(3,)
+        Parameters defining the element e.
     """
     _e = str(e)
     _w, w_scalar = _cast_ndarray(w)
@@ -64,7 +73,7 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
     if p_scalar:
         raise TypeError("p must an array-like object with 3 elements.")
     
-    res = _eis.z(_e, _w, _p)
+    res = _ecx.z(_e, _w, _p)
 
     if w_scalar:
         return res[0]

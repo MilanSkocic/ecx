@@ -13,7 +13,7 @@ program example_in_f
 
     p(1) = r
     e = "R"
-    call z(p, w, zout, e, errstat, errmsg)
+    call z(e, w, p, zout, errstat, errmsg)
     print *, zout
     print *, errstat, trim(errmsg)
     

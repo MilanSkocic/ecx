@@ -266,27 +266,29 @@ subroutine Q2C(Q, a, p, C, ierr, errmsg)
 !! Compute the effective capacitance:
 !!  - Surface Time-Constant Distribution   [BRUG]
 !!  - Normal Time-Constant Distribution    [HSU-MANSFELD]
-!!  - Peak angular frequency               []
+!!  - Peak angular frequency               [HSU-MANSFELD]
 real(dp), contiguous, intent(in) :: Q(:)
 real(dp), contiguous, intent(in) :: a(:)
-real(dp), intent(in) :: p(3)  !! Rf, Re, wmax
-real(dp), contiguous, intent(out) :: C(:)
+real(dp), intent(in) :: p(3)                !! R, Re, wmax
+real(dp), contiguous, intent(out) :: C(:)  
 integer(int32), intent(out) :: ierr 
-character(len=:), intent(out), pointer :: errmsg   !! Error message
+character(len=*), intent(out) :: errmsg   !! Error message
 
 if(p(3)>0.0_dp)then
-    C(:) = k_q2c_wmax(Q,a,p(1), p(3))
+    C(:) = k_q2c_wmax(Q,a,p(3))
 else if((p(1)>0.0_dp) .and. (p(2)>0.0_dp))then
     C(:) = k_q2c_stcd(Q, a, p(1), p(2))
 else if(p(1)>0.0_dp)then
     C(:) = k_q2c_ntcd(Q, a, p(1))
 else
+    ierr = -1
+    errmsg = "Unknown method."
     C(:) = ieee_value(1.0_dp, ieee_quiet_nan)
 end if
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
-subroutine capi_Q2C(Q, a, p, C, n, ierr, errmsg)bind(C, name="ecx_Q2C")
+subroutine capi_Q2C(Q, a, p, C, n, ierr, errmsg, errmsg_size)bind(C, name="ecx_Q2C")
 !{{{
 !! C API
 integer(c_size_t), intent(in), value :: n
@@ -294,12 +296,14 @@ real(c_double), intent(in) :: Q(n)
 real(c_double), intent(in) :: a(n)
 real(c_double), intent(in) :: p(3)
 real(c_double), intent(out) :: C(n)
-integer(c_int), intent(out) :: ierr
-type(c_ptr), intent(in), value :: errmsg
-character(len=:), pointer :: errmsg_fptr
+integer(c_int), intent(out) :: ierr               !! Error status
+type(c_ptr), intent(in), value :: errmsg            !! errmsg Error message
+integer(c_size_t), intent(in), value :: errmsg_size  !! Size of errmsg
 
-call Q2C(Q, a, p, C, ierr, errmsg_fptr)
+character(len=256) :: errmsg_f
 
+call Q2C(Q, a, p, C, ierr, errmsg_f)
+call fstr_to_cstr(errmsg_f, errmsg, errmsg_size)
 end subroutine
 !}}}
 !-----------------------------------------------------------------------

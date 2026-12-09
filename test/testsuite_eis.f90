@@ -83,21 +83,17 @@ subroutine test_q2c_stcd(error)
     implicit none
     type(error_type), allocatable, intent(out) :: error 
 
-    integer(int32) :: errstat
-    character(len=:), pointer :: errmsg
+    integer(int32) :: ierr
+    character(len=256), pointer :: errmsg
     
-    real(dp) :: value(1), expected(1), Q(1), a(1), Rf(1), Re(1), wmax(1)
-    character(len=:), allocatable :: method
+    real(dp) :: value(1), expected(1), Q(1), a(1), p(3) 
 
-    method = "surface"
     Q(1) = 1.0d-6
     a(1) = 0.5_dp
-    Rf(1) = 100.0_dp
-    Re(1) = 100.0_dp
-    wmax(1) = 1.0_dp
-
-    expected = Q**(1/a) * ((Re*Rf)/(Re+Rf))**((1-a)/a)
-    call Q2C(Q, a, Rf, Re, wmax, "surface", value) 
+    p(:) = [100.0_dp, 100.0_dp, 0.0_dp]
+    
+    expected = 10.0_dp**-12.0_dp * 50.0_dp ! Q**1/a * ( (Rt*Re))/(Rt+Re) )**((1-a)/a)
+    call Q2C(Q, a, p, value, ierr, errmsg) 
 
     call check(error, value(1), expected(1), thr=1d-16)
     if (allocated(error)) return
@@ -108,21 +104,17 @@ subroutine test_q2c_ntcd(error)
     implicit none
     type(error_type), allocatable, intent(out) :: error 
 
-    integer(int32) :: errstat
-    character(len=:), pointer :: errmsg
+    integer(int32) :: ierr
+    character(len=256), pointer :: errmsg
     
-    real(dp) :: value(1), expected(1), Q(1), a(1), Rf(1), Re(1), wmax(1)
-    character(len=:), allocatable :: method
+    real(dp) :: value(1), expected(1), Q(1), a(1), p(3)
 
-    method = "surface"
     Q(1) = 1.0d-6
     a(1) = 0.5
-    Rf(1) = 100.0_dp
-    Re(1) = 100.0_dp
-    wmax(1) = 1.0_dp
+    p(:) = [100.0_dp, 0.0_dp, 0.0_dp]
 
-    expected = Q**(1/a) * Rf**((1-a)/a)
-    call Q2C(Q, a, Rf, Re, wmax, "normal", value) 
+    expected = 1d-10 ! Q**1/a * R**((1-a)/a)
+    call Q2C(Q, a, p, value, ierr, errmsg) 
 
     call check(error, value(1), expected(1), thr=1d-15)
     if (allocated(error)) return

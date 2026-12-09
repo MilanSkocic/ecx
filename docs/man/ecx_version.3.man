@@ -2,13 +2,13 @@
 
 .SH NAME
 \"{{{
-version \- function
+version \- get the library version
 \"}}}
 
 .SH LIBRARY
 \"{{{
-Codata library 
-.RI ( libecx ", " \-lecx )
+@LIBNAME@ library
+.RI ( lib@LIBNAME@ ", " \-l@LIBNAME@ )
 \"}}}
 
 .SH SYNOPSIS

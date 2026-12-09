@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Sun Dec  6 10:32:54 2026 -->
+<!-- CreationDate: Wed Dec  9 20:15:33 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -227,13 +227,13 @@ real(real64) :: p(3) = 0.0d0 <br>
 character(len=1) :: e <br>
 integer :: errstat <br>
 complex(real64) :: zout(3) <br>
-character(len=:), pointer :: errmsg</p>
+character(len=256) :: errmsg</p>
 
 <p style="margin-left:6%; margin-top: 1em">p(1) = r <br>
 e = &quot;R&quot; <br>
-call z(p, w, zout, e, errstat, errmsg) <br>
+call z(e, w, p, zout, errstat, errmsg) <br>
 print *, zout <br>
-print *, errstat, errmsg</p>
+print *, errstat, trim(errmsg)</p>
 
 <p style="margin-left:6%; margin-top: 1em">end program</p>
 
@@ -253,10 +253,11 @@ double p[3] = {100.00, 0.0, 0.0}; <br>
 ecx_cdouble z[3] = {ecx_cbuild(0.0,0.0), <br>
 ecx_cbuild(0.0, 0.0), <br>
 ecx_cbuild(0.0, 0.0)}; <br>
-char *errmsg;</p>
+char errmsg[256]=&quot;&quot;;</p>
 
-<p style="margin-left:6%; margin-top: 1em">ecx_eis_z(p, w,
-z, &rsquo;R&rsquo;, 3, 3, &amp;errstat, &amp;errmsg);</p>
+<p style="margin-left:6%; margin-top: 1em">ecx_z(p, w, z,
+&rsquo;R&rsquo;, 3, 3, &amp;errstat, errmsg,
+sizeof(errmsg));</p>
 
 <p style="margin-left:6%; margin-top: 1em">for(i=0;
 i&lt;3;i++){ <br>

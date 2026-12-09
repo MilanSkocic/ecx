@@ -1,0 +1,362 @@
+<!-- Creator     : groff version 1.25.0 -->
+<!-- CreationDate: Wed Dec  9 20:15:33 2026 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+       body    { max-width: 80ch; margin-left: auto; margin-right: auto; padding: 1em; }
+       img     { max-width: 100%; height: auto; }
+         .code-display { display: block; font-family: monospace; }
+         .code-display p { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>ecx_z</title>
+
+</head>
+<body>
+
+<h1 align="center">ecx_z</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#LIBRARY">LIBRARY</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#RETURN VALUE">RETURN VALUE</a><br>
+<a href="#EXAMPLE">EXAMPLE</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">z - compute the
+complex impedance</p>
+
+<h2>LIBRARY
+<a name="LIBRARY"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">ecx library
+(<i>libecx</i>, <i>-lecx</i>)</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em">Fortran</p></td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>subroutine z(</b><i>e, w, p,
+ze, ierr, errmsg</i><b>)</b></p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+</td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>p(:)</i></p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+</td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>w(:)</i></p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+</td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>character(len=1), intent(in)
+::</b> <i>e</i></p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+</td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>complex(dp), intent(out),
+contiguous ::</b> <i>ze(:)</i></p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+</td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>integer(int32), intent(out)
+::</b> <i>ierr</i></p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+</td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>character(len=*), intent(out)
+::</b> <i>errmsg</i></p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em">C</p></td>
+<td width="4%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>void ecx_z(double</b>
+<i>*p,</i><b>double *</b><i>w,</i><b>ecx_cdouble
+*</b><i>z,</i><b>char</b> <i>e,</i><b>size_t</b>
+<i>k,</i><b>size_t</b> <i>n,</i><b>int
+*</b><i>errstat,</i><b>char *</b><i>errmsg,</i><b>size_t</b>
+<i>errmsg_size)</i></p> </td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em">Python</p></td>
+<td width="4%"></td>
+<td width="81%">
+
+
+
+<p style="margin-top: 1em"><b>z(</b><i>e:</i><b>str,</b><i>w:</i><b>Union[np.ndarray,array.array,int,float],</b><i>p:</i><b>Union[np.ndarray,array.array])-&gt;np.ndarray:</b></p> </td></tr>
+</table>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Compute the
+complex impedance <i>Z</i>(<i>w</i>).</p>
+
+<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>e</i></p></td>
+<td width="11%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Electrochemical element: R, C,
+L, Q, O, T, G.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>w</i></p></td>
+<td width="11%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Angular frequencies in rad.s-1.
+Rank-1 array.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>p</i>(3)</p></td>
+<td width="11%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Parameters of the element
+<i>e</i>. Rank-1 array of size 3.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>ze</i></p></td>
+<td width="11%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Complex impedance in Ohm. Rank-1
+array of the same size as <i>w</i>.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>ierr</i></p></td>
+<td width="11%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Error code.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>errmsg</i></p></td>
+<td width="11%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Error message.</p></td></tr>
+</table>
+
+<h2>RETURN VALUE
+<a name="RETURN VALUE"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>ze</i></p></td>
+<td width="11%"></td>
+<td width="65%">
+
+
+<p style="margin-top: 1em">is filled with NaN if the
+element is not recognized.</p></td>
+<td width="10%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>ierr</i></p></td>
+<td width="11%"></td>
+<td width="65%">
+
+
+<p style="margin-top: 1em">&gt; 0 if an error occurred</p></td>
+<td width="10%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>errmsg</i></p></td>
+<td width="11%"></td>
+<td width="65%">
+
+
+<p style="margin-top: 1em">is set with the corresponding
+error message.</p></td>
+<td width="10%">
+</td></tr>
+</table>
+
+<h2>EXAMPLE
+<a name="EXAMPLE"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Fortran: <br>
+use ecx <br>
+implicit none</p>
+
+<p style="margin-left:6%; margin-top: 1em">real(real64) ::
+w(3) = [1.0d0, 1.0d0, 100.0d0] <br>
+real(real64) :: r = 100.0d0 <br>
+real(real64) :: p(3) = 0.0d0 <br>
+character(len=1) :: e <br>
+integer :: errstat <br>
+complex(real64) :: zout(3) <br>
+character(len=256) :: errmsg</p>
+
+<p style="margin-left:6%; margin-top: 1em">p(1) = r <br>
+e = &quot;R&quot; <br>
+call z(e, w, p, zout, errstat, errmsg) <br>
+print *, zout <br>
+print *, errstat, trim(errmsg)</p>
+
+<p style="margin-left:6%; margin-top: 1em">C: <br>
+#include &lt;stdio.h&gt; <br>
+#include &lt;stdlib.h&gt; <br>
+#include &quot;ecx.h&quot;</p>
+
+<p style="margin-left:6%; margin-top: 1em">int
+main(void){</p>
+
+<p style="margin-left:6%; margin-top: 1em">int errstat, i;
+<br>
+double w[3] = {1.0, 1.0, 1.0}; <br>
+double p[3] = {100.00, 0.0, 0.0}; <br>
+ecx_cdouble z[3] = {ecx_cbuild(0.0,0.0), <br>
+ecx_cbuild(0.0, 0.0), <br>
+ecx_cbuild(0.0, 0.0)}; <br>
+char errmsg[256]=&quot;&quot;;</p>
+
+<p style="margin-left:6%; margin-top: 1em">ecx_z(p, w, z,
+&rsquo;R&rsquo;, 3, 3, &amp;errstat, errmsg,
+sizeof(errmsg));</p>
+
+<p style="margin-left:6%; margin-top: 1em">for(i=0;
+i&lt;3;i++){ <br>
+printf(&quot;%f %f 0, creal(z[i]), cimag(z[i])); <br>
+} <br>
+printf(&quot;%d %s0, errstat, errmsg); <br>
+return EXIT_SUCCESS; <br>
+}</p>
+
+<p style="margin-left:6%; margin-top: 1em">Python: <br>
+import pyecx</p>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>ecx</b>(1)
+<b>ecx_lib</b>(3)</p>
+<hr>
+</body>
+</html>

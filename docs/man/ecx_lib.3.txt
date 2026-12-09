@@ -68,13 +68,13 @@ EXAMPLES
          character(len=1) :: e
          integer :: errstat
          complex(real64) :: zout(3)
-         character(len=:), pointer :: errmsg
+         character(len=256) :: errmsg
 
          p(1) = r
          e = "R"
-         call z(p, w, zout, e, errstat, errmsg)
+         call z(e, w, p, zout, errstat, errmsg)
          print *, zout
-         print *, errstat, errmsg
+         print *, errstat, trim(errmsg)
 
          end program
 
@@ -91,9 +91,9 @@ EXAMPLES
              ecx_cdouble z[3] = {ecx_cbuild(0.0,0.0),
                                  ecx_cbuild(0.0, 0.0),
                                  ecx_cbuild(0.0, 0.0)};
-             char *errmsg;
+             char errmsg[256]="";
 
-             ecx_eis_z(p, w, z, 'R', 3, 3, &errstat, &errmsg);
+             ecx_z(p, w, z, 'R', 3, 3, &errstat, errmsg, sizeof(errmsg));
 
              for(i=0; i<3;i++){
                  printf("%f %f 0, creal(z[i]), cimag(z[i]));
@@ -133,4 +133,4 @@ EXAMPLES
 SEE ALSO
      ecx(1) ecx_lib(3)
 
-0.1.0                       06 December 2026                 ecx_lib(3)
+0.1.0                       09 December 2026                 ecx_lib(3)

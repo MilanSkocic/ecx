@@ -13,8 +13,8 @@
 #define VERSION_SIZE 256
 
 #define ERR_MSG_SIZE                  256
-#define ERR_GLOBAL_FLAGS              -1
-#define ERR_NUMBER                    -2
+#define ERR_GLOBAL_FLAGS              1
+#define ERR_NUMBER                    2
 
 //**********************************************************************
 // STRUCT OPTION_T

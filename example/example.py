@@ -9,9 +9,9 @@ C = 1e-6
 w = np.logspace(6, -3, 100)
 
 p = np.asarray([R, 0.0, 0.0])
-zr = np.asarray(pyecx.z("R", w, p))
+zr = pyecx.z("R", w, p)
 p = np.asarray([C, 0.0, 0.0])
-zc = np.asarray(pyecx.z("C", w, p))
+zc = pyecx.z("C", w, p)
 zrc = zr*zc / (zr+zc)
 print("finish")
 
@@ -23,4 +23,13 @@ ax.plot(zrc.real, zrc.imag, "g.", label="R/C")
 
 ax.invert_yaxis()
 
+Q = 1e-6
+a = 0.5 
+R = 100.0
+Re = 100.0
+wmax = 0.0
+C = pyecx.Q2C(Q, a, (R, Re, wmax))
+print(C)
+
 plt.show()
+

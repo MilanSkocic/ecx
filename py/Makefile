@@ -22,6 +22,7 @@ package: wheels sdist
 wheels: $(SETUP)
 	@set -e; for v in $(PY_VERSIONS); do \
 		echo "########### PYTHON $$v ##########"; \
+		$(FPM_PY)$$v setup.py build_ext --inplace; \
 		$(FPM_PY)$$v -m build --no-isolation --wheel; \
 		echo "#################################"; \
 	done

@@ -35,6 +35,7 @@ def _cast_ndarray(X):
     X_: 1d-array
         Numpy ndarray of rank 1.
     """
+    #{{{
     scalar = False
     if isinstance(X, (int, float)):
         X_ = np.asarray((X,), dtype="f8")
@@ -46,17 +47,37 @@ def _cast_ndarray(X):
             raise TypeError("X must be a 1d-array of floats.")
     elif isinstance(X, array.array):
         X_ = np.asarray(X, dtype="f8")
+    elif isinstance(X, list):
+        X_ = np.asarray(X, dtype="f8")
+    elif isinstance(X, tuple):
+        X_ = np.asarray(X, dtype="f8")
     else:
         raise TypeError("X must be a 1d-array of floats.")
 
     return X_, scalar
+    #}}}
 
 
 
-def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array])->np.ndarray:   
+def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array])->np.ndarray:
     """
     Compute the complex impedance of the element e.
+
+    Parameters
+    ----------
+    e: str
+        Electrochemical element: R, C, L, Q, O, T, G.
+    w: int, float or 1d-array 
+        Angular frequencies in rad.s-1.
+    p: 1d-array, shape=(3,)
+        Parameters defining the element e.
+
+    Returns
+    -------
+    z: complex
+        Complex impedance in Ohm.
     """
+    #{{{
     _e = str(e)
     _w, w_scalar = _cast_ndarray(w)
     _p, p_scalar = _cast_ndarray(p)
@@ -64,11 +85,47 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
     if p_scalar:
         raise TypeError("p must an array-like object with 3 elements.")
     
-    res = _eis.z(_e, _w, _p)
+    res = np.asarray(_ecx.z(_e, _w, _p))
 
     if w_scalar:
-        return res[0]
+        return float(res[0])
     else:
         return res
+    #}}}
 
+def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array,int,float]):
+    """
+    Compute the effective capacitance:
+     - Surface Time-Constant Distribution   [BRUG]
+     - Normal Time-Constant Distribution    [HSU-MANSFELD]
+     - Peak angular frequency               [HSU-MANSFELD]
 
+    Parameters
+    ----------
+    Q: int, float or 1d-array
+        CPE parameter in S.s^a or Ohm.s^a.
+    a: int, float or 1d-array
+        CPE exponent.
+    p: array, shape=(3,)  
+        p = [R, Re, wmax]
+
+    Returns
+    -------
+    C: int, float or 1d-array
+        Effective capacitance in F.
+    """
+    #{{{
+    _Q, _Qs = _cast_ndarray(Q)
+    _a, _as = _cast_ndarray(a)
+    _p, _ps = _cast_ndarray(p)
+
+    if _ps:
+        raise TypeError("p must an array-like object with 3 elements.")
+
+    res = np.asarray(_ecx.Q2C(_Q, _a, _p))
+
+    if _Qs and _as:
+        return float(res[0])
+    else:
+        return res
+    #}}}

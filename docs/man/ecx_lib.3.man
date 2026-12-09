@@ -7,8 +7,8 @@ ecx \- library for electrochemistry
 
 .SH LIBRARY
 \"{{{
-ecx library
-.RI ( libecx ", " \-lecx )
+@LIBNAME@ library
+.RI ( lib@LIBNAME@ ", " \-l@LIBNAME@ )
 \"}}}
 
 .SH SYNOPSIS

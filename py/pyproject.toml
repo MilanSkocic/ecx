@@ -28,4 +28,4 @@ where = ["src"]
 pyecx = ["libecx.*", "ecx*", "linux/**", "darwin/**", "windows/**", "libgfortran*", "libquadmath*", "libgcc_s*", "libwinpthread*"]
 
 [project.scripts]
-pyciaaw = "pyciaaw:main"
+pyecx = "pyecx:main"

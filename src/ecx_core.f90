@@ -32,36 +32,35 @@ lambda = h_eV * c / (E * 1.0d-9)
 end function
 
 
-elemental function q2c_stcd(Q, a, Rf, Re)result(C)
+elemental function q2c_stcd(Q, a, Rt, Re)result(C)
 !! Compute the effective capacitance from the CPE parameters Q and a.
-!! Surface Time-Constant Distribution.  
+!! The Surface Time-Constant Distribution is given by the Burg et a. equation.
 real(dp), intent(in) :: Q         !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), intent(in) :: a         !! CPE exponent.
-real(dp), intent(in) :: Rf        !! Film resistance in Ohm.
+real(dp), intent(in) :: Rt        !! Charge transfer in Ohm.
 real(dp), intent(in) :: Re        !! Electrolyte resistance in Ohm.
-real(dp) :: C
-C = Q**(1/a) * ((Re*Rf)/(Re+Rf))**((1-a)/a)
+real(dp) :: C                     !! Effective capacitance in F.
+C = Q**(1.0_dp/a) * ((Re*Rt)/(Re+Rt))**((1.0_dp-a)/a)
 end function
 
 elemental function q2c_ntcd(Q, a, Rf)result(C)
 !! Compute the effective capacitance from the CPE parameters Q and a.
-!! Normal Time-Constant Distribution.
+!! The Normal Time-Constant Distribution is given by the Hsu and Mansfeld equation.
 real(dp), intent(in) :: Q         !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), intent(in) :: a         !! CPE exponent.
 real(dp), intent(in) :: Rf        !! Film resistance in Ohm.
-real(dp) :: C
-C = Q**(1/a) * Rf**((1-a)/a)
+real(dp) :: C                     !! Effective capacitance in F.
+C = Q**(1.0_dp/a) * Rf**((1.0_dp-a)/a)
 end function
 
-elemental function q2c_wmax(Q,a,R,wmax)result(C)
+elemental function q2c_wmax(Q,a,wmax)result(C)
 !! Compute the effective capacitance from the CPE parameters Q and a.
-!! Semi-circle peak
+!! Semi-circle peak is given by the Hsu and Manfeld equation.
 real(dp), intent(in) :: Q         !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), intent(in) :: a         !! CPE exponent.
-real(dp), intent(in) :: R         !! Film resistance in Ohm.
 real(dp), intent(in) :: wmax      !! Angular frequency the -ImZ is maximal 
-real(dp) :: C
-C = ieee_value(1.0_dp, ieee_quiet_nan)
+real(dp) :: C                     !! Effective capacitance in F.
+C = 1.0_dp/Q * wmax**(a-1.0_dp)
 end function
 
 end module

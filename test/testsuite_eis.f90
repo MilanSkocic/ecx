@@ -31,7 +31,7 @@ subroutine test_zr(error)
     complex(dp) :: zv(1)
     complex(dp) :: value, expected
 
-    call z(p, w, zv, "R", errstat, errmsg)
+    call z("R", w, p, zv, errstat, errmsg)
     value = zv(1)
     expected = (100.0d0, 0.0d0)
 
@@ -50,7 +50,7 @@ subroutine test_zc(error)
     complex(dp) :: zv(1)
     complex(dp) :: value, expected
 
-    call z(p, w, zv, "C", errstat, errmsg)
+    call z("C", w, p, zv, errstat, errmsg)
     value = zv(1)
     expected = (0.0d0, -1.0d0)
 
@@ -70,7 +70,7 @@ subroutine test_zl(error)
     complex(dp) :: zv(1)
     complex(dp) :: value, expected
 
-    call z(p, w, zv, "L", errstat, errmsg)
+    call z("L", w, p, zv, errstat, errmsg)
     value = zv(1)
     expected = (0.0d0, 1.0d0)
 
@@ -92,7 +92,7 @@ subroutine test_q2c_stcd(error)
     a(1) = 0.5_dp
     p(:) = [100.0_dp, 100.0_dp, 0.0_dp]
     
-    expected = 10.0_dp**-12.0_dp * 50.0_dp ! Q**1/a * ( (Rt*Re))/(Rt+Re) )**((1-a)/a)
+    expected = 1.0d-12 * 50.0_dp ! Q**1/a * ( (Rt*Re))/(Rt+Re) )**((1-a)/a)
     call Q2C(Q, a, p, value, ierr, errmsg) 
 
     call check(error, value(1), expected(1), thr=1d-16)

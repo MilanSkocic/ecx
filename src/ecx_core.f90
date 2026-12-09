@@ -39,7 +39,7 @@ real(dp), intent(in) :: Q         !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), intent(in) :: a         !! CPE exponent.
 real(dp), intent(in) :: Rt        !! Charge transfer in Ohm.
 real(dp), intent(in) :: Re        !! Electrolyte resistance in Ohm.
-real(dp) :: C
+real(dp) :: C                     !! Effective capacitance in F.
 C = Q**(1.0_dp/a) * ((Re*Rt)/(Re+Rt))**((1.0_dp-a)/a)
 end function
 
@@ -49,7 +49,7 @@ elemental function q2c_ntcd(Q, a, Rf)result(C)
 real(dp), intent(in) :: Q         !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), intent(in) :: a         !! CPE exponent.
 real(dp), intent(in) :: Rf        !! Film resistance in Ohm.
-real(dp) :: C
+real(dp) :: C                     !! Effective capacitance in F.
 C = Q**(1.0_dp/a) * Rf**((1.0_dp-a)/a)
 end function
 
@@ -59,7 +59,7 @@ elemental function q2c_wmax(Q,a,wmax)result(C)
 real(dp), intent(in) :: Q         !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), intent(in) :: a         !! CPE exponent.
 real(dp), intent(in) :: wmax      !! Angular frequency the -ImZ is maximal 
-real(dp) :: C
+real(dp) :: C                     !! Effective capacitance in F.
 C = 1.0_dp/Q * wmax**(a-1.0_dp)
 end function
 

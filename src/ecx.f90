@@ -267,12 +267,12 @@ subroutine Q2C(Q, a, p, C, ierr, errmsg)
 !!  - Surface Time-Constant Distribution   [BRUG]
 !!  - Normal Time-Constant Distribution    [HSU-MANSFELD]
 !!  - Peak angular frequency               [HSU-MANSFELD]
-real(dp), contiguous, intent(in) :: Q(:)
-real(dp), contiguous, intent(in) :: a(:)
-real(dp), intent(in) :: p(3)                !! R, Re, wmax
-real(dp), contiguous, intent(out) :: C(:)  
-integer(int32), intent(out) :: ierr 
-character(len=*), intent(out) :: errmsg   !! Error message
+real(dp), contiguous, intent(in) :: Q(:)   !! CPE parameter in S.s^a or Ohm.s^a.
+real(dp), contiguous, intent(in) :: a(:)   !! CPE exponent.
+real(dp), intent(in) :: p(3)               !! R, Re, wmax
+real(dp), contiguous, intent(out) :: C(:)  !! Effective capacitance in F.
+integer(int32), intent(out) :: ierr        !! Error code. 
+character(len=*), intent(out) :: errmsg    !! Error message
 
 if(p(3)>0.0_dp)then
     C(:) = k_q2c_wmax(Q,a,p(3))
@@ -291,14 +291,14 @@ end subroutine
 subroutine capi_Q2C(Q, a, p, C, n, ierr, errmsg, errmsg_size)bind(C, name="ecx_Q2C")
 !{{{2
 !! C API
-integer(c_size_t), intent(in), value :: n
-real(c_double), intent(in) :: Q(n)
-real(c_double), intent(in) :: a(n)
-real(c_double), intent(in) :: p(3)
-real(c_double), intent(out) :: C(n)
-integer(c_int), intent(out) :: ierr               !! Error status
-type(c_ptr), intent(in), value :: errmsg            !! errmsg Error message
-integer(c_size_t), intent(in), value :: errmsg_size  !! Size of errmsg
+integer(c_size_t), intent(in), value :: n           !! Size of Q, a, C.
+real(c_double), intent(in) :: Q(n)                  !! CPE parameter in S.s^a or Ohm.s^a.
+real(c_double), intent(in) :: a(n)                  !! CPE exponent.
+real(c_double), intent(in) :: p(3)                  !! R, Re, wmax
+real(c_double), intent(out) :: C(n)                 !! Effective capacitance in F.
+integer(c_int), intent(out) :: ierr                 !! Error status
+type(c_ptr), intent(in), value :: errmsg            !! Error message
+integer(c_size_t), intent(in), value :: errmsg_size !! Size of errmsg
 
 character(len=256) :: errmsg_f
 

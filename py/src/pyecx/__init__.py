@@ -35,6 +35,7 @@ def _cast_ndarray(X):
     X_: 1d-array
         Numpy ndarray of rank 1.
     """
+    #{{{
     scalar = False
     if isinstance(X, (int, float)):
         X_ = np.asarray((X,), dtype="f8")
@@ -50,10 +51,11 @@ def _cast_ndarray(X):
         raise TypeError("X must be a 1d-array of floats.")
 
     return X_, scalar
+    #}}}
 
 
 
-def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array])->np.ndarray:   
+def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array])->np.ndarray:
     """
     Compute the complex impedance of the element e.
 
@@ -66,6 +68,7 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
     p: 1d-array, shape=(3,)
         Parameters defining the element e.
     """
+    #{{{
     _e = str(e)
     _w, w_scalar = _cast_ndarray(w)
     _p, p_scalar = _cast_ndarray(p)
@@ -79,5 +82,5 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
         return res[0]
     else:
         return res
-
+    #}}}
 

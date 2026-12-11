@@ -44,6 +44,7 @@ module ecx__common
 contains
 
 subroutine fstr_to_cstr(fstr, c_char_p, c_char_p_size)
+!{{{
 !! Pass a f string to C char buffer.
 character(len=*), intent(in) :: fstr
 type(c_ptr), intent(in), value :: c_char_p
@@ -63,5 +64,6 @@ if (c_associated(c_char_p) .and. (c_char_p_size > 0_c_size_t))then
     f_char_p(copy_len + 1_c_size_t) = c_null_char
 end if
 end subroutine
+!}}}
 
 end module ecx__common

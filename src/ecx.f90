@@ -13,6 +13,12 @@ use ecx__eis, only: zr, zc, zl, zq, zw, zo, zt, zg
 implicit none(type,external)
 private
 
+integer, parameter :: ERR_P_SIZE                    = 1
+integer, parameter :: ERR_UNKNOWN_ELEMENT           = 2
+integer, parameter :: ERR_Qa_SIZE                   = 3
+integer, parameter :: ERR_UNKNOWN_METHOD            = 4
+
+
 !-----------------------------------------------------------------------
 ! MODULE VARIABLES
 !-----------------------------------------------------------------------
@@ -157,9 +163,11 @@ integer(int32), intent(out) :: ierr     !! Error status
 character(len=*), intent(out) :: errmsg   !! Error message
 
 ierr = 0
+errmsg = "No error."
+
 if(size(p)<3)then
     errmsg = "The size of p must be 3."
-    ierr = 1
+    ierr = ERR_P_SIZE
     ze = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
             ieee_value(0.0_dp, ieee_quiet_nan), &
             dp)
@@ -190,7 +198,7 @@ else
             ze = zg(w, p(1), p(2))
             errmsg = "No error"
         case DEFAULT
-            ierr = 2
+            ierr = ERR_UNKNOWN_ELEMENT
             errmsg = "Unknown element: "//e
             ze = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
                     ieee_value(0.0_dp, ieee_quiet_nan), &
@@ -200,15 +208,15 @@ endif
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
-subroutine capi_z(p, w, ze, e, k, n, ierr, errmsg, errmsg_size)bind(C, name="ecx_z")
+subroutine capi_z(e, w, p, ze, nwz, np, ierr, errmsg, errmsg_size)bind(C, name="ecx_z")
 !{{{2
 !! Compute the complex impedance for the given element.
-integer(c_size_t), intent(in), value :: n            !! Size of w
-integer(c_size_t), intent(in), value :: k            !! Size of p
+integer(c_size_t), intent(in), value :: nwz            !! Size of w
+integer(c_size_t), intent(in), value :: np            !! Size of p
 character(len=1,kind=c_char), intent(in), value :: e !! Electrochemical element: R, C, L, Q, O, T, G
-real(c_double), intent(in) :: p(k)                   !! Parameters.
-real(c_double), intent(in) :: w(n)                   !! Angular frequencies in rad.s-1
-complex(c_double_complex), intent(out) :: ze(n)      !! Complex impedance in Ohms.
+real(c_double), intent(in) :: p(np)                   !! Parameters.
+real(c_double), intent(in) :: w(nwz)                   !! Angular frequencies in rad.s-1
+complex(c_double_complex), intent(out) :: ze(nwz)      !! Complex impedance in Ohms.
 integer(c_int), intent(out) :: ierr                  !! Error status
 type(c_ptr), intent(in), value :: errmsg             !! errmsg Error message
 integer(c_size_t), intent(in), value :: errmsg_size  !! Size of errmsg
@@ -264,15 +272,30 @@ end subroutine
 subroutine Q2C(Q, a, p, C, ierr, errmsg)
 !{{{2
 !! Compute the effective capacitance:
-!!  - Surface Time-Constant Distribution   [BRUG]
-!!  - Normal Time-Constant Distribution    [HSU-MANSFELD]
-!!  - Peak angular frequency               [HSU-MANSFELD]
+!!  - Surface Time-Constant Distribution   p(1)> 0.0,  p(2)> 0.0, p(3)<=0.0
+!!  - Normal Time-Constant Distribution    p(1)> 0.0,  p(2)<=0.0, p(3)<=0.0
+!!  - Peak angular frequency               p(1)<=0.0,  p(2)<=0.0, p(3)> 0.0
 real(dp), contiguous, intent(in) :: Q(:)   !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), contiguous, intent(in) :: a(:)   !! CPE exponent.
-real(dp), intent(in) :: p(3)               !! R, Re, wmax
+real(dp), intent(in) :: p(:)               !! p=[R, Re, wmax]
 real(dp), contiguous, intent(out) :: C(:)  !! Effective capacitance in F.
 integer(int32), intent(out) :: ierr        !! Error code. 
 character(len=*), intent(out) :: errmsg    !! Error message
+
+ierr = 0
+errmsg = "No error."
+
+if(size(Q) /= size(a)) then
+    ierr = ERR_Qa_SIZE
+    errmsg = "Q and a must have the same size."
+end if
+
+if(size(p) < 3) then
+    ierr = ERR_P_SIZE
+    errmsg = "p must have a size of at least 3 elements."
+    C(:) = ieee_value(1.0_dp, ieee_quiet_nan)
+    return
+end if
 
 if(p(3)>0.0_dp)then
     C(:) = k_q2c_wmax(Q,a,p(3))
@@ -281,24 +304,25 @@ else if((p(1)>0.0_dp) .and. (p(2)>0.0_dp))then
 else if(p(1)>0.0_dp)then
     C(:) = k_q2c_ntcd(Q, a, p(1))
 else
-    ierr = -1
+    ierr = ERR_UNKNOWN_METHOD
     errmsg = "Unknown method."
     C(:) = ieee_value(1.0_dp, ieee_quiet_nan)
 end if
 end subroutine
 !}}}
 !-----------------------------------------------------------------------
-subroutine capi_Q2C(Q, a, p, C, n, ierr, errmsg, errmsg_size)bind(C, name="ecx_Q2C")
+subroutine capi_Q2C(Q, a, p, C, nQac, np, ierr, errmsg, errmsg_size)bind(C, name="ecx_Q2C")
 !{{{2
 !! C API
-integer(c_size_t), intent(in), value :: n           !! Size of Q, a, C.
-real(c_double), intent(in) :: Q(n)                  !! CPE parameter in S.s^a or Ohm.s^a.
-real(c_double), intent(in) :: a(n)                  !! CPE exponent.
-real(c_double), intent(in) :: p(3)                  !! R, Re, wmax
-real(c_double), intent(out) :: C(n)                 !! Effective capacitance in F.
+integer(c_size_t), intent(in), value :: nQaC        !! Size of Q, a, C.
+integer(c_size_t), intent(in), value :: np          !! Size of p. np >= 3.
+real(c_double), intent(in) :: Q(nQaC)                  !! CPE parameter in S.s^a or Ohm.s^a.
+real(c_double), intent(in) :: a(nQaC)                  !! CPE exponent.
+real(c_double), intent(in) :: p(np)                  !! R, Re, wmax
+real(c_double), intent(out) :: C(nQaC)                 !! Effective capacitance in F.
 integer(c_int), intent(out) :: ierr                 !! Error status
 type(c_ptr), intent(in), value :: errmsg            !! Error message
-integer(c_size_t), intent(in), value :: errmsg_size !! Size of errmsg
+integer(c_size_t), intent(in), value :: errmsg_size  !! Size of errmsg
 
 character(len=256) :: errmsg_f
 

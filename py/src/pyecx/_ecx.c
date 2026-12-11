@@ -168,7 +168,7 @@ static PyObject *z(PyObject *self, PyObject *args){
     Py_buffer *buffer;
     Py_buffer *buffer_p;
     Py_buffer new_buffer;
-    size_t k, n;
+    size_t nwz, np;
     int errstat;
     char errmsg[256]="";
 
@@ -189,9 +189,9 @@ static PyObject *z(PyObject *self, PyObject *args){
     p = (double *) buffer_p->buf;
     e = element[0];
     z = (ecx_cdouble *) new_buffer.buf;
-    k = buffer_p->shape[0];
-    n = buffer->shape[0];
-    ecx_z(p, w, z, e, k, n, &errstat, errmsg, sizeof(errmsg));
+    np = buffer_p->shape[0];
+    nwz = buffer->shape[0];
+    ecx_z(e, w, p, z, nwz, np, &errstat, errmsg, sizeof(errmsg));
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
 }
@@ -216,7 +216,7 @@ double *a;
 double *p;
 double *C;
 
-size_t n;
+size_t nQaC, np;
 
 int ierr;
 char errmsg[256]="";
@@ -241,9 +241,14 @@ a = (double *) a_buffer->buf;
 p = (double *) p_buffer->buf;
 C = (double *) C_buffer.buf;
 
-n = Q_buffer->shape[0];
-ecx_Q2C(Q, a, p, C, n, &ierr, errmsg, sizeof(errmsg));
+nQaC = Q_buffer->shape[0];
+np = p_buffer->shape[0];
 
+ecx_Q2C(Q, a, p, C, nQaC, np, &ierr, errmsg, sizeof(errmsg));
+if(ierr != 0){
+    PyErr_Format(PyExc_BufferError, "[Error %d] - %s", ierr, errmsg);
+    return NULL;
+}
 C_mview = PyMemoryView_FromBuffer(&C_buffer);
 return C_mview;
 }

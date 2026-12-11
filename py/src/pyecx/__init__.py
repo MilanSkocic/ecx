@@ -120,8 +120,14 @@ def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.arra
     _p, _ps = _cast_ndarray(p)
 
     if _ps:
-        raise TypeError("p must an array-like object with 3 elements.")
+        raise TypeError("p must an array-like object with at least 3 elements.")
+    
+    if _p.size < 3:
+        raise TypeError("p must have of size of at least 3 elements.")
 
+    if _Q.size != _a.size:
+        raise TypeError("Q and a must have the same size.")
+    
     res = np.asarray(_ecx.Q2C(_Q, _a, _p))
 
     if _Qs and _as:

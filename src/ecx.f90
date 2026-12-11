@@ -16,6 +16,7 @@ private
 integer, parameter :: ERR_P_SIZE                    = 1
 integer, parameter :: ERR_UNKNOWN_ELEMENT           = 2
 integer, parameter :: ERR_Qa_SIZE                   = 3
+integer, parameter :: ERR_UNKNOWN_METHOD            = 4
 
 
 !-----------------------------------------------------------------------
@@ -271,12 +272,12 @@ end subroutine
 subroutine Q2C(Q, a, p, C, ierr, errmsg)
 !{{{2
 !! Compute the effective capacitance:
-!!  - Surface Time-Constant Distribution   [BRUG]
-!!  - Normal Time-Constant Distribution    [HSU-MANSFELD]
-!!  - Peak angular frequency               [HSU-MANSFELD]
+!!  - Surface Time-Constant Distribution   p(1)> 0.0,  p(2)> 0.0, p(3)<=0.0
+!!  - Normal Time-Constant Distribution    p(1)> 0.0,  p(2)<=0.0, p(3)<=0.0
+!!  - Peak angular frequency               p(1)<=0.0,  p(2)<=0.0, p(3)> 0.0
 real(dp), contiguous, intent(in) :: Q(:)   !! CPE parameter in S.s^a or Ohm.s^a.
 real(dp), contiguous, intent(in) :: a(:)   !! CPE exponent.
-real(dp), intent(in) :: p(:)               !! R, Re, wmax
+real(dp), intent(in) :: p(:)               !! p=[R, Re, wmax]
 real(dp), contiguous, intent(out) :: C(:)  !! Effective capacitance in F.
 integer(int32), intent(out) :: ierr        !! Error code. 
 character(len=*), intent(out) :: errmsg    !! Error message
@@ -303,7 +304,7 @@ else if((p(1)>0.0_dp) .and. (p(2)>0.0_dp))then
 else if(p(1)>0.0_dp)then
     C(:) = k_q2c_ntcd(Q, a, p(1))
 else
-    ierr = ERR_UNKNOWN_ELEMENT
+    ierr = ERR_UNKNOWN_METHOD
     errmsg = "Unknown method."
     C(:) = ieee_value(1.0_dp, ieee_quiet_nan)
 end if

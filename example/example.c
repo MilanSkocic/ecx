@@ -13,7 +13,7 @@ int main(void){
                         ecx_cbuild(0.0, 0.0)};
     char errmsg[256]="";
 
-    ecx_z(p, w, z, 'R', 3, 3, &errstat, errmsg, sizeof(errmsg));
+    ecx_z('R', w, p, z, 3, 3, &errstat, errmsg, sizeof(errmsg));
     
     for(i=0; i<3;i++){
         printf("%f %f \n", creal(z[i]), cimag(z[i]));

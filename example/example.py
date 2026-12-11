@@ -13,7 +13,6 @@ zr = pyecx.z("R", w, p)
 p = np.asarray([C, 0.0, 0.0])
 zc = pyecx.z("C", w, p)
 zrc = zr*zc / (zr+zc)
-print("finish")
 
 fig = plt.figure()
 ax = fig.add_subplot(111)

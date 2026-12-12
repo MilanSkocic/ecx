@@ -1,4 +1,4 @@
-.TH ecx 1 "09 December 2026" "0.1.0" "Library calls"
+.TH ecx 1 "12 December 2026" "0.1.0" "Library calls"
 
 .SH NAME
 ecx \- command line for ecx
@@ -19,9 +19,76 @@ j=f(U)
 Iph=f(hv, U)
 \"}}}
 
+.SH SUBCOMMANDS
+\"{{{
+Valid subcommands are:
+.RS
+.TP
+.B
++ kte
+compute the thermal voltage kT/e or RT/F in mV.
+.TP
+.B
++ q2c
+compute the effective capacitance in F from CPE parameters Q and a.
+.RE
+\"}}}
+
 .SH OPTION
 \"{{{
-all:
+\fB+ kte\fP:
+.RS
+.TP
+.B
+\-m, \-\-mV               
+kT/e in mV (default).
+.TP
+.B
+\-V, \-\-Volt              
+kT/e in V.
+.TP
+.B
+\-H, \-\-no\-headers       
+Do not show headers.
+.TP
+.B
+\-u, \-\-usage           
+Show usage text and exit.
+.TP
+.B
+\-v, \-\-version         
+Show version information and exit.
+.TP
+.B
+\-h, \-\-help           
+Show help text and exit.
+.RE
+
+\fB+ q2c\fP:
+.RS
+.TP
+.B
+\-m, \-\-micro          
+Scale Q and C by 10^6.
+.TP
+.B
+\-H, \-\-no\-headers     
+Do not show headers.
+.TP
+.B
+\-u, \-\-usage        
+Show usage text and exit.
+.TP
+.B
+\-v, \-\-version      
+Show version information and exit.
+.TP
+.B
+\-h, \-\-help      
+Show help text and exit.
+.RE
+
+\fBall\fP:
 .RS
 .TP
 .B
@@ -31,10 +98,6 @@ Show usage text and exit.
 .B
 \-h, \-\-help
 Show help text and exit.
-.TP
-.B
-\-V, \-\-verbose
-Display additional information when availabl
 .TP
 .B
 \-v, \-\-version
@@ -48,7 +111,8 @@ Show version information and exit.
 Minimal example
 .nf
 .ft CR
-    ecx COMMAND [OPTION]...
+    ecx kte 25 50 100 150 250 300
+    ecx q2c 1e-6 0.95 100 100 0
 .ft R
 \"}}}
 .SH SEE ALSO

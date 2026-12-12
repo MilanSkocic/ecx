@@ -16,7 +16,52 @@ DESCRIPTION
 
      PEC       Iph=f(hv, U)
 
+SUBCOMMANDS
+     Valid subcommands are:
+
+            + kte  compute the thermal voltage kT/e or RT/F in mV.
+
+            + q2c  compute  the effective capacitance in F from CPE pa‐
+                   rameters Q and a.
+
 OPTION
+     + kte:
+
+            -m, --mV
+                   kT/e in mV (default).
+
+            -V, --Volt
+                   kT/e in V.
+
+            -H, --no-headers
+                   Do not show headers.
+
+            -u, --usage
+                   Show usage text and exit.
+
+            -v, --version
+                   Show version information and exit.
+
+            -h, --help
+                   Show help text and exit.
+
+     + q2c:
+
+            -m, --micro
+                   Scale Q and C by 10^6.
+
+            -H, --no-headers
+                   Do not show headers.
+
+            -u, --usage
+                   Show usage text and exit.
+
+            -v, --version
+                   Show version information and exit.
+
+            -h, --help
+                   Show help text and exit.
+
      all:
 
             -u, --usage
@@ -25,17 +70,15 @@ OPTION
             -h, --help
                    Show help text and exit.
 
-            -V, --verbose
-                   Display additional information when availabl
-
             -v, --version
                    Show version information and exit.
 
 EXAMPLES
      Minimal example
-         ecx COMMAND [OPTION]...
+         ecx kte 25 50 100 150 250 300
+         ecx q2c 1e-6 0.95 100 100 0
 
 SEE ALSO
      ecx(1) ecx_lib(3)
 
-0.1.0                       09 December 2026                     ecx(1)
+0.1.0                       12 December 2026                     ecx(1)

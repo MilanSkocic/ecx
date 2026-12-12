@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Wed Dec  9 20:15:33 2026 -->
+<!-- CreationDate: Sat Dec 12 20:08:25 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -255,9 +255,9 @@ ecx_cbuild(0.0, 0.0), <br>
 ecx_cbuild(0.0, 0.0)}; <br>
 char errmsg[256]=&quot;&quot;;</p>
 
-<p style="margin-left:6%; margin-top: 1em">ecx_z(p, w, z,
-&rsquo;R&rsquo;, 3, 3, &amp;errstat, errmsg,
-sizeof(errmsg));</p>
+
+<p style="margin-left:6%; margin-top: 1em">ecx_z(&rsquo;R&rsquo;,
+w, p, z, 3, 3, &amp;errstat, errmsg, sizeof(errmsg));</p>
 
 <p style="margin-left:6%; margin-top: 1em">for(i=0;
 i&lt;3;i++){ <br>
@@ -281,11 +281,10 @@ w = np.logspace(6, -3, 100)</p>
 
 <p style="margin-left:6%; margin-top: 1em">p =
 np.asarray([R, 0.0, 0.0]) <br>
-zr = np.asarray(pyecx.z(&quot;R&quot;, w, p)) <br>
+zr = pyecx.z(&quot;R&quot;, w, p) <br>
 p = np.asarray([C, 0.0, 0.0]) <br>
-zc = np.asarray(pyecx.z(&quot;C&quot;, w, p)) <br>
-zrc = zr*zc / (zr+zc) <br>
-print(&quot;finish&quot;)</p>
+zc = pyecx.z(&quot;C&quot;, w, p) <br>
+zrc = zr*zc / (zr+zc)</p>
 
 <p style="margin-left:6%; margin-top: 1em">fig =
 plt.figure() <br>
@@ -299,6 +298,14 @@ label=&quot;R/C&quot;)</p>
 
 
 <p style="margin-left:6%; margin-top: 1em">ax.invert_yaxis()</p>
+
+<p style="margin-left:6%; margin-top: 1em">Q = 1e-6 <br>
+a = 0.5 <br>
+R = 100.0 <br>
+Re = 100.0 <br>
+wmax = 0.0 <br>
+C = pyecx.Q2C(Q, a, (R, Re, wmax)) <br>
+print(C)</p>
 
 <p style="margin-left:6%; margin-top: 1em">plt.show()</p>
 

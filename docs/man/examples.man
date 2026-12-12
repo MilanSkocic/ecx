@@ -47,7 +47,7 @@ Example in C
                             ecx_cbuild(0.0, 0.0)};
         char errmsg[256]="";
     
-        ecx_z(p, w, z, 'R', 3, 3, &errstat, errmsg, sizeof(errmsg));
+        ecx_z('R', w, p, z, 3, 3, &errstat, errmsg, sizeof(errmsg));
         
         for(i=0; i<3;i++){
             printf("%f %f \n", creal(z[i]), cimag(z[i]));
@@ -73,11 +73,10 @@ Example in Python
     w = np.logspace(6, -3, 100)
     
     p = np.asarray([R, 0.0, 0.0])
-    zr = np.asarray(pyecx.z("R", w, p))
+    zr = pyecx.z("R", w, p)
     p = np.asarray([C, 0.0, 0.0])
-    zc = np.asarray(pyecx.z("C", w, p))
+    zc = pyecx.z("C", w, p)
     zrc = zr*zc / (zr+zc)
-    print("finish")
     
     fig = plt.figure()
     ax = fig.add_subplot(111)
@@ -87,7 +86,16 @@ Example in Python
     
     ax.invert_yaxis()
     
+    Q = 1e-6
+    a = 0.5 
+    R = 100.0
+    Re = 100.0
+    wmax = 0.0
+    C = pyecx.Q2C(Q, a, (R, Re, wmax))
+    print(C)
+    
     plt.show()
+    
 .ft R
 .fi
 \"}}}

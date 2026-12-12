@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Wed Dec  9 20:15:33 2026 -->
+<!-- CreationDate: Sat Dec 12 20:08:25 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -348,7 +348,36 @@ return EXIT_SUCCESS; <br>
 }</p>
 
 <p style="margin-left:6%; margin-top: 1em">Python: <br>
-import pyecx</p>
+import numpy as np <br>
+import pyecx <br>
+import matplotlib.pyplot as plt</p>
+
+<p style="margin-left:6%; margin-top: 1em">R = 100 <br>
+C = 1e-6 <br>
+w = np.logspace(6, -3, 100)</p>
+
+<p style="margin-left:6%; margin-top: 1em">p =
+np.asarray([R, 0.0, 0.0]) <br>
+zr = np.asarray(pyecx.z(&quot;R&quot;, w, p)) <br>
+p = np.asarray([C, 0.0, 0.0]) <br>
+zc = np.asarray(pyecx.z(&quot;C&quot;, w, p)) <br>
+zrc = zr*zc / (zr+zc) <br>
+print(&quot;finish&quot;)</p>
+
+<p style="margin-left:6%; margin-top: 1em">fig =
+plt.figure() <br>
+ax = fig.add_subplot(111)</p>
+
+
+<p style="margin-left:6%; margin-top: 1em">ax.set_aspect(&quot;equal&quot;)
+<br>
+ax.plot(zrc.real, zrc.imag, &quot;g.&quot;,
+label=&quot;R/C&quot;)</p>
+
+
+<p style="margin-left:6%; margin-top: 1em">ax.invert_yaxis()</p>
+
+<p style="margin-left:6%; margin-top: 1em">plt.show()</p>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>

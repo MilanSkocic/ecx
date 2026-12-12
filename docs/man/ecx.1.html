@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Wed Dec  9 20:15:33 2026 -->
+<!-- CreationDate: Sat Dec 12 20:08:24 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -27,6 +27,7 @@
 <a href="#NAME">NAME</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#SUBCOMMANDS">SUBCOMMANDS</a><br>
 <a href="#OPTION">OPTION</a><br>
 <a href="#EXAMPLES">EXAMPLES</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
@@ -102,12 +103,100 @@ properties:</p>
 </td></tr>
 </table>
 
+<h2>SUBCOMMANDS
+<a name="SUBCOMMANDS"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Valid
+subcommands are:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="6%">
+
+
+<p style="margin-top: 1em"><b>+ kte</b></p></td>
+<td width="3%"></td>
+<td width="76%">
+
+
+<p style="margin-top: 1em">compute the thermal voltage kT/e
+or RT/F in mV.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="6%">
+
+
+<p style="margin-top: 1em"><b>+ q2c</b></p></td>
+<td width="3%"></td>
+<td width="76%">
+
+
+<p style="margin-top: 1em">compute the effective
+capacitance in F from CPE parameters Q and a.</p></td></tr>
+</table>
+
 <h2>OPTION
 <a name="OPTION"></a>
 </h2>
 
 
-<p style="margin-left:6%; margin-top: 1em">all:</p>
+<p style="margin-left:6%; margin-top: 1em"><b>+
+kte</b>:</p>
+
+<p style="margin-left:15%;"><b>-m, --mV</b></p>
+
+<p style="margin-left:24%;">kT/e in mV (default).</p>
+
+<p style="margin-left:15%;"><b>-V, --Volt</b></p>
+
+<p style="margin-left:24%;">kT/e in V.</p>
+
+<p style="margin-left:15%;"><b>-H, --no-headers</b></p>
+
+<p style="margin-left:24%;">Do not show headers.</p>
+
+<p style="margin-left:15%;"><b>-u, --usage</b></p>
+
+<p style="margin-left:24%;">Show usage text and exit.</p>
+
+<p style="margin-left:15%;"><b>-v, --version</b></p>
+
+<p style="margin-left:24%;">Show version information and
+exit.</p>
+
+<p style="margin-left:15%;"><b>-h, --help</b></p>
+
+<p style="margin-left:24%;">Show help text and exit.</p>
+
+<p style="margin-left:6%; margin-top: 1em"><b>+
+q2c</b>:</p>
+
+<p style="margin-left:15%;"><b>-m, --micro</b></p>
+
+<p style="margin-left:24%;">Scale Q and C by 10ˆ6.</p>
+
+<p style="margin-left:15%;"><b>-H, --no-headers</b></p>
+
+<p style="margin-left:24%;">Do not show headers.</p>
+
+<p style="margin-left:15%;"><b>-u, --usage</b></p>
+
+<p style="margin-left:24%;">Show usage text and exit.</p>
+
+<p style="margin-left:15%;"><b>-v, --version</b></p>
+
+<p style="margin-left:24%;">Show version information and
+exit.</p>
+
+<p style="margin-left:15%;"><b>-h, --help</b></p>
+
+<p style="margin-left:24%;">Show help text and exit.</p>
+
+<p style="margin-left:6%; margin-top: 1em"><b>all</b>:</p>
 
 <p style="margin-left:15%;"><b>-u, --usage</b></p>
 
@@ -116,11 +205,6 @@ properties:</p>
 <p style="margin-left:15%;"><b>-h, --help</b></p>
 
 <p style="margin-left:24%;">Show help text and exit.</p>
-
-<p style="margin-left:15%;"><b>-V, --verbose</b></p>
-
-<p style="margin-left:24%;">Display additional information
-when availabl</p>
 
 <p style="margin-left:15%;"><b>-v, --version</b></p>
 
@@ -134,7 +218,8 @@ exit.</p>
 
 <p style="margin-left:6%; margin-top: 1em">Minimal example
 <br>
-ecx COMMAND [OPTION]...</p>
+ecx kte 25 50 100 150 250 300 <br>
+ecx q2c 1e-6 0.95 100 100 0</p>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>

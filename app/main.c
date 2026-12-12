@@ -44,7 +44,7 @@ struct command_t {
 //----------------------------------------------------------------------
 // STATIC VARIABLES
 //----------------------------------------------------------------------
-//{{{
+//{{{   
 static const double T_KELVIN = 273.15;
 
 static struct option_t options_main[]={
@@ -186,32 +186,9 @@ static void help_text_kte(){
 static void help_text_q2c(){
     struct command_t *cmd;
 
-    char doc[] =
-"Three methods are possible:\n"
-"  - Surface Time-Constant Distribution    Brug.   \n"
-"  - Normal Time-Constant Distribution     Hsu and Mansfeld.    \n"
-"  - Peak angular frequency                Hsu and Mansfeld.\n"
-"\n"
-"The mathematical formulas are:\n"
-"  - Surface Time-Constant Distribution   C = Q^(1/a)*[(R*Re)/(R+Re)]^[(1-a)/a]\n"
-"  - Normal Time-Constant Distribution    C = Q^(1/a)*R^[(1-a)/a]\n"
-"  - Peak angular frequency               C = Q * wmax^(a-1)\n"
-"\n"
-"Set multiple quintuplet {Q a R Re wmax} and the used method \n"
-"depends on the values of R, Re and wmax as shown in the table.\n"
-"-----------------------------------------------------------------------\n"
-" Method                               R /Ohm   Re /Ohm  wmax /s^-1     \n"
-"-----------------------------------------------------------------------\n"
-" Surface Time-Constant Distribution   >0.0     > 0.0    <=0.0\n"
-" Normal Time-Constant Distribution    >0.0     <=0.0    <=0.0\n"
-" Peak angular frequency               <=0.0    <=0.0    > 0.0\n"
-"-----------------------------------------------------------------------\n"
-;
     usage_text_q2c(0);
     cmd = &commands[1];
     printf("ecx %-s - %-s\n", cmd->cmd, cmd->description);
-    printf("%s\n", "");
-    printf("%s\n", doc);
     printf("%s\n", "");
     print_options(&options_q2c[0]);
     printf("%s\n", "");
@@ -534,7 +511,7 @@ int main(int argc, char **argv){
         }
     }
 
-    return EXIT_SUCCESS;
+    return ierr;
 }
 //}}}
 //----------------------------------------------------------------------

@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: MIT
-
 """Python wrapper of the (Modern Fortran) ecx library."""
 import platform
 import subprocess
@@ -35,7 +34,6 @@ def _cast_ndarray(X):
     X_: 1d-array
         Numpy ndarray of rank 1.
     """
-    #{{{
     scalar = False
     if isinstance(X, (int, float)):
         X_ = np.asarray((X,), dtype="f8")
@@ -55,7 +53,6 @@ def _cast_ndarray(X):
         raise TypeError("X must be a 1d-array of floats.")
 
     return X_, scalar
-    #}}}
 
 
 
@@ -77,7 +74,6 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
     z: complex
         Complex impedance in Ohm.
     """
-    #{{{
     _e = str(e)
     _w, w_scalar = _cast_ndarray(w)
     _p, p_scalar = _cast_ndarray(p)
@@ -91,7 +87,6 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
         return float(res[0])
     else:
         return res
-    #}}}
 
 def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array,int,float]):
     """
@@ -114,7 +109,6 @@ def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.arra
     C: int, float or 1d-array
         Effective capacitance in F.
     """
-    #{{{
     _Q, _Qs = _cast_ndarray(Q)
     _a, _as = _cast_ndarray(a)
     _p, _ps = _cast_ndarray(p)
@@ -134,4 +128,3 @@ def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.arra
         return float(res[0])
     else:
         return res
-    #}}}

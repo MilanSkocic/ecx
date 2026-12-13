@@ -1,6 +1,4 @@
-//======================================================================
-// APPLICATION
-//======================================================================
+// SPDX-License-Identifier: MIT
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,72 +14,49 @@
 #define ERR_GLOBAL_FLAGS              1
 #define ERR_NUMBER                    2
 
-//**********************************************************************
-// STRUCT OPTION_T
-//**********************************************************************
-//{{{
 struct option_t {
-    char *s; 
-    char *l; 
-    char *arg; 
-    char *help;
+    char *s;            // short option
+    char *l;            // long option
+    char *arg;          // argument
+    char *help;         // help text
 };
-//**********************************************************************
-//}}}
 
-//**********************************************************************
-// STRUCT COMMAND_T
-//**********************************************************************
-//{{{
 struct command_t {
     char *cmd; 
     char *description;
 };
-//}}}
-//**********************************************************************
 
-
-//----------------------------------------------------------------------
-// STATIC VARIABLES
-//----------------------------------------------------------------------
-//{{{   
-static const double T_KELVIN = 273.15;
 
 static struct option_t options_main[]={
-{"-u", "--usage",   NULL,        "Show usage text and exit."},
-{"-v", "--version", NULL,        "Show version information and exit."},
-{"-h", "--help ",   NULL,        "Show help text and exit."},
-{NULL, NULL,        NULL,        NULL} };
+    {"-u", "--usage",   NULL,        "Show usage text and exit."},
+    {"-v", "--version", NULL,        "Show version information and exit."},
+    {"-h", "--help ",   NULL,        "Show help text and exit."},
+    {NULL, NULL,        NULL,        NULL} };
     
 static struct option_t options_kte[]={
-{"-m", "--mV",         NULL,        "kT/e in mV (default)."},
-{"-V", "--Volt",       NULL,        "kT/e in V."},
-{"-H", "--no-headers", NULL,        "Do not show headers."},
-{"-u", "--usage",      NULL,        "Show usage text and exit."},
-{"-v", "--version",    NULL,        "Show version information and exit."},
-{"-h", "--help ",      NULL,        "Show help text and exit."},
-{NULL, NULL,           NULL,        NULL} };
+    {"-m", "--mV",         NULL,        "kT/e in mV (default)."},
+    {"-V", "--Volt",       NULL,        "kT/e in V."},
+    {"-H", "--no-headers", NULL,        "Do not show headers."},
+    {"-u", "--usage",      NULL,        "Show usage text and exit."},
+    {"-v", "--version",    NULL,        "Show version information and exit."},
+    {"-h", "--help ",      NULL,        "Show help text and exit."},
+    {NULL, NULL,           NULL,        NULL} };
 
 static struct option_t options_q2c[]={
-{"-m", "--micro",      NULL,        "Scale Q and C by 10^6."},
-{"-H", "--no-headers", NULL,        "Do not show headers."},
-{"-u", "--usage",      NULL,        "Show usage text and exit."},
-{"-v", "--version",    NULL,        "Show version information and exit."},
-{"-h", "--help ",      NULL,        "Show help text and exit."},
-{NULL, NULL,           NULL,        NULL} };
+    {"-m", "--micro",      NULL,        "Scale Q and C by 10^6."},
+    {"-H", "--no-headers", NULL,        "Do not show headers."},
+    {"-u", "--usage",      NULL,        "Show usage text and exit."},
+    {"-v", "--version",    NULL,        "Show version information and exit."},
+    {"-h", "--help ",      NULL,        "Show help text and exit."},
+    {NULL, NULL,           NULL,        NULL} };
 
 static struct command_t commands[] = {
-{"kte",    "compute the thermal voltage kT/e or RT/F in mV."},
-{"q2c",    "compute the effective capacitance in F from CPE parameters Q and a."},
-{NULL,     NULL}
-};
-//}}}
-//----------------------------------------------------------------------
+    {"kte",    "compute the thermal voltage kT/e or RT/F in mV."},
+    {"q2c",    "compute the effective capacitance in F from CPE parameters Q and a."},
+    {NULL,     NULL}
+    };
 
-//----------------------------------------------------------------------
-// FUNCTION: PRINT_OPTIONS()
-//----------------------------------------------------------------------
-//{{{
+
 static void print_options(struct option_t *options){
     int i=0;
     char buf[64];
@@ -101,13 +76,8 @@ static void print_options(struct option_t *options){
         i++;
     }
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: VERSION_TEXT()
-//----------------------------------------------------------------------
-//{{{
+
 static void version_text(){
     char v[VERSION_SIZE];
     strcpy(v, "ecx ");
@@ -119,15 +89,7 @@ static void version_text(){
     strcat(v, "Written by Milan Skocic\n");
     printf("%s", v);
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: USAGE_TEXT_MAIN()
-//           USAGE_TEXT_KTE()
-//           USAGE_TEXT_Q2C()
-//----------------------------------------------------------------------
-//{{{
 static void usage_text_main(int info){
     printf("%s\n", "Usage: ecx [OPTION]... | COMMAND [OPTION]... [ARG]...");
     if(info){
@@ -146,15 +108,7 @@ static void usage_text_q2c(int info){
         printf("Try \'ecx q2c -h|--help\' for more information.\n");
     }
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: HELP_TEXT_MAIN()
-//           HELP_TEXT_KTE()
-//           HELP_TEXT_Q2C()
-//----------------------------------------------------------------------
-//{{{
 static void help_text_main(){
     struct command_t *cmd;
 
@@ -193,13 +147,7 @@ static void help_text_q2c(){
     print_options(&options_q2c[0]);
     printf("%s\n", "");
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: LONG2SHORT()
-//----------------------------------------------------------------------
-//{{{
 static char *long2short(char *option, struct option_t *options){
     int i=0;
     if(option==NULL){return NULL;}
@@ -212,13 +160,7 @@ static char *long2short(char *option, struct option_t *options){
     }
     return option;
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: CMD_MAIN()
-//----------------------------------------------------------------------
-//{{{
 static void cmd_main(int argc, char **argv, int *ierr, char *errmsg){
     int opt;
     int i;
@@ -261,12 +203,7 @@ static void cmd_main(int argc, char **argv, int *ierr, char *errmsg){
     }
     return;
 }
-//}}}
-//----------------------------------------------------------------------
-
-
 static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
-//{{{
     int iopt;
     int i;
     char *s;
@@ -348,10 +285,8 @@ static void cmd_kte(int argc, char **argv, int *ierr, char *errmsg){
         printf("%-+16.2f%-+16.6f%-+16.6f\n", T, kte*coef, kte*coef*log(10));
     }
     return;
-}//}}}
-
+}
 static void cmd_q2c(int argc, char **argv, int *ierr, char *errmsg){
-//{{{
     int iopt;
     int i;
     char *s;
@@ -469,14 +404,9 @@ static void cmd_q2c(int argc, char **argv, int *ierr, char *errmsg){
         }
     }
     return;
-}//}}}
+}
 
-//----------------------------------------------------------------------
-// FUNCTION: MAIN()
-//----------------------------------------------------------------------
-//{{{
 int main(int argc, char **argv){
-
     int ierr;
     char errmsg[ERR_MSG_SIZE];
     
@@ -513,5 +443,3 @@ int main(int argc, char **argv){
 
     return ierr;
 }
-//}}}
-//----------------------------------------------------------------------

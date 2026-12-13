@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: MIT
-
 #ifndef ECX_H
 #define ECX_H
 #include <complex.h>
@@ -30,7 +29,6 @@ extern void ecx_bv(double *U, double OCV, double j0, double jdla, double jdlc, d
 extern void ecx_z(char e, double *w, double *p, ecx_cdouble *ze, 
                           size_t nwz, size_t np, 
                           int *errstat, char *errmsg, size_t errmsg_size); 
-
 extern void ecx_Q2C(double *Q, double *a, double *p, double *C, 
                     size_t nQaC, size_t np, 
                     int *ierr, char *errmsg, int errmsg_size);

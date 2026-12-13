@@ -1,48 +1,32 @@
 // SPDX-License-Identifier: MIT
-
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 #include "ecx.h"
 
-/* MODULE DOC *****************************************************************/
 PyDoc_STRVAR(module_docstring, "C extension wrapping the Fortran ecx library.");
 
 
-/* CORE DOC *******************************************************************/
 PyDoc_STRVAR(nm2eV_doc, 
-"nm2eV(lambda:float|array) --> memview \n\n"
-"Convert wavelength in nm to energy in eV.");
+    "nm2eV(lambda:float|array) --> memview \n\n"
+    "Convert wavelength in nm to energy in eV.");
 
 PyDoc_STRVAR(kTe_doc, 
-"kTe(T:float|array) --> memview \n\n"
-"Compute the thermal voltage in Volts.");
+    "kTe(T:float|array) --> memview \n\n"
+    "Compute the thermal voltage in Volts.");
 
-
-/* EIS DOC ********************************************************************/
 PyDoc_STRVAR(z_doc,
-"z(e:str, w:array|float, p:array)-->memview\n\n"
-"Compute the complex impedance of the element e.");
+    "z(e:str, w:array|float, p:array)-->memview\n\n"
+    "Compute the complex impedance of the element e.");
 
-//----------------------------------------------------------------------
-// Q2C DOC
-//----------------------------------------------------------------------
-//{{{ 
 PyDoc_STRVAR(Q2C_doc,
-"Q2C(Q,a,p)-->memview\n\n"
-"Compute the effective capacitance C from Q and a.");
-//}}}
-//----------------------------------------------------------------------
+    "Q2C(Q,a,p)-->memview\n\n"
+    "Compute the effective capacitance C from Q and a.");
 
-/* KINETICS DOC ***************************************************************/
 PyDoc_STRVAR(sbv_doc, 
-"sbv(OCV:float, U:array, j0:float, aa:float, ac:float, za:float, zc:float, A:float, T:float) --> memview \n\n"
-"Compute Butler Volmer equation without mass transport.");
+    "sbv(OCV:float, U:array, j0:float, aa:float, ac:float, za:float, zc:float, A:float, T:float) --> memview \n\n"
+    "Compute Butler Volmer equation without mass transport.");
 
 
-//----------------------------------------------------------------------
-// COMMON FUNCTIONS
-//----------------------------------------------------------------------
-//{{{
 Py_buffer create_new_buffer(char *format, Py_ssize_t itemsize, Py_ssize_t ndim, Py_ssize_t *shape){
     Py_buffer buffer;
     Py_ssize_t i, j, size, subsize;
@@ -78,14 +62,9 @@ Py_buffer create_new_buffer(char *format, Py_ssize_t itemsize, Py_ssize_t ndim, 
 
     return buffer;
 }
-//}}}
 
 
-//----------------------------------------------------------------------
-// CORE FUNCTIONS 
-//----------------------------------------------------------------------
 static PyObject *nm2eV(PyObject *self, PyObject *args){
-//{{{
     PyObject *l_obj;
     
     double *l;
@@ -114,10 +93,7 @@ static PyObject *nm2eV(PyObject *self, PyObject *args){
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
 }
-//}}}
-
 static PyObject *kTe(PyObject *self, PyObject *args){
-//{{{
     PyObject *l_obj;
     
     double *T;
@@ -146,14 +122,9 @@ static PyObject *kTe(PyObject *self, PyObject *args){
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
 }
-//}}}
 
 
-//----------------------------------------------------------------------
-// EIS FUNCTIONS 
-//----------------------------------------------------------------------
 static PyObject *z(PyObject *self, PyObject *args){
-//{{{
     char * element;
     PyObject *w_obj;
     PyObject *p_obj;
@@ -195,71 +166,63 @@ static PyObject *z(PyObject *self, PyObject *args){
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
 }
-//}}}
-
 static PyObject *Q2C(PyObject *self, PyObject *args){
-//{{{
-PyObject *Q_obj; 
-PyObject *a_obj;
-PyObject *p_obj;
-PyObject *Q_mview; 
-PyObject *a_mview;
-PyObject *p_mview;
-PyObject *C_mview;
-Py_buffer *Q_buffer; 
-Py_buffer *a_buffer;
-Py_buffer *p_buffer;
-Py_buffer C_buffer;
+    PyObject *Q_obj; 
+    PyObject *a_obj;
+    PyObject *p_obj;
+    PyObject *Q_mview; 
+    PyObject *a_mview;
+    PyObject *p_mview;
+    PyObject *C_mview;
+    Py_buffer *Q_buffer; 
+    Py_buffer *a_buffer;
+    Py_buffer *p_buffer;
+    Py_buffer C_buffer;
 
-double *Q;
-double *a;
-double *p;
-double *C;
+    double *Q;
+    double *a;
+    double *p;
+    double *C;
 
-size_t nQaC, np;
+    size_t nQaC, np;
 
-int ierr;
-char errmsg[256]="";
+    int ierr;
+    char errmsg[256]="";
 
-if(!PyArg_ParseTuple(args, "OOO", &Q_obj, &a_obj, &p_obj)){
-    PyErr_SetString(PyExc_TypeError, "Q, a and p are objects with the buffer protocol.");
-    return NULL;
+    if(!PyArg_ParseTuple(args, "OOO", &Q_obj, &a_obj, &p_obj)){
+        PyErr_SetString(PyExc_TypeError, "Q, a and p are objects with the buffer protocol.");
+        return NULL;
+    }
+
+    Q_mview = PyMemoryView_FromObject(Q_obj);
+    a_mview = PyMemoryView_FromObject(a_obj);
+    p_mview = PyMemoryView_FromObject(p_obj);
+
+    Q_buffer = PyMemoryView_GET_BUFFER(Q_mview);
+    a_buffer = PyMemoryView_GET_BUFFER(a_mview);
+    p_buffer = PyMemoryView_GET_BUFFER(p_mview);
+        
+    C_buffer = create_new_buffer("d", sizeof(double), Q_buffer->ndim, Q_buffer->shape);
+
+    Q = (double *) Q_buffer->buf;
+    a = (double *) a_buffer->buf;
+    p = (double *) p_buffer->buf;
+    C = (double *) C_buffer.buf;
+
+    nQaC = Q_buffer->shape[0];
+    np = p_buffer->shape[0];
+
+    ecx_Q2C(Q, a, p, C, nQaC, np, &ierr, errmsg, sizeof(errmsg));
+    if(ierr != 0){
+        PyErr_Format(PyExc_BufferError, "[Error %d] - %s", ierr, errmsg);
+        return NULL;
+    }
+    C_mview = PyMemoryView_FromBuffer(&C_buffer);
+    return C_mview;
 }
 
-Q_mview = PyMemoryView_FromObject(Q_obj);
-a_mview = PyMemoryView_FromObject(a_obj);
-p_mview = PyMemoryView_FromObject(p_obj);
 
-Q_buffer = PyMemoryView_GET_BUFFER(Q_mview);
-a_buffer = PyMemoryView_GET_BUFFER(a_mview);
-p_buffer = PyMemoryView_GET_BUFFER(p_mview);
-    
-C_buffer = create_new_buffer("d", sizeof(double), Q_buffer->ndim, Q_buffer->shape);
-
-Q = (double *) Q_buffer->buf;
-a = (double *) a_buffer->buf;
-p = (double *) p_buffer->buf;
-C = (double *) C_buffer.buf;
-
-nQaC = Q_buffer->shape[0];
-np = p_buffer->shape[0];
-
-ecx_Q2C(Q, a, p, C, nQaC, np, &ierr, errmsg, sizeof(errmsg));
-if(ierr != 0){
-    PyErr_Format(PyExc_BufferError, "[Error %d] - %s", ierr, errmsg);
-    return NULL;
-}
-C_mview = PyMemoryView_FromBuffer(&C_buffer);
-return C_mview;
-}
-//}}}
-
-
-//----------------------------------------------------------------------
-// KINETICS FUNCTIONS
-//----------------------------------------------------------------------
 static PyObject *sbv(PyObject *self, PyObject *args){
-//{{{
     // arguments
     PyObject *U_obj;
     double OCV, j0, aa, ac, za, zc, A, T;
@@ -287,34 +250,22 @@ static PyObject *sbv(PyObject *self, PyObject *args){
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
 }
-//}}}
 
 
-//----------------------------------------------------------------------
-// MODULE DEFINITION
-//----------------------------------------------------------------------
 static PyMethodDef myMethods[] = {
-//{{{
     {"nm2eV", (PyCFunction) nm2eV, METH_VARARGS, nm2eV_doc},
     {"kTe", (PyCFunction) kTe, METH_VARARGS, kTe_doc},
     {"z", (PyCFunction) z, METH_VARARGS, z_doc},
     {"sbv", (PyCFunction) sbv, METH_VARARGS, sbv_doc},
     {"Q2C", (PyCFunction) Q2C, METH_VARARGS, Q2C_doc},
     { NULL, NULL, 0, NULL }
-};//}}}
+};
 
-static struct PyModuleDef _ecx = 
-//{{{
-{PyModuleDef_HEAD_INIT, "_ecx", module_docstring, -1, myMethods};
-//}}}
+
+static struct PyModuleDef _ecx = {PyModuleDef_HEAD_INIT, "_ecx", module_docstring, -1, myMethods};
 
  
-//----------------------------------------------------------------------
-// MODULE INITIALIZATION
-//----------------------------------------------------------------------
-PyMODINIT_FUNC PyInit__ecx(void)
-//{{{
-{	
+PyMODINIT_FUNC PyInit__ecx(void){	
     PyObject *m;
     PyObject *d;
     PyObject *v;
@@ -325,4 +276,3 @@ PyMODINIT_FUNC PyInit__ecx(void)
     Py_INCREF(v);
     return m;
 }
-//}}}

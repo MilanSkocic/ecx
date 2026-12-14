@@ -21,7 +21,7 @@ version \- get the library version
 .RE
 
 .IP C 10
-.B char* ecx_version()
+.BI "char* ecx_version(" "void "  )
 
 .IP Python 10
 .BI str: ecx.__version__

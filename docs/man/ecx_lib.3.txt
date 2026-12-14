@@ -140,4 +140,4 @@ EXAMPLES
 SEE ALSO
      ecx(1) ecx_lib(3)
 
-0.1.0                       12 December 2026                 ecx_lib(3)
+0.1.0                       14 December 2026                 ecx_lib(3)

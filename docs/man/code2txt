@@ -18,27 +18,58 @@ BEGIN{print "Python API:"}
 }
 
 function process_c (){
-sed -e '/^extern / { :a; /);/! { N; ba; }; s/\n[[:space:]]*/ /g; }' $1 | 
-awk '
-BEGIN{    print "C API:"}
-{
-    sub(/^ +/,"", $0) # Remove leading spaces
-}
-/^ADD_IMPORT/{
-    sub(/;/, "")
-    sub(/extern /,"")
-    sub(/ADD_IMPORT /, "")
-    print ".BI " $0
-    next
-}
-/^extern.*;$/{
-    sub(/;/, "")
-    sub(/extern /,"")
-    sub(/ADD_IMPORT /, "")
-    print ".BI " $0
-    next
-}
-' > $2
+    sed -e '/^extern / { :a; /);/! { N; ba; }; s/\n[[:space:]]*/ /g; }' $1 | 
+    awk '
+    BEGIN{    printf "%s\n\n", "C API:"}
+    {
+        sub(/^ +/,"", $0) # Remove leading spaces
+    }
+    /^ADD_IMPORT/{
+        sub(/;/, "")
+        sub(/extern /,"")
+        sub(/ADD_IMPORT /, "")
+        printf "%s \"", ".BI"
+        n = split($0, tokens, " ")
+        for(i=1;i<n;i++){
+            printf "%s ", tokens[i]
+        }
+        printf "\"%s\n\n", tokens[i]
+        next
+    }
+    /^extern[[:space:]]+.*;[[:space:]]*$/{
+        sub(/;/, "")
+        sub(/extern /,"")
+        sub(/ADD_IMPORT /, "")
+        printf "%s \"", ".BI"
+
+        # void funname(double *a, int b, char *c);
+        # Get the signature: |void funname|double *a, int b, char *c);
+        n1 = split($0, tk11, "(")
+        printf "%s", tk11[1]
+        printf "%s", "("
+        
+        # Get the list of args: |double *a, int b, char *c|);
+        split(tk11[2], tk12, ")")
+        # Get the args: |double *a|int b|char *c|
+        n2 = split(tk12[1], tk2, ",")
+        for(i=1;i<=n2;i++){ 
+            # loop over args types and name: [double|*a,int|b,char|*c|]
+            n3 = split(tk2[i], tk3, " ")
+            if(i>1){ printf "%s", "\""  }    # Put an " before the type for the types when not the first
+            for(j=1;j<n3;j++){
+                printf "%s ", tk3[j] 
+            }
+            printf "%s", "\" "               # Add the closing " for the type
+            if(i==n2){
+                printf "\"%s \" ", tk3[n3]   # add the closing " for the arg name
+            }else{
+                printf "\"%s, \" ", tk3[n3]  # add the coma only when not last arg
+            }
+        }
+        printf " %s\n\n", ")"
+        next
+    }
+    '
 }
 
 function process_fortran (){

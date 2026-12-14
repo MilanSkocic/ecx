@@ -18,16 +18,27 @@ BEGIN{print "Python API:"}
 }
 
 function process_c (){
+sed -e '/^extern / { :a; /);/! { N; ba; }; s/\n[[:space:]]*/ /g; }' $1 | 
 awk '
 BEGIN{    print "C API:"}
-/^extern.*/{
+{
     sub(/^ +/,"", $0) # Remove leading spaces
+}
+/^ADD_IMPORT/{
+    sub(/;/, "")
     sub(/extern /,"")
     sub(/ADD_IMPORT /, "")
-    sub(/;/, "")
-    print ".BI "$0
+    print ".BI " $0
+    next
 }
-' $1 > $2
+/^extern.*;$/{
+    sub(/;/, "")
+    sub(/extern /,"")
+    sub(/ADD_IMPORT /, "")
+    print ".BI " $0
+    next
+}
+' > $2
 }
 
 function process_fortran (){

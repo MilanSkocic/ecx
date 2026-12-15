@@ -104,10 +104,11 @@ end function
 
 subroutine z(e, w, p, ze, ierr, errmsg) 
     !! Compute the complex impedance.
-    implicit none
-    real(dp), intent(in), contiguous :: p(:)            !! Parameters defining the element e
-    real(dp), intent(in), contiguous :: w(:)            !! Angular frequencies in rad.s-1
+    !! 
+    !! The electrochemical elements that are supported are R, C, L, Q, O,T.
     character(len=1), intent(in) :: e                   !! Electrochemical element: R, C, L, Q, O, T, G
+    real(dp), intent(in), contiguous :: w(:)            !! Angular frequencies in rad.s-1
+    real(dp), intent(in), contiguous :: p(:)            !! Parameters defining the element e
     complex(dp), intent(out), contiguous :: ze(:)       !! Complex impedance in Ohms.
     integer(int32), intent(out) :: ierr     !! Error status
     character(len=*), intent(out) :: errmsg   !! Error message
@@ -212,7 +213,7 @@ subroutine Q2C(Q, a, p, C, ierr, errmsg)
     !!  - Peak angular frequency               p(1)<=0.0,  p(2)<=0.0, p(3)> 0.0
     real(dp), contiguous, intent(in) :: Q(:)   !! CPE parameter in S.s^a or Ohm.s^a.
     real(dp), contiguous, intent(in) :: a(:)   !! CPE exponent.
-    real(dp), intent(in) :: p(:)               !! p=[R, Re, wmax]
+    real(dp), intent(in) :: p(3)               !! p=[R, Re, wmax]
     real(dp), contiguous, intent(out) :: C(:)  !! Effective capacitance in F.
     integer(int32), intent(out) :: ierr        !! Error code. 
     character(len=*), intent(out) :: errmsg    !! Error message

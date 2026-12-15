@@ -1,0 +1,10 @@
+.TH ecx_kTe 3 "@DATE@" "@VERSION@" "Library calls"
+
+.SH NAME
+kTe \- 
+
+.SH SYNOPSIS
+
+.SH DESCRIPTION
+.TP
+Compute the thermal voltage.

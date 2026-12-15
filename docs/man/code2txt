@@ -4,26 +4,32 @@ fpcode=$1
 fpapi=$2
 ext="${fpcode##*.}"
 
+
 function process_py (){
-awk '
-BEGIN{print "Python API:"}
-/^[[:space:]]*def[[:space:]]_.*/{next}
-/^[[:space:]]*def[[:space:]]main.*/{next}
-/^[[:space:]]*def.*/{
-    sub(/^ +/,"", $0) # Remove leading spaces
-    sub(/def /,"")
-    print ".BI "$0
-}
-' $1 > $2
+    awk '
+    BEGIN{print "Python API:\n"}
+    /^[[:space:]]*def[[:space:]]_.*/{next}
+    /^[[:space:]]*def[[:space:]]main.*/{next}
+    /^[[:space:]]*def.*/{
+        sub(/^ +/,"", $0) # Remove leading spaces
+        sub(/def /,"")
+        printf "%s \"", ".BI"
+        n1 = split($0, tk11, "(")
+        printf "%s", tk11[1]
+        printf "%s", "(\" "
+        
+        split(tk11[2], tk12, ")")
+        printf "\"%s\"", tk12[1]
+        printf "%s\n\n", " )"
+    }
+    ' $1
 }
 
 function process_c (){
     sed -e '/^extern / { :a; /);/! { N; ba; }; s/\n[[:space:]]*/ /g; }' $1 | 
     awk '
     BEGIN{    printf "%s\n\n", "C API:"}
-    {
-        sub(/^ +/,"", $0) # Remove leading spaces
-    }
+    { sub(/^ +/,"", $0) }# Remove leading spaces }
     /^ADD_IMPORT/{
         sub(/;/, "")
         sub(/extern /,"")
@@ -72,60 +78,123 @@ function process_c (){
     '
 }
 
-function process_fortran (){
-awk '
-BEGIN{    
-    in_func=0
-    offset=0
-    n=12
-    
-    #print "    Fortran API:"
-    print "Fortran API:"
-}
-{
-    sub(/^ +/,"", $0) # Remove leading spaces
-}
-/.*(function|subroutine).*\(.*\)/{
-    if(match($0, /capi_/)<=0){
-        in_func=1
-        offset=length($0)+n
-        #printf "%*s%s", 8, "", "o "$0
-        print ".BI "$0
-        print ".RS"
+list_ffunctions(){
+    awk '
+    BEGIN{}
+    { sub(/^ +/,"", $0) }# Remove leading spaces 
+    /.*(function|subroutine).*\(.*\)/{
+        if(match($0, /capi_/)<=0){
+            n1 = split($0, tk1, "(")
+            n2 = split(tk1[1], tk2, " ")
+            printf "%s\n", tk2[n2]
+        }
+        next
     }
-    next
+    ' $1
 }
-/^end[[:space:]](function|subroutine).*/{
-    if (in_func == 1){
-        in_func=0
-        print ".RE"
-        print ""
-    }
-    next
-}
-/^!![[:space:]].*/{
-    sub(/!! /, "")
-    if (in_func == 1){
-        #print $0
-    }
-    if (in_func>1){
-        #printf "%*s%s\n", offset, "", $0
-    }
-    #in_func = in_func+1
-    next
-}
-/.*::.*!!.*/{
-    if (in_func > 0){
-        #sub(/!!/,"  ", $0)
-        #printf "%*s%s\n", 12, "", "o "$0
-        split($0, m, "!!")
-        print ".IP \"\" 3"
-        split(m[1], args, "::")
-        printf "%s%s%s%s\n", ".BI \"", args[1], " :: \"", args[2]
-    }
 
+function get_f_desc (){
+    fp=$1
+    funcname=$2
+    awk -v funcname="$funcname" '
+    BEGIN{
+        regex_start_function=".*(function|subroutine) " funcname ".*\\(.*\\)"
+    }
+    { sub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex_start_function{
+       in_func=1 
+       next
+    }
+    in_func && /^!! /{
+        sub(/!! /,"", $0)
+        print $0
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+        }
+        next
+    }
+    ' $fp
 }
-' $1 > $2
+
+function process_fortran (){
+    func=$(list_ffunctions $1)
+    sec=3
+    for f in $func; do 
+        fname="_$f.$sec.man"
+        echo ".TH ecx_$f 3 \"@DATE@\" \"@VERSION@\" \"Library calls\"" > $fname; 
+
+        echo "" >> $fname
+        echo ".SH NAME" >> $fname
+        echo "$f \- $summary" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH SYNOPSIS" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH DESCRIPTION" >> $fname
+        echo ".TP" >> $fname
+        echo "$(get_f_desc $1 $f)" >> $fname
+    done;
+    
+    awk '
+    BEGIN{    
+        in_func=0
+        offset=0
+        n=12
+        
+        #print "    Fortran API:"
+        print "Fortran API:"
+    }
+    { sub(/^ +/,"", $0) }# Remove leading spaces 
+    /.*(function|subroutine).*\(.*\)/{
+        if(match($0, /capi_/)<=0){
+            in_func=1
+            offset=length($0)+n
+            printf "%s \"", ".BI"
+            n1 = split($0, tk11, "(")
+            printf "%s", tk11[1]
+            printf "%s", "(\" "
+            
+            split(tk11[2], tk12, ")")
+            printf "\"%s\"", tk12[1]
+            printf "%s\n", " )"
+            print ".RS"
+        }
+        next
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+            print ".RE"
+            print ""
+        }
+        next
+    }
+    /^!![[:space:]].*/{
+        sub(/!! /, "")
+        if (in_func == 1){
+            #print $0
+        }
+        if (in_func>1){
+            #printf "%*s%s\n", offset, "", $0
+        }
+        #in_func = in_func+1
+        next
+    }
+    /.*::.*!!.*/{
+        if (in_func > 0){
+            #sub(/!!/,"  ", $0)
+            #printf "%*s%s\n", 12, "", "o "$0
+            split($0, m, "!!")
+            print ".IP \"\" 3"
+            split(m[1], args, "::")
+            printf "%s%s%s%s\n", ".BI \"", args[1], " :: \"", args[2]
+        }
+
+    }
+    ' $1
 }
 
 

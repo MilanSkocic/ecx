@@ -9,11 +9,11 @@ LIBRARY
 SYNOPSIS
      Fortran   subroutine z(e, w, p, ze, ierr, errmsg)
 
-                  real(dp), intent(in), contiguous  :: p(:)
+                  character(len=1), intent(in)  :: e
 
                   real(dp), intent(in), contiguous  :: w(:)
 
-                  character(len=1), intent(in)  :: e
+                  real(dp), intent(in), contiguous  :: p(:)
 
                   complex(dp), intent(out), contiguous  :: ze(:)
 
@@ -25,38 +25,15 @@ SYNOPSIS
                *ze, size_t nwz, size_t np, int *errstat, char  *errmsg,
                size_t errmsg_size )
 
-     Python    z(e:str,w:Union[np.ndarray,array.ar‐
-               ray,int,float],p:Union[np.ndarray,array.ar‐
-               ray])->np.ndarray:
+     Python    z(e, w, p)
 
 DESCRIPTION
      Compute the complex impedance Z(w).
 
-     Arguments:
-
-            e              Electrochemical  element:  R, C, L, Q, O, T,
-                           G.
-
-            w              Angular frequencies in rad.s-1.  Rank-1  ar‐
-                           ray.
-
-            p(3)           Parameters of the element e. Rank-1 array of
-                           size 3.
-
-            ze             Complex  impedance  in  Ohm. Rank-1 array of
-                           the same size as w.
-
-            ierr           Error code.
-
-            errmsg         Error message.
-
 RETURN VALUE
-     ze             is filled with NaN if the  element  is  not  recog‐
-                    nized.
+     The impedance is filled with NaN if the element is not recognized.
 
-     ierr           > 0 if an error occurred
-
-     errmsg         is set with the corresponding error message.
+     Error code is > 0 if an error occurred and a error message is set.
 
 EXAMPLE
      Fortran:
@@ -130,4 +107,4 @@ EXAMPLE
 SEE ALSO
      ecx(1) ecx_lib(3)
 
-0.1.0                       14 December 2026                   ecx_z(3)
+0.1.0                       15 December 2026                   ecx_z(3)

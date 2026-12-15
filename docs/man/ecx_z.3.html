@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Mon Dec 14 21:29:31 2026 -->
+<!-- CreationDate: Tue Dec 15 05:10:57 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -78,8 +78,8 @@ ze, ierr, errmsg</i><b>)</b></p></td></tr>
 <td width="81%">
 
 
-<p style="margin-top: 1em"><b>real(dp), intent(in),
-contiguous ::</b> <i>p(:)</i></p></td></tr>
+<p style="margin-top: 1em"><b>character(len=1), intent(in)
+::</b> <i>e</i></p></td></tr>
 <tr valign="top" align="left">
 <td width="6%"></td>
 <td width="9%">
@@ -98,8 +98,8 @@ contiguous ::</b> <i>w(:)</i></p></td></tr>
 <td width="81%">
 
 
-<p style="margin-top: 1em"><b>character(len=1), intent(in)
-::</b> <i>e</i></p></td></tr>
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>p(:)</i></p></td></tr>
 <tr valign="top" align="left">
 <td width="6%"></td>
 <td width="9%">
@@ -156,8 +156,8 @@ contiguous ::</b> <i>ze(:)</i></p></td></tr>
 <td width="81%">
 
 
-
-<p style="margin-top: 1em"><b>z(</b><i>e:</i><b>str,</b><i>w:</i><b>Union[np.ndarray,array.array,int,float],</b><i>p:</i><b>Union[np.ndarray,array.array])-&gt;np.ndarray:</b></p> </td></tr>
+<p style="margin-top: 1em"><b>z(</b><i>e, w,
+p</i><b>)</b></p> </td></tr>
 </table>
 
 <h2>DESCRIPTION
@@ -168,131 +168,16 @@ contiguous ::</b> <i>ze(:)</i></p></td></tr>
 <p style="margin-left:6%; margin-top: 1em">Compute the
 complex impedance <i>Z</i>(<i>w</i>).</p>
 
-<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>e</i></p></td>
-<td width="11%"></td>
-<td width="66%">
-
-
-<p style="margin-top: 1em">Electrochemical element: R, C,
-L, Q, O, T, G.</p></td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>w</i></p></td>
-<td width="11%"></td>
-<td width="66%">
-
-
-<p style="margin-top: 1em">Angular frequencies in rad.s-1.
-Rank-1 array.</p></td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>p</i>(3)</p></td>
-<td width="11%"></td>
-<td width="66%">
-
-
-<p style="margin-top: 1em">Parameters of the element
-<i>e</i>. Rank-1 array of size 3.</p></td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>ze</i></p></td>
-<td width="11%"></td>
-<td width="66%">
-
-
-<p style="margin-top: 1em">Complex impedance in Ohm. Rank-1
-array of the same size as <i>w</i>.</p></td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>ierr</i></p></td>
-<td width="11%"></td>
-<td width="66%">
-
-
-<p style="margin-top: 1em">Error code.</p></td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>errmsg</i></p></td>
-<td width="11%"></td>
-<td width="66%">
-
-
-<p style="margin-top: 1em">Error message.</p></td></tr>
-</table>
-
 <h2>RETURN VALUE
 <a name="RETURN VALUE"></a>
 </h2>
 
 
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="8%">
+<p style="margin-left:6%; margin-top: 1em">The impedance is
+filled with NaN if the element is not recognized.</p>
 
-
-<p style="margin-top: 1em"><i>ze</i></p></td>
-<td width="11%"></td>
-<td width="65%">
-
-
-<p style="margin-top: 1em">is filled with NaN if the
-element is not recognized.</p></td>
-<td width="10%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>ierr</i></p></td>
-<td width="11%"></td>
-<td width="65%">
-
-
-<p style="margin-top: 1em">&gt; 0 if an error occurred</p></td>
-<td width="10%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>errmsg</i></p></td>
-<td width="11%"></td>
-<td width="65%">
-
-
-<p style="margin-top: 1em">is set with the corresponding
-error message.</p></td>
-<td width="10%">
-</td></tr>
-</table>
+<p style="margin-left:6%; margin-top: 1em">Error code is
+&gt; 0 if an error occurred and a error message is set.</p>
 
 <h2>EXAMPLE
 <a name="EXAMPLE"></a>

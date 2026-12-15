@@ -1,4 +1,4 @@
-.TH ecx_z 3 "14 December 2026" "0.1.0" "Library calls"
+.TH ecx_z 3 "15 December 2026" "0.1.0" "Library calls"
 
 .SH NAME
 \"{{{
@@ -14,14 +14,14 @@ ecx library
 .SH SYNOPSIS
 \"{{{ 
 .IP Fortran 10 
-.BI "subroutine z(" "e, w, p, ze, ierr, errmsg" ) 
+.BI "subroutine z(" "e, w, p, ze, ierr, errmsg" )
 .RS
 .IP "" 3
-.BI "real(dp), intent(in), contiguous  :: " p(:)            
+.BI "character(len=1), intent(in)  :: " e                   
 .IP "" 3
 .BI "real(dp), intent(in), contiguous  :: " w(:)            
 .IP "" 3
-.BI "character(len=1), intent(in)  :: " e                   
+.BI "real(dp), intent(in), contiguous  :: " p(:)            
 .IP "" 3
 .BI "complex(dp), intent(out), contiguous  :: " ze(:)       
 .IP "" 3
@@ -35,39 +35,21 @@ ecx library
 
 
 .IP Python 10 
-.BI z( e: str, w: Union[np.ndarray,array.array,int,float], p: Union[np.ndarray,array.array])->np.ndarray:
+.BI "z(" "e, w, p" )
 
 \"}}}
 
 .SH DESCRIPTION
 \"{{{
 Compute the complex impedance \fIZ\fP(\fIw\fP).
-
-Arguments:
-.RS
-.IP \fIe\fP 15
-Electrochemical element: R, C, L, Q, O, T, G.
-.IP \fIw\fP 15 
-Angular frequencies in rad.s-1. Rank-1 array.
-.IP \fIp\fP(3) 15 
-Parameters of the element \fIe\fP. Rank-1 array of size 3.
-.IP \fIze\fP 15
-Complex impedance in Ohm. Rank-1 array of the same size as \fIw\fP.
-.IP \fIierr\fP 15
-Error code.
-.IP \fIerrmsg\fP 15
-Error message.
-.RE
 \"}}}
 
 .SH RETURN VALUE
 \"{{{
-.IP \fIze\fP 15 
-is filled with NaN if the element is not recognized.
-.IP \fIierr\fP 15 
-> 0 if an error occurred
-.IP \fIerrmsg\fP 15 
-is set with the corresponding error message.
+The impedance is filled with NaN if the element is not recognized.
+
+Error code is > 0 if an error occurred and a error message 
+is set.
 
 \"}}}
 

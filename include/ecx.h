@@ -21,7 +21,7 @@ ADD_IMPORT extern const double ecx_kB;
 ADD_IMPORT extern const double ecx_kB_eV; 
 ADD_IMPORT extern const double ecx_qe; 
 
-extern void ecx_kTe(double *T, double *kTe, size_t n); 
+extern void ecx_kTe(double *T, double *k, size_t n); 
 extern void ecx_nm2eV(double *lambda, double *E, size_t n); 
 extern double ecx_nernst(double E0, int z, double *aox, double *vox, size_t nox, double *ared, double *vred, size_t nred, double T);
 extern void ecx_sbv(double *U, double OCV, double j0, double aa, double ac, double za, double zc, double A, double T, double *i, size_t n);

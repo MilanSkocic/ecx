@@ -1,0 +1,10 @@
+.TH ecx_nernst 3 "@DATE@" "@VERSION@" "Library calls"
+
+.SH NAME
+nernst \- 
+
+.SH SYNOPSIS
+
+.SH DESCRIPTION
+.TP
+Compute the Nernst electrochemical potential in V.

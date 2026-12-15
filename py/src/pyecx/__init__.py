@@ -56,7 +56,7 @@ def _cast_ndarray(X):
 
 
 
-def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array])->np.ndarray:
+def z(e, w, p):
     """
     Compute the complex impedance of the element e.
 
@@ -88,7 +88,7 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
     else:
         return res
 
-def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array,int,float]):
+def Q2C(Q, a, p):
     """
     Compute the effective capacitance:
      - Surface Time-Constant Distribution   [BRUG]

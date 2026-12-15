@@ -1,0 +1,10 @@
+.TH ecx_sbv 3 "@DATE@" "@VERSION@" "Library calls"
+
+.SH NAME
+sbv \- 
+
+.SH SYNOPSIS
+
+.SH DESCRIPTION
+.TP
+Compute Butler Volmer equation without mass transport.

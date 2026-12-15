@@ -395,7 +395,7 @@ static void cmd_q2c(int argc, char **argv, int *ierr, char *errmsg){
                 break;
         }
         if( (i>optind) && (((i-optind)%5)==4) ){
-            ecx_Q2C(&Q, &a, p, &C, 
+            ecx_q2c(&Q, &a, p, &C, 
                     1, 3, 
                     ierr, errmsg, ERR_MSG_SIZE);
             if(*ierr==0){

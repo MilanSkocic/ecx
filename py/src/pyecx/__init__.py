@@ -88,7 +88,7 @@ def z(e, w, p):
     else:
         return res
 
-def Q2C(Q, a, p):
+def q2c(Q, a, p):
     """
     Compute the effective capacitance:
      - Surface Time-Constant Distribution   [BRUG]
@@ -122,7 +122,7 @@ def Q2C(Q, a, p):
     if _Q.size != _a.size:
         raise TypeError("Q and a must have the same size.")
     
-    res = np.asarray(_ecx.Q2C(_Q, _a, _p))
+    res = np.asarray(_ecx.q2c(_Q, _a, _p))
 
     if _Qs and _as:
         return float(res[0])

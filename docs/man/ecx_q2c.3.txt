@@ -1,0 +1,47 @@
+ecx_q2c(3)                   Library calls                   ecx_q2c(3)
+
+NAME
+     q2c - compute the effective capacitance:
+
+SYNOPSIS
+     subroutine q2c(Q, a, p, C, ierr, errmsg)
+
+               real(dp), contiguous, intent(in)  :: Q(:)
+
+               real(dp), contiguous, intent(in)  :: a(:)
+
+               real(dp), intent(in)  :: p(3)
+
+               real(dp), contiguous, intent(out)  :: C(:)
+
+               integer(int32), intent(out)  :: ierr
+
+               character(len=*), intent(out)  :: errmsg
+
+DESCRIPTION
+     Compute the effective capacitance:
+      -  Surface  Time-Constant  Distribution    p(1)> 0.0,  p(2)> 0.0,
+     p(3)<=0.0
+      - Normal Time-Constant  Distribution     p(1)>  0.0,   p(2)<=0.0,
+     p(3)<=0.0
+      -  Peak  angular  frequency                p(1)<=0.0,  p(2)<=0.0,
+     p(3)> 0.0
+
+     Arguments:
+
+            Q(:)           CPE parameter in S.s^a or Ohm.s^a.
+
+            a(:)           CPE exponent.
+
+            p(3)           p=[R, Re, wmax]
+
+            C(:)           Effective capacitance in F.
+
+            ierr           Error code.
+
+            errmsg         Error message
+
+SEE ALSO
+     ecx(1) ecx_lib(3) ecx_q2c(3) ecx_version(3) ecx_z(3)
+
+0.1.0                       15 December 2026                 ecx_q2c(3)

@@ -138,6 +138,6 @@ EXAMPLES
          plt.show()
 
 SEE ALSO
-     ecx(1) ecx_lib(3)
+     ecx(1) ecx_lib(3) ecx_q2c(3) ecx_version(3) ecx_z(3)
 
 0.1.0                       15 December 2026                 ecx_lib(3)

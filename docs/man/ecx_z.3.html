@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Tue Dec 15 05:10:57 2026 -->
+<!-- CreationDate: Tue Dec 15 21:10:44 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -25,11 +25,8 @@
 <h1 align="center">ecx_z</h1>
 
 <a href="#NAME">NAME</a><br>
-<a href="#LIBRARY">LIBRARY</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
-<a href="#RETURN VALUE">RETURN VALUE</a><br>
-<a href="#EXAMPLE">EXAMPLE</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
 
 <hr>
@@ -43,121 +40,69 @@
 <p style="margin-left:6%; margin-top: 1em">z - compute the
 complex impedance</p>
 
-<h2>LIBRARY
-<a name="LIBRARY"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">ecx library
-(<i>libecx</i>, <i>-lecx</i>)</p>
-
 <h2>SYNOPSIS
 <a name="SYNOPSIS"></a>
 </h2>
 
 
+<p style="margin-left:6%; margin-top: 1em"><b>subroutine
+z(</b><i>e, w, p, ze, ierr, errmsg</i><b>)</b></p>
+
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
+<td width="19%"></td>
+<td width="57%">
 
 
-<p style="margin-top: 1em">Fortran</p></td>
-<td width="4%"></td>
-<td width="81%">
-
-
-<p style="margin-top: 1em"><b>subroutine z(</b><i>e, w, p,
-ze, ierr, errmsg</i><b>)</b></p></td></tr>
+<p><b>character(len=1), intent(in) ::</b> <i>e</i></p></td>
+<td width="24%">
+</td></tr>
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-</td>
-<td width="4%"></td>
-<td width="81%">
-
-
-<p style="margin-top: 1em"><b>character(len=1), intent(in)
-::</b> <i>e</i></p></td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-</td>
-<td width="4%"></td>
-<td width="81%">
+<td width="19%"></td>
+<td width="57%">
 
 
 <p style="margin-top: 1em"><b>real(dp), intent(in),
-contiguous ::</b> <i>w(:)</i></p></td></tr>
+contiguous ::</b> <i>w(:)</i></p></td>
+<td width="24%">
+</td></tr>
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-</td>
-<td width="4%"></td>
-<td width="81%">
+<td width="19%"></td>
+<td width="57%">
 
 
 <p style="margin-top: 1em"><b>real(dp), intent(in),
-contiguous ::</b> <i>p(:)</i></p></td></tr>
+contiguous ::</b> <i>p(:)</i></p></td>
+<td width="24%">
+</td></tr>
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-</td>
-<td width="4%"></td>
-<td width="81%">
+<td width="19%"></td>
+<td width="57%">
 
 
 <p style="margin-top: 1em"><b>complex(dp), intent(out),
-contiguous ::</b> <i>ze(:)</i></p></td></tr>
+contiguous ::</b> <i>ze(:)</i></p></td>
+<td width="24%">
+</td></tr>
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-</td>
-<td width="4%"></td>
-<td width="81%">
+<td width="19%"></td>
+<td width="57%">
 
 
 <p style="margin-top: 1em"><b>integer(int32), intent(out)
-::</b> <i>ierr</i></p></td></tr>
+::</b> <i>ierr</i></p></td>
+<td width="24%">
+</td></tr>
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-</td>
-<td width="4%"></td>
-<td width="81%">
+<td width="19%"></td>
+<td width="57%">
 
 
 <p style="margin-top: 1em"><b>character(len=*), intent(out)
-::</b> <i>errmsg</i></p></td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em">C</p></td>
-<td width="4%"></td>
-<td width="81%">
-
-
-<p style="margin-top: 1em"><b>void ecx_z(char</b> <i>e,</i>
-<b>double</b> <i>*w,</i> <b>double</b> <i>*p,</i>
-<b>ecx_cdouble</b> <i>*ze,</i> <b>size_t</b> <i>nwz,</i>
-<b>size_t</b> <i>np,</i> <b>int</b> <i>*errstat,</i>
-<b>char</b> <i>*errmsg,</i> <b>size_t</b> <i>errmsg_size</i>
-<b>)</b></p> </td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em">Python</p></td>
-<td width="4%"></td>
-<td width="81%">
-
-
-<p style="margin-top: 1em"><b>z(</b><i>e, w,
-p</i><b>)</b></p> </td></tr>
+::</b> <i>errmsg</i></p></td>
+<td width="24%">
+</td></tr>
 </table>
 
 <h2>DESCRIPTION
@@ -166,103 +111,98 @@ p</i><b>)</b></p> </td></tr>
 
 
 <p style="margin-left:6%; margin-top: 1em">Compute the
-complex impedance <i>Z</i>(<i>w</i>).</p>
+complex impedance.</p>
 
-<h2>RETURN VALUE
-<a name="RETURN VALUE"></a>
-</h2>
+<p style="margin-left:6%; margin-top: 1em">The
+electrochemical elements that are supported are R, C, L, Q,
+O,T. Most of elements are represented.</p>
 
+<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
 
-<p style="margin-left:6%; margin-top: 1em">The impedance is
-filled with NaN if the element is not recognized.</p>
-
-<p style="margin-left:6%; margin-top: 1em">Error code is
-&gt; 0 if an error occurred and a error message is set.</p>
-
-<h2>EXAMPLE
-<a name="EXAMPLE"></a>
-</h2>
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
 
 
-<p style="margin-left:6%; margin-top: 1em">Fortran: <br>
-use ecx <br>
-implicit none</p>
-
-<p style="margin-left:6%; margin-top: 1em">real(real64) ::
-w(3) = [1.0d0, 1.0d0, 100.0d0] <br>
-real(real64) :: r = 100.0d0 <br>
-real(real64) :: p(3) = 0.0d0 <br>
-character(len=1) :: e <br>
-integer :: errstat <br>
-complex(real64) :: zout(3) <br>
-character(len=256) :: errmsg</p>
-
-<p style="margin-left:6%; margin-top: 1em">p(1) = r <br>
-e = &quot;R&quot; <br>
-call z(e, w, p, zout, errstat, errmsg) <br>
-print *, zout <br>
-print *, errstat, trim(errmsg)</p>
-
-<p style="margin-left:6%; margin-top: 1em">C: <br>
-#include &lt;stdio.h&gt; <br>
-#include &lt;stdlib.h&gt; <br>
-#include &quot;ecx.h&quot;</p>
-
-<p style="margin-left:6%; margin-top: 1em">int
-main(void){</p>
-
-<p style="margin-left:6%; margin-top: 1em">int errstat, i;
-<br>
-double w[3] = {1.0, 1.0, 1.0}; <br>
-double p[3] = {100.00, 0.0, 0.0}; <br>
-ecx_cdouble z[3] = {ecx_cbuild(0.0,0.0), <br>
-ecx_cbuild(0.0, 0.0), <br>
-ecx_cbuild(0.0, 0.0)}; <br>
-char errmsg[256]=&quot;&quot;;</p>
-
-<p style="margin-left:6%; margin-top: 1em">ecx_z(p, w, z,
-&rsquo;R&rsquo;, 3, 3, &amp;errstat, errmsg,
-sizeof(errmsg));</p>
-
-<p style="margin-left:6%; margin-top: 1em">for(i=0;
-i&lt;3;i++){ <br>
-printf(&quot;%f %f 0, creal(z[i]), cimag(z[i])); <br>
-} <br>
-printf(&quot;%d %s0, errstat, errmsg); <br>
-return EXIT_SUCCESS; <br>
-}</p>
-
-<p style="margin-left:6%; margin-top: 1em">Python: <br>
-import numpy as np <br>
-import pyecx <br>
-import matplotlib.pyplot as plt</p>
-
-<p style="margin-left:6%; margin-top: 1em">R = 100 <br>
-C = 1e-6 <br>
-w = np.logspace(6, -3, 100)</p>
-
-<p style="margin-left:6%; margin-top: 1em">p =
-np.asarray([R, 0.0, 0.0]) <br>
-zr = np.asarray(pyecx.z(&quot;R&quot;, w, p)) <br>
-p = np.asarray([C, 0.0, 0.0]) <br>
-zc = np.asarray(pyecx.z(&quot;C&quot;, w, p)) <br>
-zrc = zr*zc / (zr+zc) <br>
-print(&quot;finish&quot;)</p>
-
-<p style="margin-left:6%; margin-top: 1em">fig =
-plt.figure() <br>
-ax = fig.add_subplot(111)</p>
+<p style="margin-top: 1em"><i>e</i></p></td>
+<td width="11%"></td>
+<td width="55%">
 
 
-<p style="margin-left:6%; margin-top: 1em">ax.set_aspect(&quot;equal&quot;)
-<br>
-ax.plot(zrc.real, zrc.imag, &quot;g.&quot;,
-label=&quot;R/C&quot;)</p>
+<p style="margin-top: 1em">Electrochemical element: R, C,
+L, Q, O, T, G</p></td>
+<td width="11%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
 
 
-<p style="margin-left:6%; margin-top: 1em">ax.invert_yaxis()</p>
+<p style="margin-top: 1em"><i>w(:)</i></p></td>
+<td width="11%"></td>
+<td width="55%">
 
-<p style="margin-left:6%; margin-top: 1em">plt.show()</p>
+
+<p style="margin-top: 1em">Angular frequencies in
+rad.s-1</p> </td>
+<td width="11%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>p(:)</i></p></td>
+<td width="11%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em">Parameters defining the element
+e</p> </td>
+<td width="11%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>ze(:)</i></p></td>
+<td width="11%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em">Complex impedance in Ohms.</p></td>
+<td width="11%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>ierr</i></p></td>
+<td width="11%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em">Error status</p></td>
+<td width="11%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>errmsg</i></p></td>
+<td width="11%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em">Error message</p></td>
+<td width="11%">
+</td></tr>
+</table>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>
@@ -270,7 +210,8 @@ label=&quot;R/C&quot;)</p>
 
 
 <p style="margin-left:6%; margin-top: 1em"><b>ecx</b>(1)
-<b>ecx_lib</b>(3)</p>
+<b>ecx_lib</b>(3) <b>ecx_q2c</b>(3) <b>ecx_version</b>(3)
+<b>ecx_z</b>(3)</p>
 <hr>
 </body>
 </html>

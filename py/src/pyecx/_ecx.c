@@ -166,7 +166,7 @@ static PyObject *z(PyObject *self, PyObject *args){
     new_mview = PyMemoryView_FromBuffer(&new_buffer);
     return new_mview;
 }
-static PyObject *Q2C(PyObject *self, PyObject *args){
+static PyObject *q2c(PyObject *self, PyObject *args){
     PyObject *Q_obj; 
     PyObject *a_obj;
     PyObject *p_obj;
@@ -212,7 +212,7 @@ static PyObject *Q2C(PyObject *self, PyObject *args){
     nQaC = Q_buffer->shape[0];
     np = p_buffer->shape[0];
 
-    ecx_Q2C(Q, a, p, C, nQaC, np, &ierr, errmsg, sizeof(errmsg));
+    ecx_q2c(Q, a, p, C, nQaC, np, &ierr, errmsg, sizeof(errmsg));
     if(ierr != 0){
         PyErr_Format(PyExc_BufferError, "[Error %d] - %s", ierr, errmsg);
         return NULL;
@@ -257,7 +257,7 @@ static PyMethodDef myMethods[] = {
     {"kTe", (PyCFunction) kTe, METH_VARARGS, kTe_doc},
     {"z", (PyCFunction) z, METH_VARARGS, z_doc},
     {"sbv", (PyCFunction) sbv, METH_VARARGS, sbv_doc},
-    {"Q2C", (PyCFunction) Q2C, METH_VARARGS, Q2C_doc},
+    {"q2c", (PyCFunction) q2c, METH_VARARGS, Q2C_doc},
     { NULL, NULL, 0, NULL }
 };
 

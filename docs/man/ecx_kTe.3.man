@@ -1,0 +1,27 @@
+.TH ecx_kTe 3 "@DATE@" "@VERSION@" "Library calls"
+
+.SH NAME
+kTe \- compute the thermal voltage
+
+.SH SYNOPSIS
+.BI "pure subroutine kTe(" "T, k" )
+.RS
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " T(:)        
+.IP "" 3
+.BI "real(dp), intent(out), contiguous  :: " k(:)       
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute the thermal voltage.
+.PP
+Arguments:
+.RS
+.TP 15
+.I  T(:)
+Temperature in °C.
+.TP 15
+.I  k(:)
+Thermal voltage in V.
+.RE

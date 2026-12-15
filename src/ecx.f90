@@ -21,7 +21,7 @@ module ecx
     public :: version, capi_version
     public :: kTe, z, mm
     public :: sbv, bv, nernst
-    public :: Q2C
+    public :: q2c
 
 contains
 
@@ -107,6 +107,7 @@ subroutine z(e, w, p, ze, ierr, errmsg)
     !! 
     !! The electrochemical elements that are supported are R, C, L, Q, O,T.
     character(len=1), intent(in) :: e                   !! Electrochemical element: R, C, L, Q, O, T, G
+                                                        !! Most of elements are represented.
     real(dp), intent(in), contiguous :: w(:)            !! Angular frequencies in rad.s-1
     real(dp), intent(in), contiguous :: p(:)            !! Parameters defining the element e
     complex(dp), intent(out), contiguous :: ze(:)       !! Complex impedance in Ohms.
@@ -206,7 +207,7 @@ subroutine mm(p, w, zout, n)
     endif
 end subroutine
 
-subroutine Q2C(Q, a, p, C, ierr, errmsg)
+subroutine q2c(Q, a, p, C, ierr, errmsg)
     !! Compute the effective capacitance:
     !!  - Surface Time-Constant Distribution   p(1)> 0.0,  p(2)> 0.0, p(3)<=0.0
     !!  - Normal Time-Constant Distribution    p(1)> 0.0,  p(2)<=0.0, p(3)<=0.0
@@ -245,7 +246,7 @@ subroutine Q2C(Q, a, p, C, ierr, errmsg)
         C(:) = ieee_value(1.0_dp, ieee_quiet_nan)
     end if
 end subroutine
-subroutine capi_Q2C(Q, a, p, C, nQac, np, ierr, errmsg, errmsg_size)bind(C, name="ecx_Q2C")
+subroutine capi_q2c(Q, a, p, C, nQac, np, ierr, errmsg, errmsg_size)bind(C, name="ecx_q2c")
     !! C API
     integer(c_size_t), intent(in), value :: nQaC        !! Size of Q, a, C.
     integer(c_size_t), intent(in), value :: np          !! Size of p. np >= 3.

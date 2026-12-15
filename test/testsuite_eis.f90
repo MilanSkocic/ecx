@@ -93,7 +93,7 @@ subroutine test_q2c_stcd(error)
     p(:) = [100.0_dp, 100.0_dp, 0.0_dp]
     
     expected = 1.0d-12 * 50.0_dp ! Q**1/a * ( (Rt*Re))/(Rt+Re) )**((1-a)/a)
-    call Q2C(Q, a, p, value, ierr, errmsg) 
+    call q2c(Q, a, p, value, ierr, errmsg) 
 
     call check(error, value(1), expected(1), thr=1d-16)
     if (allocated(error)) return
@@ -114,7 +114,7 @@ subroutine test_q2c_ntcd(error)
     p(:) = [100.0_dp, 0.0_dp, 0.0_dp]
 
     expected = 1d-10 ! Q**1/a * R**((1-a)/a)
-    call Q2C(Q, a, p, value, ierr, errmsg) 
+    call q2c(Q, a, p, value, ierr, errmsg) 
 
     call check(error, value(1), expected(1), thr=1d-15)
     if (allocated(error)) return

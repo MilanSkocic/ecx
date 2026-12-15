@@ -1,19 +1,9 @@
 .TH ecx_z 3 "@DATE@" "@VERSION@" "Library calls"
 
 .SH NAME
-\"{{{
 z \- compute the complex impedance
-\"}}}
-
-.SH LIBRARY
-\"{{{
-@LIBNAME@ library
-.RI ( lib@LIBNAME@ ", " \-l@LIBNAME@ )
-\"}}}
 
 .SH SYNOPSIS
-\"{{{ 
-.IP Fortran 10 
 .BI "subroutine z(" "e, w, p, ze, ierr, errmsg" )
 .RS
 .IP "" 3
@@ -30,113 +20,31 @@ z \- compute the complex impedance
 .BI "character(len=*), intent(out)  :: " errmsg   
 .RE
 
-.IP C 10 
-.BI "void ecx_z(char " "e, " "double " "*w, " "double " "*p, " "ecx_cdouble " "*ze, " "size_t " "nwz, " "size_t " "np, " "int " "*errstat, " "char " "*errmsg, " "size_t " "errmsg_size "  )
-
-
-.IP Python 10 
-.BI "z(" "e, w, p" )
-
-\"}}}
-
 .SH DESCRIPTION
-\"{{{
-Compute the complex impedance \fIZ\fP(\fIw\fP).
-\"}}}
-
-.SH RETURN VALUE
-\"{{{
-The impedance is filled with NaN if the element is not recognized.
-
-Error code is > 0 if an error occurred and a error message 
-is set.
-
-\"}}}
-
-.SH EXAMPLE
-\"{{{
 .PP
-Fortran:
-.nf
-.ft CR
-    use ecx
-    implicit none
+Compute the complex impedance.
 
-    real(real64) :: w(3) = [1.0d0, 1.0d0, 100.0d0]
-    real(real64) :: r = 100.0d0
-    real(real64) :: p(3) = 0.0d0
-    character(len=1) :: e 
-    integer :: errstat
-    complex(real64) :: zout(3)
-    character(len=256) :: errmsg
-
-    p(1) = r
-    e = "R"
-    call z(e, w, p, zout, errstat, errmsg)
-    print *, zout
-    print *, errstat, trim(errmsg)
-.ft R
-.fi
-
+The electrochemical elements that are supported are R, C, L, Q, O,T.
+Most of elements are represented.
 .PP
-C:
-.nf
-.ft CR
-    #include <stdio.h>
-    #include <stdlib.h>
-    #include "ecx.h"
-
-
-    int main(void){
-
-        int errstat, i;
-        double w[3] = {1.0, 1.0, 1.0};
-        double p[3] = {100.00, 0.0, 0.0};
-        ecx_cdouble z[3] = {ecx_cbuild(0.0,0.0), 
-                            ecx_cbuild(0.0, 0.0), 
-                            ecx_cbuild(0.0, 0.0)};
-        char errmsg[256]="";
-
-        ecx_z(p, w, z, 'R', 3, 3, &errstat, errmsg, sizeof(errmsg));
-        
-        for(i=0; i<3;i++){
-            printf("%f %f \n", creal(z[i]), cimag(z[i]));
-        }
-        printf("%d %s\n", errstat, errmsg); 
-        return EXIT_SUCCESS;
-    }
-.ft R
-.fi
-
-.PP
-Python:
-.nf
-.ft CR
-    import numpy as np
-    import pyecx
-    import matplotlib.pyplot as plt
-
-    R = 100
-    C = 1e-6
-    w = np.logspace(6, -3, 100)
-
-    p = np.asarray([R, 0.0, 0.0])
-    zr = np.asarray(pyecx.z("R", w, p))
-    p = np.asarray([C, 0.0, 0.0])
-    zc = np.asarray(pyecx.z("C", w, p))
-    zrc = zr*zc / (zr+zc)
-    print("finish")
-
-    fig = plt.figure()
-    ax = fig.add_subplot(111)
-
-    ax.set_aspect("equal")
-    ax.plot(zrc.real, zrc.imag, "g.", label="R/C")
-
-    ax.invert_yaxis()
-
-    plt.show()
-.ft R
-.fi
-\"}}}
-
+Arguments:
+.RS
+.TP 15
+.I  e
+Electrochemical element: R, C, L, Q, O, T, G
+.TP 15
+.I  w(:)
+Angular frequencies in rad.s-1
+.TP 15
+.I  p(:)
+Parameters defining the element e
+.TP 15
+.I  ze(:)
+Complex impedance in Ohms.
+.TP 15
+.I  ierr
+Error status
+.TP 15
+.I  errmsg
+Error message
+.RE

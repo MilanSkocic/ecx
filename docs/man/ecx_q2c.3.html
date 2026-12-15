@@ -1,0 +1,218 @@
+<!-- Creator     : groff version 1.25.0 -->
+<!-- CreationDate: Tue Dec 15 21:10:44 2026 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+       body    { max-width: 80ch; margin-left: auto; margin-right: auto; padding: 1em; }
+       img     { max-width: 100%; height: auto; }
+         .code-display { display: block; font-family: monospace; }
+         .code-display p { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>ecx_q2c</title>
+
+</head>
+<body>
+
+<h1 align="center">ecx_q2c</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">q2c - compute
+the effective capacitance:</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>subroutine
+q2c(</b><i>Q, a, p, C, ierr, errmsg</i><b>)</b></p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="52%">
+
+
+<p><b>real(dp), contiguous, intent(in) ::</b>
+<i>Q(:)</i></p> </td>
+<td width="29%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="52%">
+
+
+<p style="margin-top: 1em"><b>real(dp), contiguous,
+intent(in) ::</b> <i>a(:)</i></p></td>
+<td width="29%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="52%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>p(3)</i></p> </td>
+<td width="29%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="52%">
+
+
+<p style="margin-top: 1em"><b>real(dp), contiguous,
+intent(out) ::</b> <i>C(:)</i></p></td>
+<td width="29%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="52%">
+
+
+<p style="margin-top: 1em"><b>integer(int32), intent(out)
+::</b> <i>ierr</i></p></td>
+<td width="29%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="52%">
+
+
+<p style="margin-top: 1em"><b>character(len=*), intent(out)
+::</b> <i>errmsg</i></p></td>
+<td width="29%">
+</td></tr>
+</table>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Compute the
+effective capacitance: <br>
+- Surface Time-Constant Distribution p(1)&gt; 0.0, p(2)&gt;
+0.0, p(3)&lt;=0.0 <br>
+- Normal Time-Constant Distribution p(1)&gt; 0.0,
+p(2)&lt;=0.0, p(3)&lt;=0.0 <br>
+- Peak angular frequency p(1)&lt;=0.0, p(2)&lt;=0.0,
+p(3)&gt; 0.0</p>
+
+<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>Q(:)</i></p></td>
+<td width="11%"></td>
+<td width="42%">
+
+
+<p style="margin-top: 1em">CPE parameter in S.sˆa or
+Ohm.sˆa.</p> </td>
+<td width="24%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>a(:)</i></p></td>
+<td width="11%"></td>
+<td width="42%">
+
+
+<p style="margin-top: 1em">CPE exponent.</p></td>
+<td width="24%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>p(3)</i></p></td>
+<td width="11%"></td>
+<td width="42%">
+
+
+<p style="margin-top: 1em">p=[R, Re, wmax]</p></td>
+<td width="24%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>C(:)</i></p></td>
+<td width="11%"></td>
+<td width="42%">
+
+
+<p style="margin-top: 1em">Effective capacitance in F.</p></td>
+<td width="24%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>ierr</i></p></td>
+<td width="11%"></td>
+<td width="42%">
+
+
+<p style="margin-top: 1em">Error code.</p></td>
+<td width="24%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="8%">
+
+
+<p style="margin-top: 1em"><i>errmsg</i></p></td>
+<td width="11%"></td>
+<td width="42%">
+
+
+<p style="margin-top: 1em">Error message</p></td>
+<td width="24%">
+</td></tr>
+</table>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>ecx</b>(1)
+<b>ecx_lib</b>(3) <b>ecx_q2c</b>(3) <b>ecx_version</b>(3)
+<b>ecx_z</b>(3)</p>
+<hr>
+</body>
+</html>

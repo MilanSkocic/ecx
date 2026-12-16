@@ -1,0 +1,33 @@
+ecx_mm(3)                    Library calls                    ecx_mm(3)
+
+NAME
+     mm - compute the measurement model
+
+SYNOPSIS
+     subroutine mm(p, w, zout, n)
+
+               real(dp), intent(in), contiguous  :: p(:)
+
+               real(dp), intent(in), contiguous  :: w(:)
+
+               complex(dp), intent(out), contiguous  :: zout(:)
+
+               integer(int32), intent(in)  :: n
+
+DESCRIPTION
+     Compute the measurement model.
+
+     Arguments:
+
+            p(:)           Parameters.
+
+            w(:)           Angular frequencies in rad.s-1
+
+            zout(:)        Complex impedance in Ohms.
+
+            n              Number of voigt elements.
+
+SEE ALSO
+     ecx(1) ecx_lib(3) ecx_q2c(3) ecx_sbv(3) ecx_version(3) ecx_z(3)
+
+0.1.0                       16 December 2026                  ecx_mm(3)

@@ -1,18 +1,23 @@
 include ../../make.in
 
-MANSRC=ecx.1.man \
-	   ecx_lib.3.man \
-	   ecx_version.3.man \
-	   ecx_z.3.man \
-	   ecx_q2c.3.man	
+MANSRC=$(wildcard *.3.man) $(wildcard *.1.man)
 MAN=$(patsubst %.man, %, $(MANSRC))
 MANPDF=$(patsubst %, %.pdf, $(MAN))
 MANTXT=$(patsubst %, %.txt, $(MAN))
 MANGZ=$(patsubst %, %.gz, $(MAN))
 MANHTML=$(patsubst %, %.html, $(MAN))
 
-all: examples $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML)
+all: code examples $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML) seealso
 
+.PHONY: seealso
+seealso:
+	./seealso
+
+.PHONY: code
+code:
+	./code2man ../../src/ecx.f90
+
+.PHONY: examples
 examples: 
 	./concatex
 

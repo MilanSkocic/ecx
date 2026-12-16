@@ -1,0 +1,257 @@
+<!-- Creator     : groff version 1.25.0 -->
+<!-- CreationDate: Wed Dec 16 05:47:19 2026 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+       body    { max-width: 80ch; margin-left: auto; margin-right: auto; padding: 1em; }
+       img     { max-width: 100%; height: auto; }
+         .code-display { display: block; font-family: monospace; }
+         .code-display p { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>ecx_nernst</title>
+
+</head>
+<body>
+
+<h1 align="center">ecx_nernst</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">nernst - compute
+the nernst electrochemical potential in v</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>pure function
+nernst(</b><i>E0, z, aox, vox, ared, vred, T</i><b>)</b></p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p><b>real(dp), intent(in) ::</b> <i>E0</i></p></td>
+<td width="26%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em"><b>integer(int32), intent(in)
+::</b> <i>z</i></p></td>
+<td width="26%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>aox(:)</i></p></td>
+<td width="26%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>vox(:)</i></p></td>
+<td width="26%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>ared(:)</i></p></td>
+<td width="26%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>vred(:)</i></p></td>
+<td width="26%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>T</i></p> </td>
+<td width="26%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="55%">
+
+
+<p style="margin-top: 1em"><b>real(dp) ::</b> <i>E</i></p></td>
+<td width="26%">
+</td></tr>
+</table>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Compute the
+Nernst electrochemical potential in V.</p>
+
+<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>E0</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Standard electrochemical
+potential in V.</p></td>
+<td width="16%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>z</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Number of exchanged
+electrons.</p> </td>
+<td width="16%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>aox(:)</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Activities of the oxidants.</p></td>
+<td width="16%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>vox(:)</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Coefficients for the
+oxidants.</p> </td>
+<td width="16%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>ared(:)</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Activities of the reductants</p></td>
+<td width="16%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>vred(:)</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Coefficients for the
+reductants.</p> </td>
+<td width="16%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>T</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Temperature in &deg;C.</p></td>
+<td width="16%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><i>E</i></p></td>
+<td width="10%"></td>
+<td width="50%">
+
+
+<p style="margin-top: 1em">Nernst potential in V.</p></td>
+<td width="16%">
+</td></tr>
+</table>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>ecx</b>(1)
+<b>ecx_lib</b>(3) <b>ecx_q2c</b>(3) <b>ecx_sbv</b>(3)
+<b>ecx_version</b>(3) <b>ecx_z</b>(3)</p>
+<hr>
+</body>
+</html>

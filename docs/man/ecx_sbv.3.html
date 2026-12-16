@@ -1,0 +1,283 @@
+<!-- Creator     : groff version 1.25.0 -->
+<!-- CreationDate: Wed Dec 16 05:47:19 2026 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+       body    { max-width: 80ch; margin-left: auto; margin-right: auto; padding: 1em; }
+       img     { max-width: 100%; height: auto; }
+         .code-display { display: block; font-family: monospace; }
+         .code-display p { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>ecx_sbv</title>
+
+</head>
+<body>
+
+<h1 align="center">ecx_sbv</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">sbv - compute
+butler volmer equation without mass transport</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>pure
+elemental function sbv(</b><i>U, OCV, j0, aa, ac, za, zc, A,
+T</i><b>)</b></p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p><b>real(dp), intent(in) ::</b> <i>OCV</i></p></td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>U</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>j0</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>aa</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>ac</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>za</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>zc</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>A</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
+<i>T</i></p> </td>
+<td width="46%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="19%"></td>
+<td width="35%">
+
+
+<p style="margin-top: 1em"><b>real(dp) ::</b> <i>I</i></p></td>
+<td width="46%">
+</td></tr>
+</table>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Compute Butler
+Volmer equation without mass transport.</p>
+
+<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>OCV</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Open Circuit Voltage in V.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>U</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Electrochemical potential in
+V.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>j0</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Exchange current density in
+A.cm-2.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>aa</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Anodic transfer coefficient.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>ac</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Cathodic transfer
+coefficient.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>za</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Number of exchnaged electrons in
+the anodic branch.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>zc</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Number of exchnaged electrons in
+the cathodic branch.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>A</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Area in cm2.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>T</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Temperature in &deg;C.</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>I</i></p></td>
+<td width="15%"></td>
+<td width="66%">
+
+
+<p style="margin-top: 1em">Current in A.</p></td></tr>
+</table>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>ecx</b>(1)
+<b>ecx_lib</b>(3) <b>ecx_q2c</b>(3) <b>ecx_sbv</b>(3)
+<b>ecx_version</b>(3) <b>ecx_z</b>(3)</p>
+<hr>
+</body>
+</html>

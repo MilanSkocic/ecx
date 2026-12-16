@@ -1,0 +1,25 @@
+ecx_kTe(3)                   Library calls                   ecx_kTe(3)
+
+NAME
+     kTe - compute the thermal voltage
+
+SYNOPSIS
+     pure subroutine kTe(T, k)
+
+               real(dp), intent(in), contiguous  :: T(:)
+
+               real(dp), intent(out), contiguous  :: k(:)
+
+DESCRIPTION
+     Compute the thermal voltage.
+
+     Arguments:
+
+            T(:)           Temperature in °C.
+
+            k(:)           Thermal voltage in V.
+
+SEE ALSO
+     ecx(1) ecx_lib(3) ecx_q2c(3) ecx_sbv(3) ecx_version(3) ecx_z(3)
+
+0.1.0                       16 December 2026                 ecx_kTe(3)

@@ -79,6 +79,6 @@ EXAMPLES
          ecx q2c 1e-6 0.95 100 100 0
 
 SEE ALSO
-     ecx(1) ecx_lib(3) ecx_q2c(3) ecx_version(3) ecx_z(3)
+     ecx(1) ecx_lib(3) ecx_q2c(3) ecx_sbv(3) ecx_version(3) ecx_z(3)
 
-0.1.0                       15 December 2026                     ecx(1)
+0.1.0                       16 December 2026                     ecx(1)

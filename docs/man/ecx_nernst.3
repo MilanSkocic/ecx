@@ -1,0 +1,64 @@
+.TH ecx_nernst 3 "16 December 2026" "0.1.0" "Library calls"
+
+.SH NAME
+nernst \- compute the nernst electrochemical potential in v
+
+.SH SYNOPSIS
+.BI "pure function nernst(" "E0, z, aox, vox, ared, vred, T" )
+.RS
+.IP "" 3
+.BI "real(dp), intent(in)  :: " E0 
+.IP "" 3
+.BI "integer(int32), intent(in)  :: " z 
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " aox(:)  
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " vox(:)  
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " ared(:) 
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " vred(:) 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " T                   
+.IP "" 3
+.BI "real(dp)  :: " E                               
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute the Nernst electrochemical potential in V.
+.PP
+Arguments:
+.RS
+.TP 15
+.I  E0
+Standard electrochemical potential in V.
+.TP 15
+.I  z
+Number of exchanged electrons.
+.TP 15
+.I  aox(:)
+Activities of the oxidants.
+.TP 15
+.I  vox(:)
+Coefficients for the oxidants.
+.TP 15
+.I  ared(:)
+Activities of the reductants
+.TP 15
+.I  vred(:)
+Coefficients for the reductants.
+.TP 15
+.I  T
+Temperature in °C.
+.TP 15
+.I  E
+Nernst potential in V.
+.RE
+.SH SEE ALSO
+.BR ecx (1)
+.BR ecx_lib (3)
+.BR ecx_q2c (3)
+.BR ecx_sbv (3)
+.BR ecx_version (3)
+.BR ecx_z (3)

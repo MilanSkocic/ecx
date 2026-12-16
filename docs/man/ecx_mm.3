@@ -1,0 +1,44 @@
+.TH ecx_mm 3 "16 December 2026" "0.1.0" "Library calls"
+
+.SH NAME
+mm \- compute the measurement model
+
+.SH SYNOPSIS
+.BI "subroutine mm(" "p, w, zout, n" )
+.RS
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " p(:) 
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " w(:) 
+.IP "" 3
+.BI "complex(dp), intent(out), contiguous  :: " zout(:) 
+.IP "" 3
+.BI "integer(int32), intent(in)  :: " n 
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute the measurement model.
+.PP
+Arguments:
+.RS
+.TP 15
+.I  p(:)
+Parameters.
+.TP 15
+.I  w(:)
+Angular frequencies in rad.s-1
+.TP 15
+.I  zout(:)
+Complex impedance in Ohms.
+.TP 15
+.I  n
+Number of voigt elements.
+.RE
+.SH SEE ALSO
+.BR ecx (1)
+.BR ecx_lib (3)
+.BR ecx_q2c (3)
+.BR ecx_sbv (3)
+.BR ecx_version (3)
+.BR ecx_z (3)

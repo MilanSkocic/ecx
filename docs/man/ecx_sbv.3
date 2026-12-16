@@ -1,0 +1,74 @@
+.TH ecx_sbv 3 "16 December 2026" "0.1.0" "Library calls"
+
+.SH NAME
+sbv \- compute butler volmer equation without mass transport
+
+.SH SYNOPSIS
+.BI "pure elemental function sbv(" "U, OCV, j0, aa, ac, za, zc, A, T" )
+.RS
+.IP "" 3
+.BI "real(dp), intent(in)  :: " OCV 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " U 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " j0 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " aa 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " ac 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " za 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " zc 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " A 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " T 
+.IP "" 3
+.BI "real(dp)  :: " I             
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute Butler Volmer equation without mass transport.
+.PP
+Arguments:
+.RS
+.TP 15
+.I  OCV
+Open Circuit Voltage in V.
+.TP 15
+.I  U
+Electrochemical potential in V.
+.TP 15
+.I  j0
+Exchange current density in A.cm-2.
+.TP 15
+.I  aa
+Anodic transfer coefficient.
+.TP 15
+.I  ac
+Cathodic transfer coefficient.
+.TP 15
+.I  za
+Number of exchnaged electrons in the anodic branch.
+.TP 15
+.I  zc
+Number of exchnaged electrons in the cathodic branch.
+.TP 15
+.I  A
+Area in cm2.
+.TP 15
+.I  T
+Temperature in °C.
+.TP 15
+.I  I
+Current in A.
+.RE
+.SH SEE ALSO
+.BR ecx (1)
+.BR ecx_lib (3)
+.BR ecx_q2c (3)
+.BR ecx_sbv (3)
+.BR ecx_version (3)
+.BR ecx_z (3)

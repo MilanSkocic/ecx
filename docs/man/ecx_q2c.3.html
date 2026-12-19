@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Sat Dec 19 07:58:04 2026 -->
+<!-- CreationDate: Sat Dec 19 22:00:57 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -38,7 +38,7 @@
 
 
 <p style="margin-left:6%; margin-top: 1em">q2c - compute
-the effective capacitance:</p>
+the effective capacitance</p>
 
 <h2>SYNOPSIS
 <a name="SYNOPSIS"></a>
@@ -112,12 +112,66 @@ intent(out) ::</b> <i>C(:)</i></p></td>
 
 
 <p style="margin-left:6%; margin-top: 1em">Compute the
-effective capacitance: <br>
-- Surface Time-Constant Distribution p(1)&gt; 0.0, p(2)&gt;
-0.0, p(3)&lt;=0.0 <br>
-- Normal Time-Constant Distribution p(1)&gt; 0.0,
-p(2)&lt;=0.0, p(3)&lt;=0.0 <br>
-- Peak angular frequency p(1)&lt;=0.0, p(2)&lt;=0.0,
+effective capacitance. The adequate formula is chosen
+according to the values passed in the argument p. Three
+methods are commonly used in electrochemistry for
+determining the effective capacitance depending on the
+phenomenon responsable for the CPE-like behavior:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="5%"></td>
+<td width="87%">
+
+
+<p style="margin-top: 1em">Surface Time-Constant
+Distribution: stcd</p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="5%"></td>
+<td width="87%">
+
+
+<p style="margin-top: 1em">Normal Time-Constant
+Disribution: ntcd</p></td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="5%"></td>
+<td width="87%">
+
+
+<p style="margin-top: 1em">Minimal value of ImZ: angular
+frequence The adequate method is applied according to the
+values of p.</p></td></tr>
+</table>
+
+<p style="margin-left:6%;"><b>STCD</b></p>
+
+<p style="margin-left:13%;">p(1)&gt; 0.0, p(2)&gt; 0.0,
+p(3)&lt;=0.0</p>
+
+<p style="margin-left:6%;"><b>NSTD</b></p>
+
+<p style="margin-left:13%;">p(1)&gt; 0.0, p(2)&lt;=0.0,
+p(3)&lt;=0.0</p>
+
+<p style="margin-left:6%;"><b>PEAK</b></p>
+
+<p style="margin-left:13%;">p(1)&lt;=0.0, p(2)&lt;=0.0,
 p(3)&gt; 0.0</p>
 
 <p style="margin-left:6%; margin-top: 1em">Arguments:</p>
@@ -129,13 +183,12 @@ p(3)&gt; 0.0</p>
 <td width="8%">
 
 
-<p style="margin-top: 1em"><i>Q(:)</i></p></td>
+<p><i>Q(:)</i></p></td>
 <td width="11%"></td>
 <td width="42%">
 
 
-<p style="margin-top: 1em">CPE parameter in S.sˆa or
-Ohm.sˆa.</p> </td>
+<p>CPE parameter in S.sˆa or Ohm.sˆa.</p></td>
 <td width="24%">
 </td></tr>
 <tr valign="top" align="left">

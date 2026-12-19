@@ -138,4 +138,7 @@ EXAMPLES
          plt.show()
 
 SEE ALSO
+     ecx(1)  ecx_bv(3)  ecx_kTe(3)  ecx_lib(3)  ecx_mm(3) ecx_nernst(3)
+     ecx_q2c(3) ecx_sbv(3) ecx_version(3) ecx_z(3)
+
 0.1.0                       19 December 2026                 ecx_lib(3)

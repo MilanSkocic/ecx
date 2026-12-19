@@ -1,7 +1,8 @@
 ecx_q2c(3)                   Library calls                   ecx_q2c(3)
 
 NAME
-     q2c - compute the effective capacitance
+     q2c  - compute the effective capacitance c from the cpe parameters
+     q and a
 
 SYNOPSIS
      subroutine q2c(Q, a, p, C, ierr, errmsg)
@@ -19,27 +20,25 @@ SYNOPSIS
                character(len=*), intent(out)  :: errmsg
 
 DESCRIPTION
-     Compute the effective capacitance.  The adequate formula is chosen
-     according  to  the  values passed in the argument p. Three methods
-     are commonly used in electrochemistry for determining  the  effec‐
-     tive  capacitance  depending on the phenomenon responsable for the
-     CPE-like behavior:
+     Compute the effective capacitance C from the CPE parameters Q  and
+     a.   The adequate formula is chosen according to the values passed
+     in the argument p. Three methods are commonly used in electrochem‐
+     istry for determining the effective capacitance depending  on  the
+     phenomenon responsable for the CPE-like behavior:
 
      •    Surface Time-Constant Distribution: stcd
 
      •    Normal Time-Constant Disribution: ntcd
 
-     •    Minimal value of ImZ: angular frequence The  adequate  method
-          is applied according to the values of p.
+     •    Minimal value of ImZ: angular frequence
 
-     STCD
-          p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
+     The adequate method is applied according to the values of p.
 
-     NSTD
-          p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+     STCD   p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
 
-     PEAK
-          p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
+     NSTD   p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+
+     PEAK   p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
 
      Arguments:
 
@@ -59,4 +58,4 @@ SEE ALSO
      ecx(1)  ecx_bv(3)  ecx_kTe(3)  ecx_lib(3)  ecx_mm(3) ecx_nernst(3)
      ecx_q2c(3) ecx_sbv(3) ecx_version(3) ecx_z(3)
 
-0.1.0                       19 December 2026                 ecx_q2c(3)
+0.1.0                       20 December 2026                 ecx_q2c(3)

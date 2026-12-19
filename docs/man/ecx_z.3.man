@@ -23,7 +23,7 @@ z \- compute the complex impedance
 .SH DESCRIPTION
 .PP
 Compute the complex impedance.
-
+.PP
 The electrochemical elements that are supported are R, C, L, Q, O,T.
 Most of elements are represented.
 .PP

@@ -84,15 +84,16 @@ subroutine test_q2c_stcd(error)
     type(error_type), allocatable, intent(out) :: error 
 
     integer(int32) :: ierr
-    character(len=256), pointer :: errmsg
+    character(len=256) :: errmsg
     
     real(dp) :: value(1), expected(1), Q(1), a(1), p(3) 
 
     Q(1) = 1.0d-6
     a(1) = 0.5_dp
     p(:) = [100.0_dp, 100.0_dp, 0.0_dp]
-    
-    expected = 1.0d-12 * 50.0_dp ! Q**1/a * ( (Rt*Re))/(Rt+Re) )**((1-a)/a)
+
+    expected(1) = 1.0d-12 * 50.0_dp ! Q**1/a * ( (Rt*Re))/(Rt+Re) )**((1-a)/a)
+
     call q2c(Q, a, p, value, ierr, errmsg) 
 
     call check(error, value(1), expected(1), thr=1d-16)
@@ -105,7 +106,7 @@ subroutine test_q2c_ntcd(error)
     type(error_type), allocatable, intent(out) :: error 
 
     integer(int32) :: ierr
-    character(len=256), pointer :: errmsg
+    character(len=256) :: errmsg
     
     real(dp) :: value(1), expected(1), Q(1), a(1), p(3)
 
@@ -113,7 +114,7 @@ subroutine test_q2c_ntcd(error)
     a(1) = 0.5
     p(:) = [100.0_dp, 0.0_dp, 0.0_dp]
 
-    expected = 1d-10 ! Q**1/a * R**((1-a)/a)
+    expected(1) = 1d-10 ! Q**1/a * R**((1-a)/a)
     call q2c(Q, a, p, value, ierr, errmsg) 
 
     call check(error, value(1), expected(1), thr=1d-15)

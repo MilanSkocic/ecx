@@ -12,7 +12,7 @@ REGEX_PYPROC="^[[:space:]]*def.*:"
 
 
 function list_f_functions (){
-    awk -v regex="$REGEX_FPROC" '
+    gawk -v regex="$REGEX_FPROC" '
     BEGIN{}
     { gsub(/^ +/,"", $0) }# Remove leading spaces 
     $0 ~ regex{
@@ -26,7 +26,7 @@ function list_f_functions (){
     ' $fpcode
 }
 function list_c_functions() {
-    awk -v regex="$REGEX_CPROC" '
+    gawk -v regex="$REGEX_CPROC" '
     BEGIN{}
     { gsub(/^ +/,"", $0) }# Remove leading spaces 
     $0 ~ regex{
@@ -41,7 +41,7 @@ function list_c_functions() {
     ' $fpcode
 }
 function list_py_functions (){
-    awk -v regex="$REGEX_PYPROC" '
+    gawk -v regex="$REGEX_PYPROC" '
     BEGIN{}
     { gsub(/^ +/,"", $0) }# Remove leading spaces 
     $0 ~ regex{
@@ -56,7 +56,7 @@ function list_py_functions (){
 
 function get_f_summary (){
     funcname=$1
-    awk -v funcname="$funcname" '
+    gawk -v funcname="$funcname" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
         i=0
@@ -86,7 +86,7 @@ function get_f_summary (){
 
 function get_f_synopsis (){
     funcname=$1
-    awk -v funcname="$funcname" '
+    gawk -v funcname="$funcname" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
         in_func=0
@@ -123,7 +123,7 @@ function get_f_synopsis (){
 
 function get_f_desc (){
     funcname=$1
-    awk -v funcname="$funcname" '
+    gawk -v funcname="$funcname" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
     }
@@ -135,6 +135,27 @@ function get_f_desc (){
     }
     in_func && /^!! /{
         sub(/!! /,"", $0)
+        gsub(/^[[:space:]]+/, "", $0)
+        gsub(/[[:space:]]+$/, "", $0)
+
+        if(match($0, /[^ ]  +/)>0){
+            tag = substr($0, 1, RSTART)
+            desc = substr($0, RSTART+1)
+            sub(/^[\-\*o]/,"", tag)
+            sub(/^ +/,"", tag)
+            sub(/^ +/,"", desc)
+            print ".TP"
+            print ".B "tag
+            print desc
+            next
+        }
+        if(match($0, /^[[:space:]]*[\-\*o][[:space:]].+/)>0){
+            sub(/^[\-\*o]/,"", $0)
+            sub(/^ +/,"", $0)
+            print ".IP \\(bu 5"
+            print $0
+            next
+        }
         print $0
         next
     }
@@ -149,7 +170,7 @@ function get_f_desc (){
 
 function get_f_args_desc (){
     funcname=$1
-    awk -v funcname="$funcname" '
+    gawk -v funcname="$funcname" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
     }
@@ -218,7 +239,7 @@ function process_fortran (){
 }
 function process_c (){
     sed -e '/^extern / { :a; /);/! { N; ba; }; s/\n[[:space:]]*/ /g; }' $1 | 
-    awk '
+    gawk '
     BEGIN{    printf "%s\n\n", "C API:"}
     { sub(/^ +/,"", $0) }# Remove leading spaces }
     /^ADD_IMPORT/{
@@ -269,7 +290,7 @@ function process_c (){
     '
 }
 function process_py (){
-    awk '
+    gawk '
     BEGIN{print "Python API:\n"}
     /^[[:space:]]*def[[:space:]]_.*/{next}
     /^[[:space:]]*def[[:space:]]main.*/{next}

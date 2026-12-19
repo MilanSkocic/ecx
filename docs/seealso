@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 fp=./man/seealso.tmp
-mp="$(ls ./man/*.1) $(ls ./man/*.3)"
+mp="$(ls ./man/*.1.man) $(ls ./man/*.3.man)"
 
 echo ".SH SEE ALSO" > $fp
 
 for i in $mp ;do
-    i=$(basename $i)
+    i=$(basename $i | sed 's/\.man//g')
     j=$(echo $i | sed 's/\.3/ \(3\)/g;s/.1/ (1)/g')
     echo ".BR $j" >> $fp
 done

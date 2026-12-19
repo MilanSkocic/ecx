@@ -208,10 +208,20 @@ subroutine mm(p, w, zout, n)
 end subroutine
 
 subroutine q2c(Q, a, p, C, ierr, errmsg)
-    !! Compute the effective capacitance:
-    !!  - Surface Time-Constant Distribution   p(1)> 0.0,  p(2)> 0.0, p(3)<=0.0
-    !!  - Normal Time-Constant Distribution    p(1)> 0.0,  p(2)<=0.0, p(3)<=0.0
-    !!  - Peak angular frequency               p(1)<=0.0,  p(2)<=0.0, p(3)> 0.0
+    !! Compute the effective capacitance.
+    !! The adequate formula is chosen according to the values passed in
+    !! the argument p. Three methods are commonly used in electrochemistry
+    !! for determining the effective capacitance depending on the phenomenon 
+    !! responsable for the CPE-like behavior:
+    !!   o Surface Time-Constant Distribution: stcd
+    !!   o Normal Time-Constant Disribution: ntcd
+    !!   o Minimal value of ImZ: angular frequence
+    !!
+    !! The adequate method is applied according to the values of p.  
+    !!  - STCD      p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
+    !!  - NSTD      p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+    !!  - PEAK      p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
+    !! 
     real(dp), contiguous, intent(in) :: Q(:)   !! CPE parameter in S.s^a or Ohm.s^a.
     real(dp), contiguous, intent(in) :: a(:)   !! CPE exponent.
     real(dp), intent(in) :: p(3)               !! p=[R, Re, wmax]

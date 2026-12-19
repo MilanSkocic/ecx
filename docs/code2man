@@ -9,8 +9,6 @@ REGEX_FPROC=".*(function|subroutine).*\\\(.*\\\)"
 REGEX_CPROC="^extern[[:space:]]+.*;[[:space:]]*$"
 REGEX_PYPROC="^[[:space:]]*def.*:"
 
-
-
 function list_f_functions (){
     gawk -v regex="$REGEX_FPROC" '
     BEGIN{}
@@ -123,9 +121,15 @@ function get_f_synopsis (){
 
 function get_f_desc (){
     funcname=$1
-    gawk -v funcname="$funcname" '
+    args="$2"
+    gawk -v funcname="$funcname" -v args="$args" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        split(args, fargs," ")
+        for(i in fargs){
+            gsub(/^[[:space:]]*/,"",fargs[i])
+            gsub(/[[:space:]]*$/,"",fargs[i])
+        }
     }
     { gsub(/^ +/,"", $0) }# Remove leading spaces 
     $0 ~ regex{
@@ -133,11 +137,26 @@ function get_f_desc (){
        print ".PP"
        next
     }
-    in_func && /^!! /{
-        sub(/!! /,"", $0)
+    in_func && /^!!/{
+        sub(/!!/,"", $0)
         gsub(/^[[:space:]]+/, "", $0)
         gsub(/[[:space:]]+$/, "", $0)
-
+        for(i in fargs){
+            pattern="[[:space:]]"fargs[i]"[[:space:]]"
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP ", $0)
+            pattern="[[:space:]]"fargs[i]","
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP,", $0)
+            pattern="[[:space:]]"fargs[i]"\\."
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP.", $0)
+            pattern="-"fargs[i]"-"
+            n=gsub(pattern, "-\\fI"fargs[i]"\\fP-", $0)
+            pattern="\\("fargs[i]"\\)"
+            n=gsub(pattern, "(\\fI"fargs[i]"\\fP)", $0)
+        }
+        if(match($0, /^[[:space:]]*$/)>0){
+            print ".PP"
+            next
+        }
         if(match($0, /[^ ]  +/)>0){
             tag = substr($0, 1, RSTART)
             desc = substr($0, RSTART+1)
@@ -164,6 +183,22 @@ function get_f_desc (){
             in_func=0
         }
         next
+    }
+    ' $fpcode
+}
+
+function get_f_args (){
+    funcname=$1
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+    }
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+        n1 = split($0, tk1, "(")
+        n2 = split(tk1[2], tk2, ")")
+        gsub(",", "", tk2[1])
+        print tk2[1]
     }
     ' $fpcode
 }
@@ -218,9 +253,10 @@ function process_fortran (){
         fname="./man/${PREFIX}_$f.$sec.man"
         echo ".TH ${PREFIX}_$f 3 \"@DATE@\" \"@VERSION@\" \"Library calls\"" > $fname; 
 
+        args=$(get_f_args $f)
         summary=$(get_f_summary $f)
         synopsis=$(get_f_synopsis $f)
-        description=$(get_f_desc $f)
+        description=$(get_f_desc "$f" "$args")
         args_description=$(get_f_args_desc $f)
 
         echo "" >> $fname

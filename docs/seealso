@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-fp=./man/seealso.man
+fp=./man/seealso.tmp
 mp="$(ls ./man/*.1) $(ls ./man/*.3)"
 
 echo ".SH SEE ALSO" > $fp

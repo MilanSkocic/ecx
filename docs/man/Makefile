@@ -7,21 +7,20 @@ MANTXT=$(patsubst %, %.txt, $(MAN))
 MANGZ=$(patsubst %, %.gz, $(MAN))
 MANHTML=$(patsubst %, %.html, $(MAN))
 
-all: $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML)
-
+all: $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML) tmp
 
 ecx.1: ecx.1.man
-	cat $< seealso.man > tmp
+	cat $< seealso.tmp > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
 ecx_lib.3: ecx_lib.3.man
-	cat $< examples.man seealso.man > tmp
+	cat $< examples.tmp seealso.tmp > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@LIBNAME@/$(FPM_NAME)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
 ecx_%.3: ecx_%.3.man
-	cat $< seealso.man > tmp
+	cat $< seealso.tmp > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@LIBNAME@/$(FPM_NAME)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
@@ -37,7 +36,10 @@ ecx_%.3: ecx_%.3.man
 %.txt: %
 	man -l $< > $@
 
+.PHONY: tmp
+tmp:
+	rm -fv *.tmp
+
 .PHONY: clean
 clean:
 	rm -fv $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML)
-

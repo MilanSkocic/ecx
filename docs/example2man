@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-fpath="./man/examples.man"
+fpath="./man/examples.tmp"
 
 echo  ".SH EXAMPLES" > $fpath
 echo  "\\\"{{{" >> $fpath

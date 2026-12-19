@@ -1,19 +1,7 @@
-all: code examples seealso man
-
-.PHONY: seealso
-seealso:
+all: 
 	./seealso
-
-.PHONY: code
-code:
 	./code2man ../src/ecx.f90
-
-.PHONY: examples
-examples: 
 	./example2man
-
-.PHONY: man
-man: 
 	make -C man
 
 .PHONY: clean

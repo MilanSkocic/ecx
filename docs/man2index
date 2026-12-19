@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+MAN=$(echo ./man/*.{1,3})
+INDEX=index.html
+
+cat << EOT > $INDEX
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>codata</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="LOGO" class="header-image">
+    </header>
+    
+    <div class="container">
+        Available documentation:
+        <ul class="link-list">
+EOT
+
+
+
+
+for f in $MAN; do
+    name=$(basename $f)
+    name=${name%%.*}
+    section="${f##*.}"
+    echo "            <li><a href=\"$f.pdf\">[PDF]: $name($section)</a></li>" >> $INDEX
+done
+echo "            <hr>" >> $INDEX
+for f in $MAN; do
+    name=$(basename $f)
+    name=${name%%.*}
+    section="${f##*.}"
+    echo "            <li><a href=\"$f.html\">[HTML]: $name($section)</a></li>" >> $INDEX
+done
+
+
+
+cat << EOT >> $INDEX
+        </ul>
+
+    </div>
+</body>
+</html>
+EOT

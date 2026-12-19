@@ -1,14 +1,15 @@
-.TH ecx 1 "16 December 2026" "0.1.0" "Library calls"
+.TH ecx 1 "19 December 2026" "0.1.0" "Library calls"
+
 
 .SH NAME
 ecx \- command line for ecx
+
 
 .SH SYNOPSIS
 .B ecx
 \fISUBCOMMAND\fP [\fIOPTION\fP]\.\.\.
 
 .SH DESCRIPTION
-\"{{{
 . B ecx 
 is command line interface for computing electro-chemical properties:
 .IP EIS 10
@@ -17,10 +18,9 @@ Electrochemical Impedance Z=f(w)
 j=f(U)
 .IP PEC 10
 Iph=f(hv, U)
-\"}}}
+
 
 .SH SUBCOMMANDS
-\"{{{
 Valid subcommands are:
 .RS
 .TP
@@ -32,7 +32,7 @@ compute the thermal voltage kT/e or RT/F in mV.
 + q2c
 compute the effective capacitance in F from CPE parameters Q and a.
 .RE
-\"}}}
+
 
 .SH OPTION
 \"{{{
@@ -117,7 +117,11 @@ Minimal example
 \"}}}
 .SH SEE ALSO
 .BR ecx (1)
+.BR ecx_bv (3)
+.BR ecx_kTe (3)
 .BR ecx_lib (3)
+.BR ecx_mm (3)
+.BR ecx_nernst (3)
 .BR ecx_q2c (3)
 .BR ecx_sbv (3)
 .BR ecx_version (3)

@@ -7,19 +7,8 @@ MANTXT=$(patsubst %, %.txt, $(MAN))
 MANGZ=$(patsubst %, %.gz, $(MAN))
 MANHTML=$(patsubst %, %.html, $(MAN))
 
-all: code examples $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML) seealso
+all: $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML)
 
-.PHONY: seealso
-seealso:
-	./seealso
-
-.PHONY: code
-code:
-	./code2man ../../src/ecx.f90
-
-.PHONY: examples
-examples: 
-	./concatex
 
 ecx.1: ecx.1.man
 	cat $< seealso.man > tmp

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-fpath="./examples.man"
+fpath="./man/examples.man"
 
 echo  ".SH EXAMPLES" > $fpath
 echo  "\\\"{{{" >> $fpath
@@ -12,7 +12,7 @@ echo ".ft CR" >> $fpath
 while IFS="" read -r line; do
     line=$(echo $line | sed 's/^[ \t]*//;s/[ \t]*$//')
     echo "    $line" >> $fpath
-done < "../../example/example.f90"
+done < "../example/example.f90"
 echo ".ft R" >> $fpath
 echo ".fi" >> $fpath
 echo "" >> $fpath
@@ -23,7 +23,7 @@ echo ".nf" >> $fpath
 echo ".ft CR" >> $fpath
 while IFS="" read -r line; do
     echo "    $line" >> $fpath
-done < "../../example/example.c"
+done < "../example/example.c"
 echo ".ft R" >> $fpath
 echo ".fi" >> $fpath
 echo "" >> $fpath
@@ -34,7 +34,7 @@ echo ".nf" >> $fpath
 echo ".ft CR" >> $fpath
 while IFS="" read -r line; do
     echo "    $line" >> $fpath
-done < "../../example/example.py"
+done < "../example/example.py"
 echo ".ft R" >> $fpath
 echo ".fi" >> $fpath
 

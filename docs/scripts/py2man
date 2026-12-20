@@ -83,8 +83,113 @@ function get_summary (){
     in_func && !in_doc && $0 != ""{
         exit
     }
-    in_func{
+    ' $fp
+}
+
+function get_synopsis (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex="[[:space:]]*def " funcname "[[:space:]]*\\(.*:$"
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+        printf "%s \"", ".BI"
+        n1 = split($0, tk11, "(")
+        printf "%s", tk11[1]
+        printf "%s", "(\" "
+        
+        split(tk11[2], tk12, ")")
+        printf "\"%s\"", tk12[1]
+        printf "%s\n", " )"
+        exit
+    }
+    ' $fp
+}
+
+function get_desc (){
+    fp=$1
+    funcname=$2
+    args="$3"
+    gawk -v funcname="$funcname" -v args="$args" '
+    BEGIN{
+        regex="[[:space:]]*def " funcname "[[:space:]]*\\(.*:$"
+        in_func=0
+        in_doc=0
+        split(args, fargs, " ")
+        for (i in fargs) {
+            gsub(/^[[:space:]]*|[[:space:]]*$/, "", fargs[i])
+        }
+    }
+    {
+        gsub(/^[[:space:]]+/,"", $0)
+        gsub(/[[:space:]]+$/,"", $0)
+    }
+    $0 ~ regex{
+       in_func=1 
+       next
+    }
+    in_func && !in_doc && /^"""$/{
+        in_doc=1
         next
+    }
+    in_func && !in_doc && /^"""[[:space:]]*[a-zA-Z0-9]+/{
+        in_doc=1
+
+    }
+    in_func && in_doc && /^"""$/{
+        in_doc=0
+        exit
+    }
+    in_func && in_doc && ($0 ~ /[[:space:]]*Parameters[[:space:]]*/){
+        exit
+    }
+    in_func && in_doc{
+        gsub(/"""/,"", $0)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", $0)
+        for(i in fargs){
+            pattern="[[:space:]]"fargs[i]"[[:space:]]"
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP ", $0)
+            pattern="[[:space:]]"fargs[i]","
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP,", $0)
+            pattern="[[:space:]]"fargs[i]"\\."
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP.", $0)
+            pattern="-"fargs[i]"-"
+            n=gsub(pattern, "-\\fI"fargs[i]"\\fP-", $0)
+            pattern="\\("fargs[i]"\\)"
+            n=gsub(pattern, "(\\fI"fargs[i]"\\fP)", $0)
+        }
+        if(match($0, /^[[:space:]]*$/)>0){
+            print ".PP"
+            next
+        }
+        if(match($0, /[^ ]  +/)>0){
+            tag = substr($0, 1, RSTART)
+            desc = substr($0, RSTART+1)
+            sub(/^[\-\*o]/,"", tag)
+            sub(/^ +/,"", tag)
+            sub(/^ +/,"", desc)
+            print ".TP"
+            print ".B "tag
+            print desc
+            next
+        }
+        if(match($0, /^[[:space:]]*[\-\*o][[:space:]].+/)>0){
+            sub(/^[\-\*o]/,"", $0)
+            sub(/^ +/,"", $0)
+            print ".IP \\(bu 5"
+            print $0
+            next
+        }
+        print $0
+        next
+    }
+    in_func && !in_doc && $0 != ""{
+        exit
     }
     ' $fp
 }
@@ -107,11 +212,11 @@ function main (){
         
         echo "" >> $fname
         echo ".SH SYNOPSIS" >> $fname
-#        echo "$(get_synopsis $fp $f)" >> $fname
-#        
-#        echo "" >> $fname
-#        echo ".SH DESCRIPTION" >> $fname
-#        echo "$(get_desc $fp $f "$(get_args $fp $f)")" >> $fname
+        echo "$(get_synopsis $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH DESCRIPTION" >> $fname
+        echo "$(get_desc $fp $f "$(get_args $fp $f)")" >> $fname
 #        echo "$(get_args_desc $fp $f)" >> $fname
 
     done

@@ -236,30 +236,18 @@ function main (){
         fname="./man/${PREFIX}${f}_capi.$sec.man"
         echo ".TH ${PREFIX}${f}_capi \"$sec\" \"@DATE@\" \"@VERSION@\"" > "$fname"
 
-        summary=$(get_summary "$fp" "$f")
-        echo "" >> "$fname"
-        echo ".SH NAME" >> "$fname"
-        if [ -n "$summary" ]; then
-            echo "$f \- $summary" >> "$fname"
-        else
-            echo "$f" >> "$fname"
-        fi
-
-        echo "" >> "$fname"
-        echo ".SH SYNOPSIS" >> "$fname"
-        get_synopsis "$fp" "$f" >> "$fname"
-
-        description=$(get_desc "$fp" "$f" "$(get_args "$fp" "$f")")
-        echo "" >> "$fname"
-        echo ".SH DESCRIPTION" >> "$fname"
-        if [ -n "$description" ]; then
-            echo "$description" >> "$fname"
-        fi
-
-        args_desc=$(get_args_desc "$fp" "$f")
-        if [ -n "$args_desc" ]; then
-            echo "$args_desc" >> "$fname"
-        fi
+        echo "" >> $fname
+        echo ".SH NAME" >> $fname
+        echo "$f \- $(get_summary $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH SYNOPSIS" >> $fname
+        echo "$(get_synopsis $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH DESCRIPTION" >> $fname
+        echo "$(get_desc $fp $f "$(get_args $fp $f)")" >> $fname
+        echo "$(get_args_desc $fp $f)" >> $fname
     done
 }
 

@@ -37,6 +37,7 @@ function get_args (){
         n2 = split(tk1[2], tk2, ")")
         gsub(",", "", tk2[1])
         print tk2[1]
+        exit
     }
     ' $fp
 }
@@ -47,6 +48,7 @@ function get_summary (){
     gawk -v funcname="$funcname" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
         i=0
     }
     { 
@@ -69,6 +71,7 @@ function get_summary (){
     /^end[[:space:]](function|subroutine).*/{
         if (in_func == 1){
             in_func=0
+            exit
         }
         next
     }
@@ -110,6 +113,7 @@ function get_synopsis (){
         if (in_func == 1){
             in_func=0
             print ".RE"
+            exit
         }
         next
     }
@@ -123,6 +127,7 @@ function get_desc (){
     gawk -v funcname="$funcname" -v args="$args" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
         split(args, fargs," ")
         for(i in fargs){
             gsub(/^[[:space:]]*/,"",fargs[i])
@@ -182,6 +187,7 @@ function get_desc (){
     /^end[[:space:]](function|subroutine).*/{
         if (in_func == 1){
             in_func=0
+            exit
         }
         next
     }
@@ -194,6 +200,7 @@ function get_args_desc (){
     gawk -v funcname="$funcname" '
     BEGIN{
         regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
     }
     { 
         gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
@@ -217,7 +224,7 @@ function get_args_desc (){
         printf "%s\n", m[2]
         next
     }
-    in_func && /[[:space:]]+!!.*/{
+    in_func && /^[[:space:]]+!!.*/{
         split($0, m, "!!")
         gsub(/[[:space:]]*$/, "", m[2])
         gsub(/^[[:space:]]*/, "", m[2])
@@ -228,6 +235,7 @@ function get_args_desc (){
         if (in_func == 1){
             in_func=0
             print ".RE"
+            exit
         }
         next
     }

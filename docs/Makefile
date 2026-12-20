@@ -1,11 +1,11 @@
 all: 
-	./f2man ../src/ecx.f90
-	./c2man ../include/ecx.h
-	./py2man ../py/src/pyecx/__init__.py
-	./seealso
-	./example2man
+	./scripts/f2man ../src/ecx.f90
+	./scripts/c2man ../include/ecx.h
+	./scripts/py2man ../py/src/pyecx/__init__.py
+	./scripts/seealso
+	./scripts/example2man
 	make -C man
-	./man2index
+	./scripts/man2index
 
 .PHONY: clean
 clean: 

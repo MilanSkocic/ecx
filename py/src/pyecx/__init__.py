@@ -98,7 +98,7 @@ def q2c(Q, a, p):
       o Surface Time-Constant Distribution: stcd
       o Normal Time-Constant Disribution: ntcd
       o Minimal value of ImZ: angular frequence
-    !!
+    
     The adequate method is applied according to the values of p.  
      - STCD      p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
      - NSTD      p(1)> 0.0, p(2)<=0.0, p(3)<=0.0

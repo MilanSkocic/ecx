@@ -5,11 +5,34 @@ NAME
      q and a
 
 SYNOPSIS
+     def q2c(Q, a, p)
+
+DESCRIPTION
+     Compute the effective capacitance C from the CPE parameters Q  and
+     a.   The adequate formula is chosen according to the values passed
+     in the argument p. Three methods are commonly used in electrochem‐
+     istry for determining the effective capacitance depending  on  the
+     phenomenon responsible for the CPE-like behavior:
+
+     •    Surface Time-Constant Distribution: stcd
+
+     •    Normal Time-Constant Disribution: ntcd
+
+     •    Minimal value of ImZ: angular frequence
+
+     The adequate method is applied according to the values of p.
+
+     STCD   p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
+
+     NSTD   p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+
+     PEAK   p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
+
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
      ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)
      ecx_q2c(3)  ecx_q2c_capi(3)  ecx_sbv(3)  ecx_sbv_capi(3)  ecx_ver‐
-     sion(3)  ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3) pyecx_q2c(3)
+     sion(3) ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3)  pyecx_q2c(3)
      pyecx_z(3)
 
 0.1.0                       20 December 2026               pyecx_q2c(3)

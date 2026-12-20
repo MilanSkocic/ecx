@@ -4,6 +4,11 @@ NAME
      z - compute the complex impedance of the element e
 
 SYNOPSIS
+     def z(e, w, p)
+
+DESCRIPTION
+     Compute the complex impedance of the element e.
+
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
      ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)

@@ -1,0 +1,10 @@
+ecx_q2c_capi(3)         Library Functions Manual        ecx_q2c_capi(3)
+
+NAME
+SEE ALSO
+     ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
+     ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)
+     ecx_q2c(3)  ecx_q2c_capi(3)  ecx_sbv(3)  ecx_sbv_capi(3)  ecx_ver‐
+     sion(3) ecx_version_capi(3) ecx_z(3) ecx_z_capi(3)
+
+0.1.0                       20 December 2026            ecx_q2c_capi(3)

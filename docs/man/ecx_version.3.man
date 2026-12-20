@@ -1,4 +1,4 @@
-.TH ecx_version 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ecx_version "3" "@DATE@" "@VERSION@"
 
 .SH NAME
 version \- get the version

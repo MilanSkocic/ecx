@@ -1,4 +1,4 @@
-.TH ecx_kTe 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ecx_kTe "3" "@DATE@" "@VERSION@"
 
 .SH NAME
 kTe \- compute the thermal voltage

@@ -1,4 +1,4 @@
-.TH ecx_sbv 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ecx_sbv "3" "@DATE@" "@VERSION@"
 
 .SH NAME
 sbv \- compute butler volmer equation without mass transport

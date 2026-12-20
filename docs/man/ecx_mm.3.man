@@ -1,4 +1,4 @@
-.TH ecx_mm 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ecx_mm "3" "@DATE@" "@VERSION@"
 
 .SH NAME
 mm \- compute the measurement model

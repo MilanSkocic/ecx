@@ -1,4 +1,4 @@
-.TH ecx_nernst 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ecx_nernst "3" "@DATE@" "@VERSION@"
 
 .SH NAME
 nernst \- compute the nernst electrochemical potential in v

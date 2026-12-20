@@ -1,4 +1,4 @@
-.TH ecx_z 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ecx_z "3" "@DATE@" "@VERSION@"
 
 .SH NAME
 z \- compute the complex impedance

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-MAN=$(echo ./man/*.{1,3})
+MAN=$(echo ./man/*.{1,7,3})
 INDEX=index.html
 
 cat << EOT > $INDEX

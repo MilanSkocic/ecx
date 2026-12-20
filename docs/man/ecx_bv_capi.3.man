@@ -1,0 +1,3 @@
+.TH ecx_bv_capi "3" "@DATE@" "@VERSION@"
+
+.SH NAME

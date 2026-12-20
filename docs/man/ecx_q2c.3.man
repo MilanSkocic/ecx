@@ -26,7 +26,7 @@ Compute the effective capacitance \fIC\fP from the CPE parameters \fIQ\fP and \f
 The adequate formula is chosen according to the values passed in
 the argument \fIp\fP. Three methods are commonly used in electrochemistry
 for determining the effective capacitance depending on the phenomenon
-responsable for the CPE-like behavior:
+responsible for the CPE-like behavior:
 .IP \(bu 5
 Surface Time-Constant Distribution: stcd
 .IP \(bu 5

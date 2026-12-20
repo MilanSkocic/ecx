@@ -1,6 +1,17 @@
 .TH ecx_z_capi "3" "20 December 2026" "0.1.0"
 
 .SH NAME
+ecx_z \- compute the complex impedance
+
+.SH SYNOPSIS
+.BI "void ecx_z(char " "e, " "double " "*w, " "double " "*p, " "ecx_cdouble " "*ze, " "size_t " "nwz, " "size_t " "np, " "int " "*errstat, " "char " "*errmsg, " "size_t " "errmsg_size" ")"
+
+.SH DESCRIPTION
+.PP
+Compute the complex impedance.
+.PP
+The electrochemical elements that are supported are R, C, L, Q, O,T.
+
 .SH SEE ALSO
 .BR ecx (1)
 .BR ecx_bv (3)
@@ -19,3 +30,5 @@
 .BR ecx_version_capi (3)
 .BR ecx_z (3)
 .BR ecx_z_capi (3)
+.BR pyecx_q2c (3)
+.BR pyecx_z (3)

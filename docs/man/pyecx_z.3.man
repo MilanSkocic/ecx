@@ -1,0 +1,6 @@
+.TH pyecx_z "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+z \- compute the complex impedance of the element e
+
+.SH SYNOPSIS

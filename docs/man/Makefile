@@ -24,6 +24,11 @@ ecx_%.3: ecx_%.3.man
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@LIBNAME@/$(FPM_NAME)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
+pyecx_%.3: pyecx_%.3.man
+	cat $< seealso.tmp > tmp
+	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@LIBNAME@/$(FPM_NAME)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
+	rm -rfv tmp
+
 %.pdf: %
 	man -l -Tpdf $< > $@
 

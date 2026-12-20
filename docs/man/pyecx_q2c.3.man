@@ -1,0 +1,6 @@
+.TH pyecx_q2c "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+q2c \- compute the effective capacitance c from the cpe parameters q and a
+
+.SH SYNOPSIS

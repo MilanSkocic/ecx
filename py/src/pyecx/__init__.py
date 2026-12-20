@@ -90,10 +90,19 @@ def z(e, w, p):
 
 def q2c(Q, a, p):
     """
-    Compute the effective capacitance:
-     - Surface Time-Constant Distribution   [BRUG]
-     - Normal Time-Constant Distribution    [HSU-MANSFELD]
-     - Peak angular frequency               [HSU-MANSFELD]
+    Compute the effective capacitance C from the CPE parameters Q and a.
+    The adequate formula is chosen according to the values passed in
+    the argument p. Three methods are commonly used in electrochemistry
+    for determining the effective capacitance depending on the phenomenon 
+    responsible for the CPE-like behavior:
+      o Surface Time-Constant Distribution: stcd
+      o Normal Time-Constant Disribution: ntcd
+      o Minimal value of ImZ: angular frequence
+    !!
+    The adequate method is applied according to the values of p.  
+     - STCD      p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
+     - NSTD      p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+     - PEAK      p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
 
     Parameters
     ----------

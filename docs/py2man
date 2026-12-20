@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+
+REGEX_PROC="^[[:space:]]*def.*:"
+
+function get_functions (){
+    fp=$1
+    regex=$2
+    gawk -v regex="$regex" '
+    { 
+        gsub(/^[[:space:]]+/,"", $0) # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    /^[[:space:]]*def[[:space:]]_.*/{next}
+    /^[[:space:]]*def[[:space:]]main.*/{next}
+    $0 ~ regex{
+        n1 = split($0, tk1, "(")
+        n2 = split(tk1[1], tk2, " ")
+        printf "%s\n", tk2[n2]
+        next
+    }
+    ' $fp
+}
+
+function get_args (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex="[[:space:]]*def " funcname ".*:$"
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0) # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+        n1 = split($0, tk1, "(")
+        n2 = split(tk1[2], tk2, ")")
+        gsub(",", "", tk2[1])
+        print tk2[1]
+        exit
+    }
+    ' $fp
+}
+
+function get_summary (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex="[[:space:]]*def " funcname "[[:space:]]*\\(.*:$"
+        in_func=0
+        in_doc=0
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+       in_func=1 
+       next
+    }
+    in_func && !in_doc && /^"""$/{
+        in_doc=1
+        next
+    }
+    in_func && !in_doc && /^"""[[:space:]]*[a-zA-Z0-9]+/{
+        in_doc=1
+        gsub(/"""/,"", $0)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", $0)
+        gsub(/\.$/, "", $0)
+        print tolower($0)
+        exit
+    }
+    in_func && in_doc && /^"""$/{
+        in_doc=0
+        exit
+    }
+    in_func && in_doc && /^[^"]/{
+        gsub(/\.$/, "", $0)
+        print tolower($0)
+        exit
+    }
+    in_func && !in_doc && $0 != ""{
+        exit
+    }
+    in_func{
+        next
+    }
+    ' $fp
+}
+
+function main (){
+    fp=$1
+
+    BASE="${fp%/*}"      
+    PREFIX="${BASE##*/}_" 
+
+    func=$(get_functions $fp $REGEX_PROC)
+    sec="3"
+    for f in $func; do 
+        fname="./man/${PREFIX}$f.$sec.man"
+        echo ".TH ${PREFIX}$f \"$sec\" \"@DATE@\" \"@VERSION@\"" > $fname
+        
+        echo "" >> $fname
+        echo ".SH NAME" >> $fname
+        echo "$f \- $(get_summary $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH SYNOPSIS" >> $fname
+#        echo "$(get_synopsis $fp $f)" >> $fname
+#        
+#        echo "" >> $fname
+#        echo ".SH DESCRIPTION" >> $fname
+#        echo "$(get_desc $fp $f "$(get_args $fp $f)")" >> $fname
+#        echo "$(get_args_desc $fp $f)" >> $fname
+
+    done
+}
+
+for arg in "$@"; do
+    main $arg
+done

@@ -106,8 +106,7 @@ subroutine z(e, w, p, ze, ierr, errmsg)
     !! Compute the complex impedance.
     !! 
     !! The electrochemical elements that are supported are R, C, L, Q, O,T.
-    character(len=1), intent(in) :: e                   !! Electrochemical element: R, C, L, Q, O, T, G
-                                                        !! Most of elements are represented.
+    character(len=1), intent(in) :: e                   !! Electrochemical element: R, C, L, Q, O, T, G.
     real(dp), intent(in), contiguous :: w(:)            !! Angular frequencies in rad.s-1
     real(dp), intent(in), contiguous :: p(:)            !! Parameters defining the element e
     complex(dp), intent(out), contiguous :: ze(:)       !! Complex impedance in Ohms.
@@ -212,7 +211,7 @@ subroutine q2c(Q, a, p, C, ierr, errmsg)
     !! The adequate formula is chosen according to the values passed in
     !! the argument p. Three methods are commonly used in electrochemistry
     !! for determining the effective capacitance depending on the phenomenon 
-    !! responsable for the CPE-like behavior:
+    !! responsible for the CPE-like behavior:
     !!   o Surface Time-Constant Distribution: stcd
     !!   o Normal Time-Constant Disribution: ntcd
     !!   o Minimal value of ImZ: angular frequence

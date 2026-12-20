@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Wed Dec  9 20:15:33 2026 -->
+<!-- CreationDate: Sun Dec 20 21:11:10 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -25,11 +25,8 @@
 <h1 align="center">ecx_version</h1>
 
 <a href="#NAME">NAME</a><br>
-<a href="#LIBRARY">LIBRARY</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
-<a href="#RETURN VALUE">RETURN VALUE</a><br>
-<a href="#EXAMPLE">EXAMPLE</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
 
 <hr>
@@ -41,75 +38,25 @@
 
 
 <p style="margin-left:6%; margin-top: 1em">version - get
-the library version</p>
-
-<h2>LIBRARY
-<a name="LIBRARY"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">ecx library
-(<i>libecx</i>, <i>-lecx</i>)</p>
+the version</p>
 
 <h2>SYNOPSIS
 <a name="SYNOPSIS"></a>
 </h2>
 
 
+<p style="margin-left:6%; margin-top: 1em"><b>function
+version()</b></p>
+
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
+<td width="19%"></td>
+<td width="42%">
 
 
-<p style="margin-top: 1em">Fortran</p></td>
-<td width="4%"></td>
-<td width="45%">
-
-
-<p style="margin-top: 1em"><b>function
-version()result(</b><i>fptr</i><b>)</b></p> </td>
-<td width="36%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-</td>
-<td width="4%"></td>
-<td width="45%">
-
-
-<p style="margin-top: 1em"><b>character(len=:), pointer
-::</b> <i>fptr</i></p></td>
-<td width="36%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em">C</p></td>
-<td width="4%"></td>
-<td width="45%">
-
-
-<p style="margin-top: 1em"><b>char* ecx_version()</b></p></td>
-<td width="36%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em">Python</p></td>
-<td width="4%"></td>
-<td width="45%">
-
-
-
-<p style="margin-top: 1em"><b>str:</b><i>ecx.__version__</i></p> </td>
-<td width="36%">
+<p><b>character(len=:), pointer ::</b> <i>fptr</i></p></td>
+<td width="39%">
 </td></tr>
 </table>
 
@@ -118,49 +65,28 @@ version()result(</b><i>fptr</i><b>)</b></p> </td>
 </h2>
 
 
-<p style="margin-left:6%; margin-top: 1em">Get the library
+<p style="margin-left:6%; margin-top: 1em">Get the
 version.</p>
 
-<h2>RETURN VALUE
-<a name="RETURN VALUE"></a>
-</h2>
-
+<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
-<td width="6%"></td>
-<td width="9%">
+<td width="15%"></td>
+<td width="5%">
 
 
-<p style="margin-top: 1em">pointer</p></td>
-<td width="4%"></td>
-<td width="37%">
+<p style="margin-top: 1em"><i>fptr</i></p></td>
+<td width="14%"></td>
+<td width="40%">
 
 
-<p style="margin-top: 1em">Pointer to the version
-string.</p> </td>
-<td width="44%">
+<p style="margin-top: 1em">Pointer to a string
+(=&gt;version).</p> </td>
+<td width="26%">
 </td></tr>
 </table>
-
-<h2>EXAMPLE
-<a name="EXAMPLE"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">Fortran: <br>
-use ecx <br>
-print *, &quot;version = &quot;, version()</p>
-
-<p style="margin-left:6%; margin-top: 1em">C: <br>
-include &lt;stdio.h&gt; <br>
-include &quot;ecx.h&quot; <br>
-printf(&quot;version = %s\n&quot;, ecx_version());</p>
-
-<p style="margin-left:6%; margin-top: 1em">Python: <br>
-import pyecx <br>
-print(f&quot;version = {pyecx.__version__}&quot;)</p>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>
@@ -168,7 +94,14 @@ print(f&quot;version = {pyecx.__version__}&quot;)</p>
 
 
 <p style="margin-left:6%; margin-top: 1em"><b>ecx</b>(1)
-<b>ecx_lib</b>(3)</p>
+<b>ecx_bv</b>(3) <b>ecx_bv_capi</b>(3) <b>ecx_kTe</b>(3)
+<b>ecx_kTe_capi</b>(3) <b>ecx_mm</b>(3) <b>ecx_nernst</b>(3)
+<b>ecx_nernst_capi</b>(3) <b>ecx_nm2eV_capi</b>(3)
+<b>ecx_q2c</b>(3) <b>ecx_q2c_capi</b>(3) <b>ecx_sbv</b>(3)
+<b>ecx_sbv_capi</b>(3) <b>ecx_version</b>(3)
+<b>ecx_version_capi</b>(3) <b>ecx_z</b>(3)
+<b>ecx_z_capi</b>(3) <b>pyecx_q2c</b>(3)
+<b>pyecx_z</b>(3)</p>
 <hr>
 </body>
 </html>

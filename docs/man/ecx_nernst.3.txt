@@ -1,0 +1,53 @@
+ecx_nernst(3)           Library Functions Manual          ecx_nernst(3)
+
+NAME
+     nernst - compute the nernst electrochemical potential in v
+
+SYNOPSIS
+     pure function nernst(E0, z, aox, vox, ared, vred, T)
+
+               real(dp), intent(in)  :: E0
+
+               integer(int32), intent(in)  :: z
+
+               real(dp), intent(in), contiguous  :: aox(:)
+
+               real(dp), intent(in), contiguous  :: vox(:)
+
+               real(dp), intent(in), contiguous  :: ared(:)
+
+               real(dp), intent(in), contiguous  :: vred(:)
+
+               real(dp), intent(in)  :: T
+
+               real(dp)  :: E
+
+DESCRIPTION
+     Compute the Nernst electrochemical potential in V.
+
+     Arguments:
+
+            E0             Standard electrochemical potential in V.
+
+            z              Number of exchanged electrons.
+
+            aox(:)         Activities of the oxidants.
+
+            vox(:)         Coefficients for the oxidants.
+
+            ared(:)        Activities of the reductants
+
+            vred(:)        Coefficients for the reductants.
+
+            T              Temperature in °C.
+
+            E              Nernst potential in V.
+
+SEE ALSO
+     ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
+     ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)
+     ecx_q2c(3)  ecx_q2c_capi(3)  ecx_sbv(3)  ecx_sbv_capi(3)  ecx_ver‐
+     sion(3) ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3)  pyecx_q2c(3)
+     pyecx_z(3)
+
+0.1.0                       20 December 2026              ecx_nernst(3)

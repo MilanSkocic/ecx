@@ -1,0 +1,11 @@
+.TH ecx_nernst_capi "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+ecx_nernst \- 
+
+.SH SYNOPSIS
+.BI "double ecx_nernst(double " "E0, " "int " "z, " "double " "*aox, " "double " "*vox, " "size_t " "nox, " "double " "*ared, " "double " "*vred, " "size_t " "nred, " "double " "T" ")"
+
+.SH DESCRIPTION
+
+

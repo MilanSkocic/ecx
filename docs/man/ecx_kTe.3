@@ -1,0 +1,47 @@
+.TH ecx_kTe "3" "20 December 2026" "0.1.0"
+
+.SH NAME
+kTe \- compute the thermal voltage
+
+.SH SYNOPSIS
+.BI "pure subroutine kTe(" "T, k" )
+.RS
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " T(:)        
+.IP "" 3
+.BI "real(dp), intent(out), contiguous  :: " k(:)       
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute the thermal voltage.
+.PP
+Arguments:
+.RS
+.TP 15
+.I  T(:)
+Temperature in °C.
+.TP 15
+.I  k(:)
+Thermal voltage in V.
+.RE
+.SH SEE ALSO
+.BR ecx (1)
+.BR ecx_bv (3)
+.BR ecx_bv_capi (3)
+.BR ecx_kTe (3)
+.BR ecx_kTe_capi (3)
+.BR ecx_mm (3)
+.BR ecx_nernst (3)
+.BR ecx_nernst_capi (3)
+.BR ecx_nm2eV_capi (3)
+.BR ecx_q2c (3)
+.BR ecx_q2c_capi (3)
+.BR ecx_sbv (3)
+.BR ecx_sbv_capi (3)
+.BR ecx_version (3)
+.BR ecx_version_capi (3)
+.BR ecx_z (3)
+.BR ecx_z_capi (3)
+.BR pyecx_q2c (3)
+.BR pyecx_z (3)

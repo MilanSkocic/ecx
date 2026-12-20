@@ -1,0 +1,11 @@
+.TH ecx_kTe_capi "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+ecx_kTe \- 
+
+.SH SYNOPSIS
+.BI "void ecx_kTe(double " "*T, " "double " "*k, " "size_t " "n" ")"
+
+.SH DESCRIPTION
+
+

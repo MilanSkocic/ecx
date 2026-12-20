@@ -1,0 +1,88 @@
+.TH ecx_q2c "3" "20 December 2026" "0.1.0"
+
+.SH NAME
+q2c \- compute the effective capacitance c from the cpe parameters q and a
+
+.SH SYNOPSIS
+.BI "subroutine q2c(" "Q, a, p, C, ierr, errmsg" )
+.RS
+.IP "" 3
+.BI "real(dp), contiguous, intent(in)  :: " Q(:)   
+.IP "" 3
+.BI "real(dp), contiguous, intent(in)  :: " a(:)   
+.IP "" 3
+.BI "real(dp), intent(in)  :: " p(3)               
+.IP "" 3
+.BI "real(dp), contiguous, intent(out)  :: " C(:)  
+.IP "" 3
+.BI "integer(int32), intent(out)  :: " ierr        
+.IP "" 3
+.BI "character(len=*), intent(out)  :: " errmsg    
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute the effective capacitance \fIC\fP from the CPE parameters \fIQ\fP and \fIa\fP.
+The adequate formula is chosen according to the values passed in
+the argument \fIp\fP. Three methods are commonly used in electrochemistry
+for determining the effective capacitance depending on the phenomenon
+responsible for the CPE-like behavior:
+.IP \(bu 5
+Surface Time-Constant Distribution: stcd
+.IP \(bu 5
+Normal Time-Constant Disribution: ntcd
+.IP \(bu 5
+Minimal value of ImZ: angular frequence
+.PP
+The adequate method is applied according to the values of \fIp\fP.
+.TP
+.B STCD
+p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
+.TP
+.B NSTD
+p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+.TP
+.B PEAK
+p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
+.PP
+Arguments:
+.RS
+.TP 15
+.I  Q(:)
+CPE parameter in S.s^a or Ohm.s^a.
+.TP 15
+.I  a(:)
+CPE exponent.
+.TP 15
+.I  p(3)
+p=[R, Re, wmax]
+.TP 15
+.I  C(:)
+Effective capacitance in F.
+.TP 15
+.I  ierr
+Error code.
+.TP 15
+.I  errmsg
+Error message
+.RE
+.SH SEE ALSO
+.BR ecx (1)
+.BR ecx_bv (3)
+.BR ecx_bv_capi (3)
+.BR ecx_kTe (3)
+.BR ecx_kTe_capi (3)
+.BR ecx_mm (3)
+.BR ecx_nernst (3)
+.BR ecx_nernst_capi (3)
+.BR ecx_nm2eV_capi (3)
+.BR ecx_q2c (3)
+.BR ecx_q2c_capi (3)
+.BR ecx_sbv (3)
+.BR ecx_sbv_capi (3)
+.BR ecx_version (3)
+.BR ecx_version_capi (3)
+.BR ecx_z (3)
+.BR ecx_z_capi (3)
+.BR pyecx_q2c (3)
+.BR pyecx_z (3)

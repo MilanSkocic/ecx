@@ -1,0 +1,14 @@
+.TH ecx_z_capi "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+ecx_z \- compute the complex impedance
+
+.SH SYNOPSIS
+.BI "void ecx_z(char " "e, " "double " "*w, " "double " "*p, " "ecx_cdouble " "*ze, " "size_t " "nwz, " "size_t " "np, " "int " "*errstat, " "char " "*errmsg, " "size_t " "errmsg_size" ")"
+
+.SH DESCRIPTION
+.PP
+Compute the complex impedance.
+.PP
+The electrochemical elements that are supported are R, C, L, Q, O,T.
+

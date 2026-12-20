@@ -1,0 +1,256 @@
+#!/usr/bin/env bash
+
+REGEX_PROC="^extern[[:space:]]+.*\\(.*\\)[[:space:]]*;[[:space:]]*$"
+
+function get_functions (){
+    fp=$1
+    regex=$2
+    gawk -v regex="$regex" '
+    {
+        gsub(/^[[:space:]]+/,"", $0) # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0) # remove trailing spaces
+    }
+    $0 ~ regex{
+        n1 = split($0, tk1, "(")
+        n2 = split(tk1[1], tk2, /[[:space:]]+/)
+        name = tk2[n2]
+        sub(/^\*+/, "", name)
+        printf "%s\n", name
+        next
+    }
+    ' "$fp"
+}
+
+function get_args (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex="^extern[[:space:]]+.*[[:space:]\\*]" funcname "[[:space:]]*\\("
+    }
+    {
+        gsub(/^[[:space:]]+/,"", $0)
+        gsub(/[[:space:]]+$/,"", $0)
+    }
+    $0 ~ regex{
+        l = index($0, "(")
+        r = index($0, ")")
+        raw = substr($0, l + 1, r - l - 1)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", raw)
+        if (raw == "" || raw == "void") exit
+        n = split(raw, parts, ",")
+        out = ""
+        for (i = 1; i <= n; i++) {
+            p = parts[i]
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "", p)
+            m = split(p, tk, /[[:space:]]+/)
+            name = tk[m]
+            sub(/^\*+/, "", name)
+            sub(/\[.*\]$/, "", name)
+            out = (out == "" ? name : out " " name)
+        }
+        print out
+        exit
+    }
+    ' "$fp"
+}
+
+function get_summary (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex="^extern[[:space:]]+.*[[:space:]\\*]" funcname "[[:space:]]*\\("
+        n = 0
+    }
+    {
+        gsub(/^[[:space:]]+/,"", $0)
+        gsub(/[[:space:]]+$/,"", $0)
+    }
+    /^\/\/\//{
+        buf[++n] = $0
+        next
+    }
+    $0 ~ regex{
+        if (n >= 1) {
+            line = buf[1]
+            sub(/^\/\/\/[[:space:]]*/, "", line)
+            sub(/\.$/, "", line)
+            print tolower(line)
+        }
+        exit
+    }
+    {
+        n = 0
+        delete buf
+    }
+    ' "$fp"
+}
+
+function get_synopsis (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex="^extern[[:space:]]+.*[[:space:]\\*]" funcname "[[:space:]]*\\("
+    }
+    {
+        gsub(/^[[:space:]]+/,"", $0)
+        gsub(/[[:space:]]+$/,"", $0)
+    }
+    $0 ~ regex{
+        sub(/;[[:space:]]*$/, "")
+        sub(/^extern[[:space:]]+/, "")
+        sub(/^ADD_IMPORT[[:space:]]+/, "")
+
+        l = index($0, "(")
+        r = index($0, ")")
+        head = substr($0, 1, l - 1)
+        raw = substr($0, l + 1, r - l - 1)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", raw)
+
+        if (raw == "" || raw == "void") {
+            printf ".BI \"%s(\" \"%s\" \")\"\n", head, raw
+            exit
+        }
+
+        n = split(raw, parts, ",")
+        for (i = 1; i <= n; i++) {
+            p = parts[i]
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "", p)
+            m = split(p, tk, /[[:space:]]+/)
+            type = ""
+            for (j = 1; j < m; j++) {
+                type = type tk[j] " "
+            }
+            name = tk[m]
+            if (i == 1) {
+                printf ".BI \"%s(%s\"", head, type
+            } else {
+                printf " \"%s\"", type
+            }
+            if (i == n) {
+                printf " \"%s\"", name
+            } else {
+                printf " \"%s, \"", name
+            }
+        }
+        printf " \")\"\n"
+        exit
+    }
+    ' "$fp"
+}
+
+function get_desc (){
+    fp=$1
+    funcname=$2
+    args="$3"
+    gawk -v funcname="$funcname" -v args="$args" '
+    BEGIN{
+        regex="^extern[[:space:]]+.*[[:space:]\\*]" funcname "[[:space:]]*\\("
+        split(args, fargs, " ")
+        for (i in fargs) {
+            gsub(/^[[:space:]]*|[[:space:]]*$/, "", fargs[i])
+        }
+        n = 0
+    }
+    {
+        gsub(/^[[:space:]]+/,"", $0)
+        gsub(/[[:space:]]+$/,"", $0)
+    }
+    /^\/\/\//{
+        buf[++n] = $0
+        next
+    }
+    $0 ~ regex{
+        if (n == 0) exit
+        print ".PP"
+        for (k = 1; k <= n; k++) {
+            line = buf[k]
+            sub(/^\/\/\//, "", line)
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+
+            for (i in fargs) {
+                if (fargs[i] == "") continue
+                pattern = "[[:space:]]" fargs[i] "[[:space:]]"
+                gsub(pattern, " \\fI" fargs[i] "\\fP ", line)
+                pattern = "[[:space:]]" fargs[i] ","
+                gsub(pattern, " \\fI" fargs[i] "\\fP,", line)
+                pattern = "[[:space:]]" fargs[i] "\\."
+                gsub(pattern, " \\fI" fargs[i] "\\fP.", line)
+                pattern = "-" fargs[i] "-"
+                gsub(pattern, "-\\fI" fargs[i] "\\fP-", line)
+                pattern = "\\(" fargs[i] "\\)"
+                gsub(pattern, "(\\fI" fargs[i] "\\fP)", line)
+            }
+
+            if (line == "") {
+                print ".PP"
+                continue
+            }
+            if (match(line, /[^ ]  +/) > 0) {
+                tag = substr(line, 1, RSTART)
+                desc = substr(line, RSTART + 1)
+                sub(/^[\-\*o]/, "", tag)
+                sub(/^ +/, "", tag)
+                sub(/^ +/, "", desc)
+                print ".TP"
+                print ".B " tag
+                print desc
+                continue
+            }
+            if (match(line, /^[[:space:]]*[\-\*o][[:space:]].+/) > 0) {
+                sub(/^[\-\*o]/, "", line)
+                sub(/^ +/, "", line)
+                print ".IP \\(bu 5"
+                print line
+                continue
+            }
+            print line
+        }
+        exit
+    }
+    {
+        n = 0
+        delete buf
+    }
+    ' "$fp"
+}
+
+function get_args_desc (){
+    fp=$1
+    funcname=$2
+    # Placeholder: C prototypes are currently single-line without inline arg docs.
+    :
+}
+
+function main (){
+    fp=$1
+
+    BASE=$(basename "$fp")
+    PREFIX=""
+
+    func=$(get_functions "$fp" "$REGEX_PROC")
+    sec="3"
+    for f in $func; do
+        fname="./man/${PREFIX}${f}_capi.$sec.man"
+        echo ".TH ${PREFIX}${f}_capi \"$sec\" \"@DATE@\" \"@VERSION@\"" > "$fname"
+
+        echo "" >> $fname
+        echo ".SH NAME" >> $fname
+        echo "$f \- $(get_summary $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH SYNOPSIS" >> $fname
+        echo "$(get_synopsis $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH DESCRIPTION" >> $fname
+        echo "$(get_desc $fp $f "$(get_args $fp $f)")" >> $fname
+        echo "$(get_args_desc $fp $f)" >> $fname
+    done
+}
+
+for arg in "$@"; do
+    main "$arg"
+done

@@ -1,0 +1,77 @@
+.TH ecx_bv "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+bv \- compute butler volmer equation with mass transport
+
+.SH SYNOPSIS
+.BI "elemental function bv(" "U, OCV, j0, jdla, jdlc, aa, ac, za, zc, A, T" )
+.RS
+.IP "" 3
+.BI "real(dp), intent(in)  :: " OCV 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " U 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " j0 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " jdla 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " jdlc 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " aa 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " ac 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " za 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " zc 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " A 
+.IP "" 3
+.BI "real(dp), intent(in)  :: " T 
+.IP "" 3
+.BI "real(dp)  :: " I             
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute Butler Volmer equation with mass transport.
+.PP
+Arguments:
+.RS
+.TP 15
+.I  OCV
+Open Circuit Voltage in V.
+.TP 15
+.I  U
+Electrochemical potential in V.
+.TP 15
+.I  j0
+Exchange current density in A.cm-2.
+.TP 15
+.I  jdla
+Anodic diffusion limiting current density in A.cm-2.
+.TP 15
+.I  jdlc
+Cathodic diffusion limiting current density in A.cm-2.
+.TP 15
+.I  aa
+Anodic transfer coefficient.
+.TP 15
+.I  ac
+Cathodic transfer coefficient.
+.TP 15
+.I  za
+Number of exchnaged electrons in the anodic branch.
+.TP 15
+.I  zc
+Number of exchnaged electrons in the cathodic branch.
+.TP 15
+.I  A
+Area in cm2.
+.TP 15
+.I  T
+Temperature in °C.
+.TP 15
+.I  I
+Current in A.
+.RE

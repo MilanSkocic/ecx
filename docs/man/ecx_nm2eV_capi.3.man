@@ -1,0 +1,11 @@
+.TH ecx_nm2eV_capi "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+ecx_nm2eV \- 
+
+.SH SYNOPSIS
+.BI "void ecx_nm2eV(double " "*lambda, " "double " "*E, " "size_t " "n" ")"
+
+.SH DESCRIPTION
+
+

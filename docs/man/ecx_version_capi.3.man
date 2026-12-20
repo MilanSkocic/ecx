@@ -1,0 +1,11 @@
+.TH ecx_version_capi "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+ecx_version \- 
+
+.SH SYNOPSIS
+.BI "char* ecx_version(" "void" ")"
+
+.SH DESCRIPTION
+
+

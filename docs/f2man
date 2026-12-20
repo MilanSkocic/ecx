@@ -1,0 +1,275 @@
+#!/usr/bin/env bash
+
+REGEX_PROC=".*(function|subroutine).*\\\(.*\\\)"
+
+function get_functions (){
+    fp=$1
+    regex=$2
+    gawk -v regex="$regex" '
+    { 
+        gsub(/^[[:space:]]+/,"", $0) # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+        if(match($0, /capi_/)<=0){
+            n1 = split($0, tk1, "(")
+            n2 = split(tk1[1], tk2, " ")
+            printf "%s\n", tk2[n2]
+        }
+        next
+    }
+    ' $fp
+}
+
+function get_args (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0) # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+        n1 = split($0, tk1, "(")
+        n2 = split(tk1[2], tk2, ")")
+        gsub(",", "", tk2[1])
+        print tk2[1]
+        exit
+    }
+    ' $fp
+}
+
+function get_summary (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
+        i=0
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+       in_func=1 
+       next
+    }
+    in_func && /^!! /{
+        if(i==0){
+            sub(/!! /,"", $0)
+            gsub(/\.$/, "", $0)
+            print tolower($0)
+            i++
+        }
+        next
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+            exit
+        }
+        next
+    }
+    ' $fp
+}
+
+function get_synopsis (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+        in_func=1
+        printf "%s \"", ".BI"
+        n1 = split($0, tk11, "(")
+        printf "%s", tk11[1]
+        printf "%s", "(\" "
+        
+        split(tk11[2], tk12, ")")
+        printf "\"%s\"", tk12[1]
+        printf "%s\n", " )"
+        print ".RS"
+        next
+    }
+    in_func && /.*::.*!!.*/{
+        split($0, m, "!!")
+        print ".IP \"\" 3"
+        split(m[1], args, "::")
+        printf "%s%s%s%s\n", ".BI \"", args[1], " :: \"", args[2]
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+            print ".RE"
+            exit
+        }
+        next
+    }
+    ' $fp
+}
+
+function get_desc (){
+    fp=$1
+    funcname=$2
+    args="$3"
+    gawk -v funcname="$funcname" -v args="$args" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
+        split(args, fargs," ")
+        for(i in fargs){
+            gsub(/^[[:space:]]*/,"",fargs[i])
+            gsub(/[[:space:]]*$/,"",fargs[i])
+        }
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+       in_func=1 
+       print ".PP"
+       next
+    }
+    in_func && /^!!/{
+        sub(/!!/,"", $0)
+        gsub(/^[[:space:]]+/, "", $0)
+        gsub(/[[:space:]]+$/, "", $0)
+        for(i in fargs){
+            pattern="[[:space:]]"fargs[i]"[[:space:]]"
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP ", $0)
+            pattern="[[:space:]]"fargs[i]","
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP,", $0)
+            pattern="[[:space:]]"fargs[i]"\\."
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP.", $0)
+            pattern="-"fargs[i]"-"
+            n=gsub(pattern, "-\\fI"fargs[i]"\\fP-", $0)
+            pattern="\\("fargs[i]"\\)"
+            n=gsub(pattern, "(\\fI"fargs[i]"\\fP)", $0)
+        }
+        if(match($0, /^[[:space:]]*$/)>0){
+            print ".PP"
+            next
+        }
+        if(match($0, /[^ ]  +/)>0){
+            tag = substr($0, 1, RSTART)
+            desc = substr($0, RSTART+1)
+            sub(/^[\-\*o]/,"", tag)
+            sub(/^ +/,"", tag)
+            sub(/^ +/,"", desc)
+            print ".TP"
+            print ".B "tag
+            print desc
+            next
+        }
+        if(match($0, /^[[:space:]]*[\-\*o][[:space:]].+/)>0){
+            sub(/^[\-\*o]/,"", $0)
+            sub(/^ +/,"", $0)
+            print ".IP \\(bu 5"
+            print $0
+            next
+        }
+        print $0
+        next
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+            exit
+        }
+        next
+    }
+    ' $fp
+}
+
+function get_args_desc (){
+    fp=$1
+    funcname=$2
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
+    }
+    { 
+        gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
+        gsub(/[[:space:]]+$/,"", $0)        # remove trailing spaces
+    }
+    $0 ~ regex{
+       in_func=1 
+       print ".PP"
+       print "Arguments:"
+       print ".RS"
+       next
+    }
+    in_func && /.*::.*!!.*/{
+        split($0, m, "!!")
+        split(m[1], args, "::")
+        printf "%s\n", ".TP 15"
+        gsub(/[[:space:]]*$/, "", args[2])
+        printf "%s %s\n", ".I", args[2]
+        gsub(/[[:space:]]*$/, "", m[2])
+        gsub(/^[[:space:]]*/, "", m[2])
+        printf "%s\n", m[2]
+        next
+    }
+    in_func && /^[[:space:]]+!!.*/{
+        split($0, m, "!!")
+        gsub(/[[:space:]]*$/, "", m[2])
+        gsub(/^[[:space:]]*/, "", m[2])
+        printf "%s\n", m[2]
+        next
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+            print ".RE"
+            exit
+        }
+        next
+    }
+    ' $fp
+}
+
+function main (){
+    fp=$1
+
+    BASE=$(basename $fp)
+    PREFIX="${BASE%%.*}_"
+
+    func=$(get_functions $fp $REGEX_PROC)
+    sec="3"
+    for f in $func; do 
+        fname="./man/${PREFIX}$f.$sec.man"
+        echo ".TH ${PREFIX}$f \"$sec\" \"@DATE@\" \"@VERSION@\"" > $fname
+        
+        echo "" >> $fname
+        echo ".SH NAME" >> $fname
+        echo "$f \- $(get_summary $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH SYNOPSIS" >> $fname
+        echo "$(get_synopsis $fp $f)" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH DESCRIPTION" >> $fname
+        echo "$(get_desc $fp $f "$(get_args $fp $f)")" >> $fname
+        echo "$(get_args_desc $fp $f)" >> $fname
+
+    done
+}
+
+for arg in "$@"; do
+    main $arg
+done

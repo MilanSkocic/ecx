@@ -1,0 +1,63 @@
+ecx_sbv(3)              Library Functions Manual             ecx_sbv(3)
+
+NAME
+     sbv - compute butler volmer equation without mass transport
+
+SYNOPSIS
+     pure elemental function sbv(U, OCV, j0, aa, ac, za, zc, A, T)
+
+               real(dp), intent(in)  :: OCV
+
+               real(dp), intent(in)  :: U
+
+               real(dp), intent(in)  :: j0
+
+               real(dp), intent(in)  :: aa
+
+               real(dp), intent(in)  :: ac
+
+               real(dp), intent(in)  :: za
+
+               real(dp), intent(in)  :: zc
+
+               real(dp), intent(in)  :: A
+
+               real(dp), intent(in)  :: T
+
+               real(dp)  :: I
+
+DESCRIPTION
+     Compute Butler Volmer equation without mass transport.
+
+     Arguments:
+
+            OCV            Open Circuit Voltage in V.
+
+            U              Electrochemical potential in V.
+
+            j0             Exchange current density in A.cm-2.
+
+            aa             Anodic transfer coefficient.
+
+            ac             Cathodic transfer coefficient.
+
+            za             Number  of exchnaged electrons in the anodic
+                           branch.
+
+            zc             Number of exchnaged  electrons  in  the  ca‐
+                           thodic branch.
+
+            A              Area in cm2.
+
+            T              Temperature in °C.
+
+            I              Current in A.
+
+SEE ALSO
+     ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
+     ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)
+     ecx_q2c(3)  ecx_q2c_capi(3)  ecx_sbv(3)  ecx_sbv_capi(3)  ecx_ver‐
+     sion(3) ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3)  pyecx_q2c(3)
+     pyecx_z(3)
+
+0.1.0                       20 December 2026                 ecx_sbv(3)

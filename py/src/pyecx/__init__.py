@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: MIT
-
 """Python wrapper of the (Modern Fortran) ecx library."""
 import platform
 import subprocess
@@ -35,7 +34,6 @@ def _cast_ndarray(X):
     X_: 1d-array
         Numpy ndarray of rank 1.
     """
-    #{{{
     scalar = False
     if isinstance(X, (int, float)):
         X_ = np.asarray((X,), dtype="f8")
@@ -55,11 +53,10 @@ def _cast_ndarray(X):
         raise TypeError("X must be a 1d-array of floats.")
 
     return X_, scalar
-    #}}}
 
 
 
-def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array])->np.ndarray:
+def z(e, w, p):
     """
     Compute the complex impedance of the element e.
 
@@ -77,7 +74,6 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
     z: complex
         Complex impedance in Ohm.
     """
-    #{{{
     _e = str(e)
     _w, w_scalar = _cast_ndarray(w)
     _p, p_scalar = _cast_ndarray(p)
@@ -91,14 +87,22 @@ def z(e:str, w:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array
         return float(res[0])
     else:
         return res
-    #}}}
 
-def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.array,int,float], p:Union[np.ndarray,array.array,int,float]):
+def q2c(Q, a, p):
     """
-    Compute the effective capacitance:
-     - Surface Time-Constant Distribution   [BRUG]
-     - Normal Time-Constant Distribution    [HSU-MANSFELD]
-     - Peak angular frequency               [HSU-MANSFELD]
+    Compute the effective capacitance C from the CPE parameters Q and a.
+    The adequate formula is chosen according to the values passed in
+    the argument p. Three methods are commonly used in electrochemistry
+    for determining the effective capacitance depending on the phenomenon 
+    responsible for the CPE-like behavior:
+      o Surface Time-Constant Distribution: stcd
+      o Normal Time-Constant Disribution: ntcd
+      o Minimal value of ImZ: angular frequence
+    !!
+    The adequate method is applied according to the values of p.  
+     - STCD      p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
+     - NSTD      p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+     - PEAK      p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
 
     Parameters
     ----------
@@ -114,7 +118,6 @@ def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.arra
     C: int, float or 1d-array
         Effective capacitance in F.
     """
-    #{{{
     _Q, _Qs = _cast_ndarray(Q)
     _a, _as = _cast_ndarray(a)
     _p, _ps = _cast_ndarray(p)
@@ -128,10 +131,9 @@ def Q2C(Q:Union[np.ndarray,array.array,int,float], a:Union[np.ndarray,array.arra
     if _Q.size != _a.size:
         raise TypeError("Q and a must have the same size.")
     
-    res = np.asarray(_ecx.Q2C(_Q, _a, _p))
+    res = np.asarray(_ecx.q2c(_Q, _a, _p))
 
     if _Qs and _as:
         return float(res[0])
     else:
         return res
-    #}}}

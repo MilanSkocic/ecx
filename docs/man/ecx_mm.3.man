@@ -1,0 +1,37 @@
+.TH ecx_mm "3" "@DATE@" "@VERSION@"
+
+.SH NAME
+mm \- compute the measurement model
+
+.SH SYNOPSIS
+.BI "subroutine mm(" "p, w, zout, n" )
+.RS
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " p(:) 
+.IP "" 3
+.BI "real(dp), intent(in), contiguous  :: " w(:) 
+.IP "" 3
+.BI "complex(dp), intent(out), contiguous  :: " zout(:) 
+.IP "" 3
+.BI "integer(int32), intent(in)  :: " n 
+.RE
+
+.SH DESCRIPTION
+.PP
+Compute the measurement model.
+.PP
+Arguments:
+.RS
+.TP 15
+.I  p(:)
+Parameters.
+.TP 15
+.I  w(:)
+Angular frequencies in rad.s-1
+.TP 15
+.I  zout(:)
+Complex impedance in Ohms.
+.TP 15
+.I  n
+Number of voigt elements.
+.RE

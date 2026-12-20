@@ -1,41 +1,25 @@
-ecx_version(3)               Library calls               ecx_version(3)
+ecx_version(3)          Library Functions Manual         ecx_version(3)
 
 NAME
-     version - get the library version
-
-LIBRARY
-     ecx library (libecx, -lecx)
+     version - get the version
 
 SYNOPSIS
-     Fortran   function version()result(fptr)
+     function version()
 
-                  character(len=:), pointer :: fptr
-
-     C         char* ecx_version()
-
-     Python    str:ecx.__version__
+               character(len=:), pointer  :: fptr
 
 DESCRIPTION
-     Get the library version.
+     Get the version.
 
-RETURN VALUE
-     pointer   Pointer to the version string.
+     Arguments:
 
-EXAMPLE
-     Fortran:
-         use ecx
-         print *, "version = ", version()
-
-     C:
-         include <stdio.h>
-         include "ecx.h"
-         printf("version = %s\n", ecx_version());
-
-     Python:
-         import pyecx
-         print(f"version = {pyecx.__version__}")
+            fptr           Pointer to a string (=>version).
 
 SEE ALSO
-     ecx(1) ecx_lib(3)
+     ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
+     ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)
+     ecx_q2c(3)  ecx_q2c_capi(3)  ecx_sbv(3)  ecx_sbv_capi(3)  ecx_ver‐
+     sion(3) ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3)  pyecx_q2c(3)
+     pyecx_z(3)
 
-0.1.0                       09 December 2026             ecx_version(3)
+0.1.0                       20 December 2026             ecx_version(3)

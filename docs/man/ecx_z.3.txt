@@ -1,110 +1,49 @@
-ecx_z(3)                     Library calls                     ecx_z(3)
+ecx_z(3)                Library Functions Manual               ecx_z(3)
 
 NAME
      z - compute the complex impedance
 
-LIBRARY
-     ecx library (libecx, -lecx)
-
 SYNOPSIS
-     Fortran   subroutine z(e, w, p, ze, ierr, errmsg)
+     subroutine z(e, w, p, ze, ierr, errmsg)
 
-                  real(dp), intent(in), contiguous  :: p(:)
+               character(len=1), intent(in)  :: e
 
-                  real(dp), intent(in), contiguous  :: w(:)
+               real(dp), intent(in), contiguous  :: w(:)
 
-                  character(len=1), intent(in)  :: e
+               real(dp), intent(in), contiguous  :: p(:)
 
-                  complex(dp), intent(out), contiguous  :: ze(:)
+               complex(dp), intent(out), contiguous  :: ze(:)
 
-                  integer(int32), intent(out)  :: ierr
+               integer(int32), intent(out)  :: ierr
 
-                  character(len=*), intent(out)  :: errmsg
-
-     C         void   ecx_z(double   *p,double  *w,ecx_cdouble  *z,char
-               e,size_t k,size_t n,int *errstat,char *errmsg,size_t er‐
-               rmsg_size)
-
-     Python    z(e:str,w:Union[np.ndarray,array.ar‐
-               ray,int,float],p:Union[np.ndarray,array.ar‐
-               ray])->np.ndarray:
+               character(len=*), intent(out)  :: errmsg
 
 DESCRIPTION
-     Compute the complex impedance Z(w).
+     Compute the complex impedance.
+
+     The  electrochemical  elements  that are supported are R, C, L, Q,
+     O,T.
 
      Arguments:
 
             e              Electrochemical element: R, C, L, Q,  O,  T,
                            G.
 
-            w              Angular  frequencies  in rad.s-1. Rank-1 ar‐
-                           ray.
+            w(:)           Angular frequencies in rad.s-1
 
-            p(3)           Parameters of the element e. Rank-1 array of
-                           size 3.
+            p(:)           Parameters defining the element e
 
-            ze             Complex impedance in Ohm.  Rank-1  array  of
-                           the same size as w.
+            ze(:)          Complex impedance in Ohms.
 
-            ierr           Error code.
+            ierr           Error status
 
-            errmsg         Error message.
-
-RETURN VALUE
-     ze             is  filled  with  NaN  if the element is not recog‐
-                    nized.
-
-     ierr           > 0 if an error occurred
-
-     errmsg         is set with the corresponding error message.
-
-EXAMPLE
-     Fortran:
-         use ecx
-         implicit none
-
-         real(real64) :: w(3) = [1.0d0, 1.0d0, 100.0d0]
-         real(real64) :: r = 100.0d0
-         real(real64) :: p(3) = 0.0d0
-         character(len=1) :: e
-         integer :: errstat
-         complex(real64) :: zout(3)
-         character(len=256) :: errmsg
-
-         p(1) = r
-         e = "R"
-         call z(e, w, p, zout, errstat, errmsg)
-         print *, zout
-         print *, errstat, trim(errmsg)
-
-     C:
-         #include <stdio.h>
-         #include <stdlib.h>
-         #include "ecx.h"
-
-         int main(void){
-
-             int errstat, i;
-             double w[3] = {1.0, 1.0, 1.0};
-             double p[3] = {100.00, 0.0, 0.0};
-             ecx_cdouble z[3] = {ecx_cbuild(0.0,0.0),
-                                 ecx_cbuild(0.0, 0.0),
-                                 ecx_cbuild(0.0, 0.0)};
-             char errmsg[256]="";
-
-             ecx_z(p, w, z, 'R', 3, 3, &errstat, errmsg, sizeof(errmsg));
-
-             for(i=0; i<3;i++){
-                 printf("%f %f 0, creal(z[i]), cimag(z[i]));
-             }
-             printf("%d %s0, errstat, errmsg);
-             return EXIT_SUCCESS;
-         }
-
-     Python:
-         import pyecx
+            errmsg         Error message
 
 SEE ALSO
-     ecx(1) ecx_lib(3)
+     ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
+     ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)
+     ecx_q2c(3)  ecx_q2c_capi(3)  ecx_sbv(3)  ecx_sbv_capi(3)  ecx_ver‐
+     sion(3) ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3)  pyecx_q2c(3)
+     pyecx_z(3)
 
-0.1.0                       09 December 2026                   ecx_z(3)
+0.1.0                       20 December 2026                   ecx_z(3)

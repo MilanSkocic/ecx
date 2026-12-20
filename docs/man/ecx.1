@@ -1,14 +1,15 @@
-.TH ecx 1 "09 December 2026" "0.1.0" "Library calls"
+.TH ecx 1 "20 December 2026" "0.1.0" "Library calls"
+
 
 .SH NAME
 ecx \- command line for ecx
+
 
 .SH SYNOPSIS
 .B ecx
 \fISUBCOMMAND\fP [\fIOPTION\fP]\.\.\.
 
 .SH DESCRIPTION
-\"{{{
 . B ecx 
 is command line interface for computing electro-chemical properties:
 .IP EIS 10
@@ -17,11 +18,77 @@ Electrochemical Impedance Z=f(w)
 j=f(U)
 .IP PEC 10
 Iph=f(hv, U)
-\"}}}
+
+
+.SH SUBCOMMANDS
+Valid subcommands are:
+.RS
+.TP
+.B
++ kte
+compute the thermal voltage kT/e or RT/F in mV.
+.TP
+.B
++ q2c
+compute the effective capacitance in F from CPE parameters Q and a.
+.RE
+
 
 .SH OPTION
 \"{{{
-all:
+\fB+ kte\fP:
+.RS
+.TP
+.B
+\-m, \-\-mV               
+kT/e in mV (default).
+.TP
+.B
+\-V, \-\-Volt              
+kT/e in V.
+.TP
+.B
+\-H, \-\-no\-headers       
+Do not show headers.
+.TP
+.B
+\-u, \-\-usage           
+Show usage text and exit.
+.TP
+.B
+\-v, \-\-version         
+Show version information and exit.
+.TP
+.B
+\-h, \-\-help           
+Show help text and exit.
+.RE
+
+\fB+ q2c\fP:
+.RS
+.TP
+.B
+\-m, \-\-micro          
+Scale Q and C by 10^6.
+.TP
+.B
+\-H, \-\-no\-headers     
+Do not show headers.
+.TP
+.B
+\-u, \-\-usage        
+Show usage text and exit.
+.TP
+.B
+\-v, \-\-version      
+Show version information and exit.
+.TP
+.B
+\-h, \-\-help      
+Show help text and exit.
+.RE
+
+\fBall\fP:
 .RS
 .TP
 .B
@@ -31,10 +98,6 @@ Show usage text and exit.
 .B
 \-h, \-\-help
 Show help text and exit.
-.TP
-.B
-\-V, \-\-verbose
-Display additional information when availabl
 .TP
 .B
 \-v, \-\-version
@@ -48,11 +111,25 @@ Show version information and exit.
 Minimal example
 .nf
 .ft CR
-    ecx COMMAND [OPTION]...
+    ecx kte 25 50 100 150 250 300
+    ecx q2c 1e-6 0.95 100 100 0
 .ft R
 \"}}}
 .SH SEE ALSO
-\"{{{
 .BR ecx (1)
-.BR ecx_lib (3)
-\"}}}
+.BR ecx_bv (3)
+.BR ecx_bv_capi (3)
+.BR ecx_kTe (3)
+.BR ecx_kTe_capi (3)
+.BR ecx_mm (3)
+.BR ecx_nernst (3)
+.BR ecx_nernst_capi (3)
+.BR ecx_nm2eV_capi (3)
+.BR ecx_q2c (3)
+.BR ecx_q2c_capi (3)
+.BR ecx_sbv (3)
+.BR ecx_sbv_capi (3)
+.BR ecx_version (3)
+.BR ecx_version_capi (3)
+.BR ecx_z (3)
+.BR ecx_z_capi (3)

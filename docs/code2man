@@ -1,0 +1,364 @@
+#!/usr/bin/env bash
+
+fpcode=$1
+ext="${fpcode##*.}"
+
+PREFIX="ecx"
+
+REGEX_FPROC=".*(function|subroutine).*\\\(.*\\\)"
+REGEX_CPROC="^extern[[:space:]]+.*;[[:space:]]*$"
+REGEX_PYPROC="^[[:space:]]*def.*:"
+
+function list_f_functions (){
+    gawk -v regex="$REGEX_FPROC" '
+    BEGIN{}
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+        if(match($0, /capi_/)<=0){
+            n1 = split($0, tk1, "(")
+            n2 = split(tk1[1], tk2, " ")
+            printf "%s\n", tk2[n2]
+        }
+        next
+    }
+    ' $fpcode
+}
+function list_c_functions() {
+    gawk -v regex="$REGEX_CPROC" '
+    BEGIN{}
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+        sub(/;/, "", $0)
+        sub(/extern /, "", $0)
+        sub(/ADD_IMPORT /, "", $0)
+
+        n1 = split($0, tk1, "(")
+        n2 = split(tk1[1], tk2, " ")
+        printf "%s\n", tk2[n2]
+    }
+    ' $fpcode
+}
+function list_py_functions (){
+    gawk -v regex="$REGEX_PYPROC" '
+    BEGIN{}
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+        sub(/def /,"", $0)
+
+        n1 = split($0, tk11, "(")
+        printf "%s\n", tk11[1]
+
+    }
+    ' $fpcode
+}
+
+function get_f_summary (){
+    funcname=$1
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        i=0
+    }
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+       in_func=1 
+       next
+    }
+    in_func && /^!! /{
+        if(i==0){
+            sub(/!! /,"", $0)
+            gsub(/\.$/, "", $0)
+            print tolower($0)
+            i++
+        }
+        next
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+        }
+        next
+    }
+    ' $fpcode
+}
+
+function get_f_synopsis (){
+    funcname=$1
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        in_func=0
+    }
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+        in_func=1
+        printf "%s \"", ".BI"
+        n1 = split($0, tk11, "(")
+        printf "%s", tk11[1]
+        printf "%s", "(\" "
+        
+        split(tk11[2], tk12, ")")
+        printf "\"%s\"", tk12[1]
+        printf "%s\n", " )"
+        print ".RS"
+        next
+    }
+    in_func && /.*::.*!!.*/{
+        split($0, m, "!!")
+        print ".IP \"\" 3"
+        split(m[1], args, "::")
+        printf "%s%s%s%s\n", ".BI \"", args[1], " :: \"", args[2]
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+            print ".RE"
+        }
+        next
+    }
+    ' $fpcode
+}
+
+function get_f_desc (){
+    funcname=$1
+    args="$2"
+    gawk -v funcname="$funcname" -v args="$args" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+        split(args, fargs," ")
+        for(i in fargs){
+            gsub(/^[[:space:]]*/,"",fargs[i])
+            gsub(/[[:space:]]*$/,"",fargs[i])
+        }
+    }
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+       in_func=1 
+       print ".PP"
+       next
+    }
+    in_func && /^!!/{
+        sub(/!!/,"", $0)
+        gsub(/^[[:space:]]+/, "", $0)
+        gsub(/[[:space:]]+$/, "", $0)
+        for(i in fargs){
+            pattern="[[:space:]]"fargs[i]"[[:space:]]"
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP ", $0)
+            pattern="[[:space:]]"fargs[i]","
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP,", $0)
+            pattern="[[:space:]]"fargs[i]"\\."
+            n=gsub(pattern, " \\fI"fargs[i]"\\fP.", $0)
+            pattern="-"fargs[i]"-"
+            n=gsub(pattern, "-\\fI"fargs[i]"\\fP-", $0)
+            pattern="\\("fargs[i]"\\)"
+            n=gsub(pattern, "(\\fI"fargs[i]"\\fP)", $0)
+        }
+        if(match($0, /^[[:space:]]*$/)>0){
+            print ".PP"
+            next
+        }
+        if(match($0, /[^ ]  +/)>0){
+            tag = substr($0, 1, RSTART)
+            desc = substr($0, RSTART+1)
+            sub(/^[\-\*o]/,"", tag)
+            sub(/^ +/,"", tag)
+            sub(/^ +/,"", desc)
+            print ".TP"
+            print ".B "tag
+            print desc
+            next
+        }
+        if(match($0, /^[[:space:]]*[\-\*o][[:space:]].+/)>0){
+            sub(/^[\-\*o]/,"", $0)
+            sub(/^ +/,"", $0)
+            print ".IP \\(bu 5"
+            print $0
+            next
+        }
+        print $0
+        next
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+        }
+        next
+    }
+    ' $fpcode
+}
+
+function get_f_args (){
+    funcname=$1
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+    }
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+        n1 = split($0, tk1, "(")
+        n2 = split(tk1[2], tk2, ")")
+        gsub(",", "", tk2[1])
+        print tk2[1]
+    }
+    ' $fpcode
+}
+
+function get_f_args_desc (){
+    funcname=$1
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex=".*(function|subroutine) " funcname ".*\\(.*\\)"
+    }
+    { gsub(/^ +/,"", $0) }# Remove leading spaces 
+    $0 ~ regex{
+       in_func=1 
+       print ".PP"
+       print "Arguments:"
+       print ".RS"
+       next
+    }
+    in_func && /.*::.*!!.*/{
+        split($0, m, "!!")
+        split(m[1], args, "::")
+        printf "%s\n", ".TP 15"
+        gsub(/[[:space:]]*$/, "", args[2])
+        printf "%s %s\n", ".I", args[2]
+        gsub(/[[:space:]]*$/, "", m[2])
+        gsub(/^[[:space:]]*/, "", m[2])
+        printf "%s\n", m[2]
+        next
+    }
+    in_func && /[[:space:]]+!!.*/{
+        split($0, m, "!!")
+        gsub(/[[:space:]]*$/, "", m[2])
+        gsub(/^[[:space:]]*/, "", m[2])
+        printf "%s\n", m[2]
+        next
+    }
+    /^end[[:space:]](function|subroutine).*/{
+        if (in_func == 1){
+            in_func=0
+            print ".RE"
+        }
+        next
+    }
+    ' $fpcode
+}
+
+
+function process_fortran (){
+    func=$(list_f_functions)
+    sec=3
+    for f in $func; do 
+        fname="./man/${PREFIX}_$f.$sec.man"
+        echo ".TH ${PREFIX}_$f 3 \"@DATE@\" \"@VERSION@\" \"Library calls\"" > $fname; 
+
+        args=$(get_f_args $f)
+        summary=$(get_f_summary $f)
+        synopsis=$(get_f_synopsis $f)
+        description=$(get_f_desc "$f" "$args")
+        args_description=$(get_f_args_desc $f)
+
+        echo "" >> $fname
+        echo ".SH NAME" >> $fname
+        echo "$f \- $summary" >> $fname
+        
+        echo "" >> $fname
+        echo ".SH SYNOPSIS" >> $fname
+        echo "$synopsis" >> $fname
+##        
+        echo "" >> $fname
+        echo ".SH DESCRIPTION" >> $fname
+        echo "$description" >> $fname
+        echo "$args_description" >> $fname
+    done;
+}
+function process_c (){
+    sed -e '/^extern / { :a; /);/! { N; ba; }; s/\n[[:space:]]*/ /g; }' $1 | 
+    gawk '
+    BEGIN{    printf "%s\n\n", "C API:"}
+    { sub(/^ +/,"", $0) }# Remove leading spaces }
+    /^ADD_IMPORT/{
+        sub(/;/, "")
+        sub(/extern /,"")
+        sub(/ADD_IMPORT /, "")
+        printf "%s \"", ".BI"
+        n = split($0, tokens, " ")
+        for(i=1;i<n;i++){
+            printf "%s ", tokens[i]
+        }
+        printf "\"%s\n\n", tokens[i]
+        next
+    }
+    /^extern[[:space:]]+.*;[[:space:]]*$/{
+        sub(/;/, "")
+        sub(/extern /,"")
+        sub(/ADD_IMPORT /, "")
+        printf "%s \"", ".BI"
+
+        # void funname(double *a, int b, char *c);
+        # Get the signature: |void funname|double *a, int b, char *c);
+        n1 = split($0, tk11, "(")
+        printf "%s", tk11[1]
+        printf "%s", "("
+        
+        # Get the list of args: |double *a, int b, char *c|);
+        split(tk11[2], tk12, ")")
+        # Get the args: |double *a|int b|char *c|
+        n2 = split(tk12[1], tk2, ",")
+        for(i=1;i<=n2;i++){ 
+            # loop over args types and name: [double|*a,int|b,char|*c|]
+            n3 = split(tk2[i], tk3, " ")
+            if(i>1){ printf "%s", "\""  }    # Put an " before the type for the types when not the first
+            for(j=1;j<n3;j++){
+                printf "%s ", tk3[j] 
+            }
+            printf "%s", "\" "               # Add the closing " for the type
+            if(i==n2){
+                printf "\"%s \" ", tk3[n3]   # add the closing " for the arg name
+            }else{
+                printf "\"%s, \" ", tk3[n3]  # add the coma only when not last arg
+            }
+        }
+        printf " %s\n\n", ")"
+        next
+    }
+    '
+}
+function process_py (){
+    gawk '
+    BEGIN{print "Python API:\n"}
+    /^[[:space:]]*def[[:space:]]_.*/{next}
+    /^[[:space:]]*def[[:space:]]main.*/{next}
+    /^[[:space:]]*def.*/{
+        sub(/^ +/,"", $0) # Remove leading spaces
+        sub(/def /,"")
+        printf "%s \"", ".BI"
+        n1 = split($0, tk11, "(")
+        printf "%s", tk11[1]
+        printf "%s", "(\" "
+        
+        split(tk11[2], tk12, ")")
+        printf "\"%s\"", tk12[1]
+        printf "%s\n\n", " )"
+    }
+    ' $1
+}
+
+
+
+case "$ext" in
+    "py")
+        process_py 
+        ;;
+    "c"|"h")
+        process_c 
+        ;;
+    "f"|"f90"|"f03"|"f08"|"f18")
+        process_fortran 
+        ;;
+    "*")
+        echo "WARNING: Files with extension $ext are not handled."
+        ;;
+esac
+

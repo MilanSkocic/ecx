@@ -1,4 +1,4 @@
-.TH pyecx_q2c "3" "20 December 2026" "0.1.0"
+.TH pyecx_q2c "3" "21 December 2026" "0.1.0"
 
 .SH NAME
 q2c \- compute the effective capacitance c from the cpe parameters q and a
@@ -30,6 +30,20 @@ p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
 .B PEAK
 p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
 .PP
+.PP
+Parameters
+.RS
+Q: int, float or 1d-array
+CPE parameter in S.s^a or Ohm.s^a.
+a: int, float or 1d-array
+CPE exponent.
+p: array, shape=(3,)
+p = [R, Re, wmax]
+.PP
+Returns
+.RS
+C: int, float or 1d-array
+Effective capacitance in F.
 .SH SEE ALSO
 .BR ecx (1)
 .BR ecx_bv (3)

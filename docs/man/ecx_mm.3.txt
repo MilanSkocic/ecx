@@ -34,4 +34,4 @@ SEE ALSO
      sion(3) ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3)  pyecx_q2c(3)
      pyecx_z(3)
 
-0.1.0                       20 December 2026                  ecx_mm(3)
+0.1.0                       21 December 2026                  ecx_mm(3)

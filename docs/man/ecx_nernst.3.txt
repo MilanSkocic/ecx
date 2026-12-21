@@ -25,23 +25,26 @@ SYNOPSIS
 DESCRIPTION
      Compute the Nernst electrochemical potential in V.
 
-     Arguments:
+   Parameters
+     E0     Standard electrochemical potential in V.
 
-            E0             Standard electrochemical potential in V.
+     z      Number of exchanged electrons.
 
-            z              Number of exchanged electrons.
+     aox(:)
+            Activities of the oxidants.
 
-            aox(:)         Activities of the oxidants.
+     vox(:)
+            Coefficients for the oxidants.
 
-            vox(:)         Coefficients for the oxidants.
+     ared(:)
+            Activities of the reductants
 
-            ared(:)        Activities of the reductants
+     vred(:)
+            Coefficients for the reductants.
 
-            vred(:)        Coefficients for the reductants.
+     T      Temperature in °C.
 
-            T              Temperature in °C.
-
-            E              Nernst potential in V.
+     E      Nernst potential in V.
 
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)

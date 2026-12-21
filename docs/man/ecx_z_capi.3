@@ -11,6 +11,35 @@ ecx_z \- compute the complex impedance
 Compute the complex impedance.
 .PP
 The electrochemical elements that are supported are R, C, L, Q, O,T.
+.PP
+Parameters
+.TP
+e
+Electrochemical element: R, C, L, Q, O, T, G.
+.TP
+w
+Angular frequency in rad.s^-1.
+.TP
+p
+Parameters for the element \fIe\fP.
+.TP
+ze
+Complex impedance in Ohm.
+.TP
+nwz
+Size of \fIw\fP and \fIze\fP.
+.TP
+np
+Size of \fIp\fP (np>=3).
+.TP
+ierr
+Error code.
+.TP
+errmsg
+Error message.
+.TP
+errmsg_size
+Size of \fIerrmsg\fP.
 
 .SH SEE ALSO
 .BR ecx (1)

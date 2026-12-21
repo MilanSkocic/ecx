@@ -29,29 +29,26 @@ SYNOPSIS
 DESCRIPTION
      Compute Butler Volmer equation without mass transport.
 
-     Arguments:
+   Parameters
+     OCV    Open Circuit Voltage in V.
 
-            OCV            Open Circuit Voltage in V.
+     U      Electrochemical potential in V.
 
-            U              Electrochemical potential in V.
+     j0     Exchange current density in A.cm-2.
 
-            j0             Exchange current density in A.cm-2.
+     aa     Anodic transfer coefficient.
 
-            aa             Anodic transfer coefficient.
+     ac     Cathodic transfer coefficient.
 
-            ac             Cathodic transfer coefficient.
+     za     Number of exchnaged electrons in the anodic branch.
 
-            za             Number  of exchnaged electrons in the anodic
-                           branch.
+     zc     Number of exchnaged electrons in the cathodic branch.
 
-            zc             Number of exchnaged  electrons  in  the  ca‐
-                           thodic branch.
+     A      Area in cm2.
 
-            A              Area in cm2.
+     T      Temperature in °C.
 
-            T              Temperature in °C.
-
-            I              Current in A.
+     I      Current in A.
 
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)

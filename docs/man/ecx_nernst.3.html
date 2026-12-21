@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Mon Dec 21 05:22:24 2026 -->
+<!-- CreationDate: Mon Dec 21 23:32:08 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -27,6 +27,7 @@
 <a href="#NAME">NAME</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#Parameters">Parameters</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
 
 <hr>
@@ -130,117 +131,89 @@ contiguous ::</b> <i>vred(:)</i></p></td>
 <p style="margin-left:6%; margin-top: 1em">Compute the
 Nernst electrochemical potential in V.</p>
 
-<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
+<h3>Parameters
+<a name="Parameters"></a>
+</h3>
+
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
+<td width="6%"></td>
+<td width="3%">
 
 
 <p style="margin-top: 1em"><i>E0</i></p></td>
-<td width="10%"></td>
+<td width="6%"></td>
 <td width="50%">
 
 
 <p style="margin-top: 1em">Standard electrochemical
 potential in V.</p></td>
-<td width="16%">
+<td width="35%">
 </td></tr>
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
+<td width="6%"></td>
+<td width="3%">
 
 
 <p style="margin-top: 1em"><i>z</i></p></td>
-<td width="10%"></td>
+<td width="6%"></td>
 <td width="50%">
 
 
 <p style="margin-top: 1em">Number of exchanged
 electrons.</p> </td>
-<td width="16%">
+<td width="35%">
+</td></tr>
+</table>
+
+<p style="margin-left:6%;"><i>aox(:)</i></p>
+
+<p style="margin-left:15%;">Activities of the oxidants.</p>
+
+<p style="margin-left:6%;"><i>vox(:)</i></p>
+
+<p style="margin-left:15%;">Coefficients for the
+oxidants.</p>
+
+<p style="margin-left:6%;"><i>ared(:)</i></p>
+
+<p style="margin-left:15%;">Activities of the
+reductants</p>
+
+<p style="margin-left:6%;"><i>vred(:)</i></p>
+
+<p style="margin-left:15%;">Coefficients for the
+reductants.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p><i>T</i></p></td>
+<td width="7%"></td>
+<td width="28%">
+
+
+<p>Temperature in &deg;C.</p></td>
+<td width="57%">
 </td></tr>
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em"><i>aox(:)</i></p></td>
-<td width="10%"></td>
-<td width="50%">
-
-
-<p style="margin-top: 1em">Activities of the oxidants.</p></td>
-<td width="16%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em"><i>vox(:)</i></p></td>
-<td width="10%"></td>
-<td width="50%">
-
-
-<p style="margin-top: 1em">Coefficients for the
-oxidants.</p> </td>
-<td width="16%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em"><i>ared(:)</i></p></td>
-<td width="10%"></td>
-<td width="50%">
-
-
-<p style="margin-top: 1em">Activities of the reductants</p></td>
-<td width="16%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em"><i>vred(:)</i></p></td>
-<td width="10%"></td>
-<td width="50%">
-
-
-<p style="margin-top: 1em">Coefficients for the
-reductants.</p> </td>
-<td width="16%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em"><i>T</i></p></td>
-<td width="10%"></td>
-<td width="50%">
-
-
-<p style="margin-top: 1em">Temperature in &deg;C.</p></td>
-<td width="16%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="9%">
+<td width="6%"></td>
+<td width="2%">
 
 
 <p style="margin-top: 1em"><i>E</i></p></td>
-<td width="10%"></td>
-<td width="50%">
+<td width="7%"></td>
+<td width="28%">
 
 
 <p style="margin-top: 1em">Nernst potential in V.</p></td>
-<td width="16%">
+<td width="57%">
 </td></tr>
 </table>
 

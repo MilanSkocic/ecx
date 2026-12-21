@@ -11,7 +11,7 @@ SYNOPSIS
 
                real(dp), contiguous, intent(in)  :: a(:)
 
-               real(dp), intent(in)  :: p(3)
+               real(dp), intent(in), contiguous  :: p(:)
 
                real(dp), contiguous, intent(out)  :: C(:)
 
@@ -40,19 +40,19 @@ DESCRIPTION
 
      PEAK   p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
 
-     Arguments:
+   Parameters
+     Q(:)   CPE parameter in S.s^a or Ohm.s^a.
 
-            Q(:)           CPE parameter in S.s^a or Ohm.s^a.
+     a(:)   CPE exponent.
 
-            a(:)           CPE exponent.
+     p(:)   p=[R, Re, wmax]
 
-            p(3)           p=[R, Re, wmax]
+     C(:)   Effective capacitance in F.
 
-            C(:)           Effective capacitance in F.
+     ierr   Error code.
 
-            ierr           Error code.
-
-            errmsg         Error message
+     errmsg
+            Error message
 
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)

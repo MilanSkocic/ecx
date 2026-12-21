@@ -13,10 +13,8 @@ version \- get the version
 .SH DESCRIPTION
 .PP
 Get the version.
+.SS Parameters
 .PP
-Arguments:
-.RS
-.TP 15
+.TP
 .I  fptr
 Pointer to a string (=>version).
-.RE

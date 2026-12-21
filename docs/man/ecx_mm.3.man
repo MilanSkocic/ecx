@@ -19,19 +19,17 @@ mm \- compute the measurement model
 .SH DESCRIPTION
 .PP
 Compute the measurement model.
+.SS Parameters
 .PP
-Arguments:
-.RS
-.TP 15
+.TP
 .I  p(:)
 Parameters.
-.TP 15
+.TP
 .I  w(:)
 Angular frequencies in rad.s-1
-.TP 15
+.TP
 .I  zout(:)
 Complex impedance in Ohms.
-.TP 15
+.TP
 .I  n
 Number of voigt elements.
-.RE

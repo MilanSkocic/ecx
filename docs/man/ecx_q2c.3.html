@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Mon Dec 21 05:22:24 2026 -->
+<!-- CreationDate: Mon Dec 21 23:32:08 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -27,6 +27,7 @@
 <a href="#NAME">NAME</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#Parameters">Parameters</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
 
 <hr>
@@ -74,8 +75,8 @@ intent(in) ::</b> <i>a(:)</i></p></td>
 <td width="52%">
 
 
-<p style="margin-top: 1em"><b>real(dp), intent(in) ::</b>
-<i>p(3)</i></p> </td>
+<p style="margin-top: 1em"><b>real(dp), intent(in),
+contiguous ::</b> <i>p(:)</i></p></td>
 <td width="29%">
 </td></tr>
 <tr valign="top" align="left">
@@ -176,7 +177,7 @@ method is applied according to the values of <i>p</i>.</p>
 <td width="5%">
 
 
-<p style="margin-top: 1em"><b>STCD</b></p></td>
+<p style="margin-top: 1em">STCD</p></td>
 <td width="4%"></td>
 <td width="39%">
 
@@ -190,7 +191,7 @@ p(3)&lt;=0.0</p> </td>
 <td width="5%">
 
 
-<p style="margin-top: 1em"><b>NSTD</b></p></td>
+<p style="margin-top: 1em">NSTD</p></td>
 <td width="4%"></td>
 <td width="39%">
 
@@ -204,7 +205,7 @@ p(3)&lt;=0.0</p> </td>
 <td width="5%">
 
 
-<p style="margin-top: 1em"><b>PEAK</b></p></td>
+<p style="margin-top: 1em">PEAK</p></td>
 <td width="4%"></td>
 <td width="39%">
 
@@ -215,90 +216,84 @@ p(3)&gt; 0.0</p></td>
 </td></tr>
 </table>
 
-<p style="margin-left:6%; margin-top: 1em">Arguments:</p>
+<h3>Parameters
+<a name="Parameters"></a>
+</h3>
+
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
+<td width="6%"></td>
+<td width="5%">
 
 
 <p style="margin-top: 1em"><i>Q(:)</i></p></td>
-<td width="11%"></td>
-<td width="42%">
+<td width="4%"></td>
+<td width="43%">
 
 
 <p style="margin-top: 1em">CPE parameter in S.sˆa or
 Ohm.sˆa.</p> </td>
-<td width="24%">
+<td width="42%">
 </td></tr>
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
+<td width="6%"></td>
+<td width="5%">
 
 
 <p style="margin-top: 1em"><i>a(:)</i></p></td>
-<td width="11%"></td>
-<td width="42%">
+<td width="4%"></td>
+<td width="43%">
 
 
 <p style="margin-top: 1em">CPE exponent.</p></td>
-<td width="24%">
+<td width="42%">
 </td></tr>
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
+<td width="6%"></td>
+<td width="5%">
 
 
-<p style="margin-top: 1em"><i>p(3)</i></p></td>
-<td width="11%"></td>
-<td width="42%">
+<p style="margin-top: 1em"><i>p(:)</i></p></td>
+<td width="4%"></td>
+<td width="43%">
 
 
 <p style="margin-top: 1em">p=[R, Re, wmax]</p></td>
-<td width="24%">
+<td width="42%">
 </td></tr>
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
+<td width="6%"></td>
+<td width="5%">
 
 
 <p style="margin-top: 1em"><i>C(:)</i></p></td>
-<td width="11%"></td>
-<td width="42%">
+<td width="4%"></td>
+<td width="43%">
 
 
 <p style="margin-top: 1em">Effective capacitance in F.</p></td>
-<td width="24%">
+<td width="42%">
 </td></tr>
 <tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
+<td width="6%"></td>
+<td width="5%">
 
 
 <p style="margin-top: 1em"><i>ierr</i></p></td>
-<td width="11%"></td>
-<td width="42%">
+<td width="4%"></td>
+<td width="43%">
 
 
 <p style="margin-top: 1em">Error code.</p></td>
-<td width="24%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="15%"></td>
-<td width="8%">
-
-
-<p style="margin-top: 1em"><i>errmsg</i></p></td>
-<td width="11%"></td>
 <td width="42%">
-
-
-<p style="margin-top: 1em">Error message</p></td>
-<td width="24%">
 </td></tr>
 </table>
+
+<p style="margin-left:6%;"><i>errmsg</i></p>
+
+<p style="margin-left:15%;">Error message</p>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>

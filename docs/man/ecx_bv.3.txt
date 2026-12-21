@@ -34,41 +34,36 @@ SYNOPSIS
 DESCRIPTION
      Compute Butler Volmer equation with mass transport.
 
-     Arguments:
+   Parameters
+     OCV    Open Circuit Voltage in V.
 
-            OCV            Open Circuit Voltage in V.
+     U      Electrochemical potential in V.
 
-            U              Electrochemical potential in V.
+     j0     Exchange current density in A.cm-2.
 
-            j0             Exchange current density in A.cm-2.
+     jdla   Anodic diffusion limiting current density in A.cm-2.
 
-            jdla           Anodic diffusion limiting current density in
-                           A.cm-2.
+     jdlc   Cathodic diffusion limiting current density in A.cm-2.
 
-            jdlc           Cathodic diffusion limiting current  density
-                           in A.cm-2.
+     aa     Anodic transfer coefficient.
 
-            aa             Anodic transfer coefficient.
+     ac     Cathodic transfer coefficient.
 
-            ac             Cathodic transfer coefficient.
+     za     Number of exchnaged electrons in the anodic branch.
 
-            za             Number  of exchnaged electrons in the anodic
-                           branch.
+     zc     Number of exchnaged electrons in the cathodic branch.
 
-            zc             Number of exchnaged  electrons  in  the  ca‐
-                           thodic branch.
+     A      Area in cm2.
 
-            A              Area in cm2.
+     T      Temperature in °C.
 
-            T              Temperature in °C.
-
-            I              Current in A.
+     I      Current in A.
 
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
      ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)
      ecx_q2c(3)  ecx_q2c_capi(3)  ecx_sbv(3)  ecx_sbv_capi(3)  ecx_ver‐
-     sion(3) ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3)  pyecx_q2c(3)
+     sion(3)  ecx_version_capi(3)  ecx_z(3)  ecx_z_capi(3) pyecx_q2c(3)
      pyecx_z(3)
 
 0.1.0                       21 December 2026                  ecx_bv(3)

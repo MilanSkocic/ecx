@@ -11,9 +11,8 @@ SYNOPSIS
 DESCRIPTION
      Get the version.
 
-     Arguments:
-
-            fptr           Pointer to a string (=>version).
+   Parameters
+     fptr   Pointer to a string (=>version).
 
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)

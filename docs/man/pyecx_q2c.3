@@ -21,28 +21,34 @@ Minimal value of ImZ: angular frequence
 .PP
 The adequate method is applied according to the values of \fIp\fP.
 .TP
-.B STCD
-p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
+STCD
+p[1]> 0.0, p[2]> 0.0, p[3]<=0.0
 .TP
-.B NSTD
-p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
+NSTD
+p[1]> 0.0, p[2]<=0.0, p[3]<=0.0
 .TP
-.B PEAK
-p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
+PEAK
+p[1]<=0.0, p[2]<=0.0, p[3]> 0.0
 .PP
+.SS Parameters
 .PP
-Parameters
-.RS
-Q: int, float or 1d-array
+.TP
+.I Q
+int, float or 1d-array.
 CPE parameter in S.s^a or Ohm.s^a.
-a: int, float or 1d-array
+.TP
+.I a
+int, float or 1d-array.
 CPE exponent.
-p: array, shape=(3,)
-p = [R, Re, wmax]
+.TP
+.I p
+array, shape=(3,).
+p = [R, Re, wmax].
+.SS Returns
 .PP
-Returns
-.RS
-C: int, float or 1d-array
+.TP
+.I C
+int, float or 1d-array.
 Effective capacitance in F.
 .SH SEE ALSO
 .BR ecx (1)

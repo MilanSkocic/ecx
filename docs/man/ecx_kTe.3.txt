@@ -13,11 +13,10 @@ SYNOPSIS
 DESCRIPTION
      Compute the thermal voltage.
 
-     Arguments:
+   Parameters
+     T(:)   Temperature in °C.
 
-            T(:)           Temperature in °C.
-
-            k(:)           Thermal voltage in V.
+     k(:)   Thermal voltage in V.
 
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)

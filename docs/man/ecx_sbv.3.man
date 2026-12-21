@@ -31,37 +31,35 @@ sbv \- compute butler volmer equation without mass transport
 .SH DESCRIPTION
 .PP
 Compute Butler Volmer equation without mass transport.
+.SS Parameters
 .PP
-Arguments:
-.RS
-.TP 15
+.TP
 .I  OCV
 Open Circuit Voltage in V.
-.TP 15
+.TP
 .I  U
 Electrochemical potential in V.
-.TP 15
+.TP
 .I  j0
 Exchange current density in A.cm-2.
-.TP 15
+.TP
 .I  aa
 Anodic transfer coefficient.
-.TP 15
+.TP
 .I  ac
 Cathodic transfer coefficient.
-.TP 15
+.TP
 .I  za
 Number of exchnaged electrons in the anodic branch.
-.TP 15
+.TP
 .I  zc
 Number of exchnaged electrons in the cathodic branch.
-.TP 15
+.TP
 .I  A
 Area in cm2.
-.TP 15
+.TP
 .I  T
 Temperature in °C.
-.TP 15
+.TP
 .I  I
 Current in A.
-.RE

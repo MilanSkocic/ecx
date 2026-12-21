@@ -17,15 +17,15 @@ SYNOPSIS
 DESCRIPTION
      Compute the measurement model.
 
-     Arguments:
+   Parameters
+     p(:)   Parameters.
 
-            p(:)           Parameters.
+     w(:)   Angular frequencies in rad.s-1
 
-            w(:)           Angular frequencies in rad.s-1
+     zout(:)
+            Complex impedance in Ohms.
 
-            zout(:)        Complex impedance in Ohms.
-
-            n              Number of voigt elements.
+     n      Number of voigt elements.
 
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)

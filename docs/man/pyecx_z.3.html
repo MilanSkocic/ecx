@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.25.0 -->
-<!-- CreationDate: Mon Dec 21 05:22:25 2026 -->
+<!-- CreationDate: Mon Dec 21 23:32:09 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -27,6 +27,9 @@
 <a href="#NAME">NAME</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#Parameters">Parameters</a><br>
+<a href="#Parameters">Parameters</a><br>
+<a href="#Returns">Returns</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
 
 <hr>
@@ -56,17 +59,96 @@ z(</b><i>e, w, p</i><b>)</b></p>
 <p style="margin-left:6%; margin-top: 1em">Compute the
 complex impedance of the element <i>e</i>.</p>
 
-<p style="margin-left:6%; margin-top: 1em">Parameters</p>
+<h3>Parameters
+<a name="Parameters"></a>
+</h3>
 
-<p style="margin-left:15%;">e: str Electrochemical element:
-R, C, L, Q, O, T, G. w: int, float or 1d-array Angular
-frequencies in rad.s-1. p: 1d-array, shape=(3,) Parameters
-defining the element e.</p>
 
-<p style="margin-left:15%; margin-top: 1em">Returns</p>
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
 
-<p style="margin-left:24%;">z: complex Complex impedance in
-Ohm.</p>
+
+<p style="margin-top: 1em"><i>e</i></p></td>
+<td width="7%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em">str</p></td>
+<td width="17%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em"><i>E</i></p></td>
+<td width="7%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em">lectrochemical element R, C, L,
+Q, O, T, G.</p></td>
+<td width="17%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em"><i>w</i></p></td>
+<td width="7%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em">int, float or 1d-array Angular
+frequencies in rad.s-1.</p></td>
+<td width="17%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em"><i>p</i></p></td>
+<td width="7%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em">1d-array, shape=(3,)</p></td>
+<td width="17%">
+</td></tr>
+</table>
+
+<h3>Parameters
+<a name="Parameters"></a>
+</h3>
+
+
+<h3>Returns
+<a name="Returns"></a>
+</h3>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em"><i>z</i></p></td>
+<td width="7%"></td>
+<td width="41%">
+
+
+<p style="margin-top: 1em">complex Complex impedance in
+Ohm.</p> </td>
+<td width="44%">
+</td></tr>
+</table>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>

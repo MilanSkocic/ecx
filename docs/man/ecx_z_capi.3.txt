@@ -13,6 +13,28 @@ DESCRIPTION
      The electrochemical elements that are supported are R,  C,  L,  Q,
      O,T.
 
+     Parameters
+
+     e      Electrochemical element: R, C, L, Q, O, T, G.
+
+     w      Angular frequency in rad.s^-1.
+
+     p      Parameters for the element e.
+
+     ze     Complex impedance in Ohm.
+
+     nwz    Size of w and ze.
+
+     np     Size of p (np>=3).
+
+     ierr   Error code.
+
+     errmsg
+            Error message.
+
+     errmsg_size
+            Size of errmsg.
+
 SEE ALSO
      ecx(1)   ecx_bv(3)   ecx_bv_capi(3)   ecx_kTe(3)   ecx_kTe_capi(3)
      ecx_mm(3)   ecx_nernst(3)   ecx_nernst_capi(3)   ecx_nm2eV_capi(3)

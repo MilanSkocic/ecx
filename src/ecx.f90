@@ -117,7 +117,7 @@ subroutine z(e, w, p, ze, ierr, errmsg)
     errmsg = "No error."
 
     if(size(p)<3)then
-        errmsg = "The size of p must be 3."
+        errmsg = "The size of p must be at least 3."
         ierr = ERR_P_SIZE
         ze = cmplx(ieee_value(0.0_dp, ieee_quiet_nan), &
                 ieee_value(0.0_dp, ieee_quiet_nan), &
@@ -222,7 +222,7 @@ subroutine q2c(Q, a, p, C, ierr, errmsg)
     !!  - PEAK      p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
     real(dp), contiguous, intent(in) :: Q(:)   !! CPE parameter in S.s^a or Ohm.s^a.
     real(dp), contiguous, intent(in) :: a(:)   !! CPE exponent.
-    real(dp), intent(in) :: p(3)               !! p=[R, Re, wmax]
+    real(dp), intent(in), contiguous :: p(:)               !! p=[R, Re, wmax]
     real(dp), contiguous, intent(out) :: C(:)  !! Effective capacitance in F.
     integer(int32), intent(out) :: ierr        !! Error code. 
     character(len=*), intent(out) :: errmsg    !! Error message

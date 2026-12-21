@@ -34,6 +34,17 @@ extern void ecx_bv(double *U, double OCV, double j0, double jdla, double jdlc, d
 /// Compute the complex impedance.
 /// 
 /// The electrochemical elements that are supported are R, C, L, Q, O,T.
+/// 
+/// Parameters
+/// e             Electrochemical element: R, C, L, Q, O, T, G.
+/// w             Angular frequency in rad.s^-1.
+/// p             Parameters for the element e.
+/// ze            Complex impedance in Ohm.
+/// nwz           Size of w and ze.
+/// np            Size of p (np>=3).
+/// ierr          Error code.     
+/// errmsg        Error message.
+/// errmsg_size   Size of errmsg.
 extern void ecx_z(char e, double *w, double *p, ecx_cdouble *ze, size_t nwz, size_t np, int *errstat, char *errmsg, size_t errmsg_size); 
 
 /// Compute the effective capacitance C from the CPE parameters Q and a.
@@ -46,22 +57,20 @@ extern void ecx_z(char e, double *w, double *p, ecx_cdouble *ze, size_t nwz, siz
 ///   o Minimal value of ImZ: angular frequence
 ///
 /// The adequate method is applied according to the values of p.  
-///  - STCD      p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
-///  - NSTD      p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
-///  - PEAK      p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
+///  - STCD      p[1]> 0.0, p[2]> 0.0, p[3]<=0.0
+///  - NSTD      p[1]> 0.0, p[2]<=0.0, p[3]<=0.0
+///  - PEAK      p[1]<=0.0, p[2]<=0.0, p[3]> 0.0
 ///
-///  Arguments:
-///  .RS
-///  Q             CPE parameter in S.s^a or Ohm.s^a.
-///  a             CPE exponent.
-///  p             Parameters R, Re, wmax
-///  C             Effective capacitance in F.
-///  nQaC          Size of Q, a, C.
-///  np            Size of p (np>=3).
-///  ierr          Error code.
-///  errmsg        Error message.
-///  errmsg_size   Size of errmsg.
-///  .RE
+/// Parameters
+/// Q             CPE parameter in S.s^a or Ohm.s^a.
+/// a             CPE exponent.
+/// p             Parameters R, Re, wmax
+/// C             Effective capacitance in F.
+/// nQaC          Size of Q, a, C.
+/// np            Size of p (np>=3).
+/// ierr          Error code.
+/// errmsg        Error message.
+/// errmsg_size   Size of errmsg.
 extern void ecx_q2c(double *Q, double *a, double *p, double *C, size_t nQaC, size_t np, int *ierr, char *errmsg, int errmsg_size);
 
 #endif

@@ -100,22 +100,22 @@ def q2c(Q, a, p):
       o Minimal value of ImZ: angular frequence
     
     The adequate method is applied according to the values of p.  
-     - STCD      p(1)> 0.0, p(2)> 0.0, p(3)<=0.0
-     - NSTD      p(1)> 0.0, p(2)<=0.0, p(3)<=0.0
-     - PEAK      p(1)<=0.0, p(2)<=0.0, p(3)> 0.0
+     - STCD      p[1]> 0.0, p[2]> 0.0, p[3]<=0.0
+     - NSTD      p[1]> 0.0, p[2]<=0.0, p[3]<=0.0
+     - PEAK      p[1]<=0.0, p[2]<=0.0, p[3]> 0.0
 
     Parameters
     ----------
-    Q: int, float or 1d-array
+    Q: int, float or 1d-array.
         CPE parameter in S.s^a or Ohm.s^a.
-    a: int, float or 1d-array
+    a: int, float or 1d-array.
         CPE exponent.
-    p: array, shape=(3,)  
-        p = [R, Re, wmax]
+    p: array, shape=(3,). 
+        p = [R, Re, wmax].
 
     Returns
     -------
-    C: int, float or 1d-array
+    C: int, float or 1d-array.
         Effective capacitance in F.
     """
     _Q, _Qs = _cast_ndarray(Q)

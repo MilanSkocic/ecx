@@ -167,10 +167,12 @@ function get_desc (){
             tag = substr($0, 1, RSTART)
             desc = substr($0, RSTART+1)
             sub(/^[\-\*o]/,"", tag)
-            sub(/^ +/,"", tag)
-            sub(/^ +/,"", desc)
+            sub(/^ +/, "", tag)
+            sub(/ +$/, "", tag)
+            sub(/^ +/, "", desc)
+            sub(/ +$/, "", desc)
             print ".TP"
-            print ".B "tag
+            print tag
             print desc
             next
         }
@@ -208,15 +210,14 @@ function get_args_desc (){
     }
     $0 ~ regex{
        in_func=1 
+       print ".SS Parameters"
        print ".PP"
-       print "Arguments:"
-       print ".RS"
        next
     }
     in_func && /.*::.*!!.*/{
         split($0, m, "!!")
         split(m[1], args, "::")
-        printf "%s\n", ".TP 15"
+        printf "%s\n", ".TP"
         gsub(/[[:space:]]*$/, "", args[2])
         printf "%s %s\n", ".I", args[2]
         gsub(/[[:space:]]*$/, "", m[2])
@@ -234,7 +235,6 @@ function get_args_desc (){
     /^end[[:space:]](function|subroutine).*/{
         if (in_func == 1){
             in_func=0
-            print ".RE"
             exit
         }
         next

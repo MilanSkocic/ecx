@@ -171,9 +171,11 @@ function get_desc (){
             desc = substr($0, RSTART+1)
             sub(/^[\-\*o]/,"", tag)
             sub(/^ +/,"", tag)
+            sub(/ +$/,"", tag)
             sub(/^ +/,"", desc)
+            sub(/ +$/,"", desc)
             print ".TP"
-            print ".B "tag
+            print tag
             print desc
             next
         }
@@ -201,11 +203,8 @@ function get_args_desc (){
         regex="[[:space:]]*def " funcname "[[:space:]]*\\(.*:$"
         in_func=0
         in_doc=0
-        in_args=0
-        split(args, fargs, " ")
-        for (i in fargs) {
-            gsub(/^[[:space:]]*|[[:space:]]*$/, "", fargs[i])
-        }
+        in_param=0
+        in_return=0
     }
     { 
         gsub(/^[[:space:]]+/,"", $0)        # remove leading spaces
@@ -213,7 +212,6 @@ function get_args_desc (){
     }
     $0 ~ regex{
        in_func=1 
-       print ".PP"
        next
     }
     in_func && !in_doc && /^"""$/{
@@ -228,42 +226,52 @@ function get_args_desc (){
         exit
     }
     in_func && in_doc && ($0 ~ /[[:space:]]*Parameters[[:space:]]*/){
-        in_args=1
+        in_param=1
+        in_return=0
+        print ".SS Parameters"
+        next
     }
-    in_func && in_doc && in_args{
-        gsub(/---+/, ".RS", $0)
-        for(i in fargs){
-            pattern="[[:space:]]"fargs[i]"[[:space:]]"
-            n=gsub(pattern, " \\fI"fargs[i]"\\fP ", $0)
-            pattern="[[:space:]]"fargs[i]","
-            n=gsub(pattern, " \\fI"fargs[i]"\\fP,", $0)
-            pattern="[[:space:]]"fargs[i]"\\."
-            n=gsub(pattern, " \\fI"fargs[i]"\\fP.", $0)
-            pattern="-"fargs[i]"-"
-            n=gsub(pattern, "-\\fI"fargs[i]"\\fP-", $0)
-            pattern="\\("fargs[i]"\\)"
-            n=gsub(pattern, "(\\fI"fargs[i]"\\fP)", $0)
-        }
-        if(match($0, /^[[:space:]]*$/)>0){
-            print ".PP"
-            next
-        }
-        if(match($0, /[^ ]  +/)>0){
+    in_func && in_doc && ($0 ~ /[[:space:]]*Returns[[:space:]]*/){
+        in_return=1
+        in_param=0
+        print ".SS Returns"
+        next
+    }
+    in_param && in_doc && ($0 ~ /^[[:space:]]*$/){
+        in_param=0
+        next
+    }
+    in_func && in_doc && in_param{
+        gsub(/---+/, ".PP", $0)
+        if(match($0, /.+:[[:space:]]/)>0){
             tag = substr($0, 1, RSTART)
             desc = substr($0, RSTART+1)
-            sub(/^[\-\*o]/,"", tag)
             sub(/^ +/,"", tag)
+            sub(/ +$/,"", tag)
+            sub(/:/,"", desc)
             sub(/^ +/,"", desc)
+            sub(/ +$/,"", desc)
             print ".TP"
-            print ".B "tag
+            print ".I "tag
             print desc
             next
         }
-        if(match($0, /^[[:space:]]*[\-\*o][[:space:]].+/)>0){
-            sub(/^[\-\*o]/,"", $0)
-            sub(/^ +/,"", $0)
-            print ".IP \\(bu 5"
-            print $0
+        print $0
+        next
+    } 
+    in_func && in_doc && in_return{
+        gsub(/---+/, ".PP", $0)
+        if(match($0, /.+:[[:space:]]/)>0){
+            tag = substr($0, 1, RSTART)
+            desc = substr($0, RSTART+1)
+            sub(/^ +/,"", tag)
+            sub(/ +$/,"", tag)
+            sub(/:/,"", desc)
+            sub(/^ +/,"", desc)
+            sub(/ +$/,"", desc)
+            print ".TP"
+            print ".I "tag
+            print desc
             next
         }
         print $0

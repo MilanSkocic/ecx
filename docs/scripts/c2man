@@ -193,9 +193,11 @@ function get_desc (){
                 desc = substr(line, RSTART + 1)
                 sub(/^[\-\*o]/, "", tag)
                 sub(/^ +/, "", tag)
+                sub(/ +$/, "", tag)
                 sub(/^ +/, "", desc)
+                sub(/ +$/, "", desc)
                 print ".TP"
-                print ".B " tag
+                print tag
                 print desc
                 continue
             }
@@ -221,7 +223,37 @@ function get_args_desc (){
     fp=$1
     funcname=$2
     # Placeholder: C prototypes are currently single-line without inline arg docs.
-    :
+    gawk -v funcname="$funcname" '
+    BEGIN{
+        regex="^extern[[:space:]]+.*[[:space:]\\*]" funcname "[[:space:]]*\\("
+        split(args, fargs, " ")
+        for (i in fargs) {
+            gsub(/^[[:space:]]*|[[:space:]]*$/, "", fargs[i])
+        }
+        n = 0
+    }
+    {
+        gsub(/^[[:space:]]+/,"", $0)
+        gsub(/[[:space:]]+$/,"", $0)
+    }
+    /^\/\/\//{
+        buf[++n] = $0
+        next
+    }
+    $0 ~ regex{
+        if (n == 0) exit
+        print ".PP"
+        for (k = 1; k <= n; k++) {
+            line = buf[k]
+            sub(/^\/\/\//, "", line)
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+            
+            if (line == "") {
+                print ".PP"
+                continue
+            }
+    }
+    ' "$fp"
 }
 
 function main (){
